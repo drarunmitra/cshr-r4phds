@@ -1,0 +1,1667 @@
+[
+  {
+    "objectID": "resources/troubleshooting.html",
+    "href": "resources/troubleshooting.html",
+    "title": "Troubleshooting",
+    "section": "",
+    "text": "Find your symptom below. If it is not here, see Still stuck? at the bottom.",
+    "crumbs": [
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "resources/troubleshooting.html#installing",
+    "href": "resources/troubleshooting.html#installing",
+    "title": "Troubleshooting",
+    "section": "Installing",
+    "text": "Installing\n\nThe installer will not run, or asks for a password\nYou do not have administrator rights on this laptop.\nDo this: ask your IT department to install R and RStudio. Send them Step 1. Do it this week.\n\n\nRStudio says R is not installed, but it is\nRStudio looks for R when it starts, and it was probably installed before R was.\nDo this:\n\nClose RStudio.\nOpen R on its own and confirm it works.\nInstall RStudio again.\nIf it still fails, open RStudio and click Tools → Global Options → General, then Change, and choose your R by hand.",
+    "crumbs": [
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "resources/troubleshooting.html#installing-packages",
+    "href": "resources/troubleshooting.html#installing-packages",
+    "title": "Troubleshooting",
+    "section": "Installing packages",
+    "text": "Installing packages\n\nThe install stops part way through\nDo this: run the install line again. It installs only what is still missing, so it picks up where it stopped.\nsource(\"https://drarunmitra.github.io/cshr-r4phds/setup/install_packages.R\")\n\n\nR asks Do you want to install from sources the package which needs compilation?\nDo this: type n and press Enter. Installing from source needs a compiler you probably do not have, and the ready-made version is fine for this course.\n\n\ncannot open URL or unable to access index for repository\nYour network is blocking CRAN, or you are behind a proxy.\nDo this:\n\nTry a phone hotspot.\nIf that works, the problem is your institutional network. Tell your IT department that CRAN is blocked.\nIf nothing works, you can still do all 7 primers, because they need only a web browser. Tell us and we will pair you with someone on the first day.\n\n\n\nthere is no package called 'xyz'\nThat package did not install, even though others did.\nDo this: install it on its own so you can read its error.\ninstall.packages(\"xyz\")\n\n\nThe install works but library() fails with a version error\nAn old copy of the package is loaded in memory.\nDo this: restart R with Ctrl+Shift+F10, then try again.\n\n\npackage 'xyz' was built under R version ...\nThis is a warning, not an error. Your R is older than the package expects.\nDo this: nothing, if the package loads. If it fails, install the current R.",
+    "crumbs": [
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "resources/troubleshooting.html#paths-and-folders",
+    "href": "resources/troubleshooting.html#paths-and-folders",
+    "title": "Troubleshooting",
+    "section": "Paths and folders",
+    "text": "Paths and folders\n\ncannot open file '…': No such file or directory\nThis course distributes no data files, so you will only meet this with your own work. R is looking somewhere other than where you think.\nDo this:\n\nRun getwd() and read what it prints.\nRun list.files() and see what is actually there.\nMove to the right folder, or give the full path.\n\n\n\nFiles vanish, or a render fails at random\nYour folder is inside OneDrive, Dropbox or Google Drive. The sync client rewrites files while R is using them.\nDo this: move your work to a folder on your local disk.\n\n\nPackage installs fail with a path error on Windows\nYour R was installed into a path containing spaces or non-English characters.\nDo this: uninstall R and install it again into the default location.",
+    "crumbs": [
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "resources/troubleshooting.html#the-browser-primers",
+    "href": "resources/troubleshooting.html#the-browser-primers",
+    "title": "Troubleshooting",
+    "section": "The browser primers",
+    "text": "The browser primers\n\nThe cells never become ready\nWait 2 or 3 minutes first. Each page downloads between 17 MB and 37 MB before anything runs. Primer 5, which draws plots, is the heaviest.\nIf it still does not work:\n\nTry a phone hotspot. Institutional and hospital wifi often block this.\nUse a current Chrome, Edge, Firefox or Safari.\nTurn off any ad blocker or script blocker for this site.\nUse the R primer reference in RStudio instead.\n\n\n\nA cell runs and never stops\nThere is no Stop button.\nDo this: reload the page. Everything on that page starts again from the top.\n\n\nMy work disappeared when I moved to the next page\nEach page runs its own R from scratch. Nothing carries between pages.\nDo this: finish a page before you leave it.",
+    "crumbs": [
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "resources/troubleshooting.html#the-setup-check",
+    "href": "resources/troubleshooting.html#the-setup-check",
+    "title": "Troubleshooting",
+    "section": "The setup check",
+    "text": "The setup check\n\nThe check says epitools did not return the expected risk ratio\nepitools is installed but is not working. This is the one check that runs a real calculation rather than looking for a file.\nDo this:\n\nRestart R with Ctrl+Shift+F10.\nRun install.packages(\"epitools\") again.\nRun the check again.\nIf it still fails, email us the output. Do not try to fix it on the day.\n\n\n\nThe check says the working folder is not writable\nR cannot create a file where it is running.\nDo this: move your work out of a restricted folder, and out of OneDrive, Dropbox or Google Drive.",
+    "crumbs": [
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "resources/troubleshooting.html#reading-an-error-message",
+    "href": "resources/troubleshooting.html#reading-an-error-message",
+    "title": "Troubleshooting",
+    "section": "Reading an error message",
+    "text": "Reading an error message\nMost R errors name the function that failed and the reason. Read the last 2 lines first: the bottom of the message is usually the useful part.\n\n\n\n\n\n\n\nMessage\nUsually means\n\n\n\n\ncould not find function \"xyz\"\nyou forgot a library() line, or misspelled it\n\n\nobject 'xyz' not found\nyou have not created that object yet, or you misspelled it\n\n\nunexpected symbol / unexpected ')'\na missing comma or an unclosed bracket, at or before that point\n\n\nundefined columns selected\nthat column name does not exist; check names(d)\n\n\nargument \"x\" is missing, with no default\na function needs an argument you did not give\n\n\nNAs introduced by coercion\nyou tried to make numbers out of something that is not numeric\n\n\n$ operator is invalid for atomic vectors\nyou used $ on a vector; $ works on tibbles and lists",
+    "crumbs": [
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "resources/troubleshooting.html#still-stuck",
+    "href": "resources/troubleshooting.html#still-stuck",
+    "title": "Troubleshooting",
+    "section": "Still stuck?",
+    "text": "Still stuck?\nPost the first line of the error in the Teams chat during the webinar.\nInclude 3 things, every time:\n\nyour operating system and its version;\nthe exact error message, pasted as text rather than as a screenshot;\nthe output of sessionInfo().\n\nPaste text, not a picture. We cannot search a screenshot. We cannot paste a fix back into it. And it is usually cropped one line above the line that mattered.",
+    "crumbs": [
+      "Resources",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "resources/glossary.html",
+    "href": "resources/glossary.html",
+    "title": "Glossary",
+    "section": "",
+    "text": "Attributable fraction (exposed) — the share of disease among the exposed that is due to the exposure: (RR - 1) / RR.\nBias — a systematic error that does not shrink when you collect more data.\nCase-control study — a study that starts from people with the disease and looks back at their exposure. Its usual output is an odds ratio. What that odds ratio estimates depends on how the controls were sampled.\nCohort study — a study that starts from exposure and follows people forward to see who develops the disease.\nConfidence interval — the range of values compatible with the data at a stated level, usually 95%. It says nothing about whether the study was biased.\nConfounding — a third variable that is associated with the exposure, causes the outcome, and is not on the path between them.\nCross-sectional study — a snapshot measuring exposure and outcome at the same moment. It cannot establish which came first.\nCumulative incidence — see Risk.\nDifferential misclassification — measurement error whose size depends on the other variable. Its direction is unpredictable.\nEffect modification — see Interaction.\nHealthy worker effect — employed people are healthier than the general population, so occupational exposures look safer than they are.\nIncidence rate — new cases divided by person-time at risk. It has units and can exceed 1.\nInformation bias — error in how exposure or outcome was measured.\nInteraction — the effect of the exposure genuinely differs between groups. It is a finding to report by stratum, not a nuisance to adjust away.\nMediator — a variable on the causal path from exposure to outcome. Adjusting for it removes part of the effect you are measuring.\nMisclassification — putting a person in the wrong exposure or outcome category.\nNon-differential misclassification — measurement error equally likely in both groups. For a yes/no exposure it pushes the estimate towards 1 on average. With more than two exposure categories it can push the other way, so do not treat it as a rule.\nNNT, number needed to treat — how many people must be treated for one to benefit: 1 / abs(RD). Always report the time period with it.\nNNH, number needed to harm — the same arithmetic when the exposure is harmful.\nOdds — cases divided by non-cases: a / b. Not the same as risk.\nOdds ratio — the cross product (a*d) / (b*cc). It approximates the risk ratio only when the outcome is uncommon.\nOveradjustment — adjusting for a mediator, and so removing part of the real effect.\nPerson-time — the follow-up time each person actually contributed while still at risk, added up.\nPopulation attributable fraction — the share of disease in the whole population that is due to the exposure. It depends on how common the exposure is.\nPrevalence — the proportion of a population with the disease at a point in time. A snapshot, not a speed.\nRandomised controlled trial — a study in which the investigator assigns the exposure at random. Randomisation balances confounders nobody thought of.\nRecall bias — cases remember exposures differently from controls, because they have had reason to think about them.\nRisk — new cases divided by the number at risk at the start, over a stated period. A proportion between 0 and 1.\nRisk difference — risk_exposed - risk_unexposed. It measures impact.\nRisk ratio — risk_exposed / risk_unexposed. It measures strength of association.\nSelection bias — the people in the study differ from the people you meant to study, in a way related to both exposure and outcome. Ordinary adjustment does not fix it. Only a method that models how people were selected can, and only if you know enough about that selection.\nSimpson’s paradox — a crude association that reverses when you stratify. Usually strong confounding, but a mediator or a collider can do the same thing, so find out which before you act on it.\nStratification — splitting the analysis by levels of a third variable, to see the association within each level.",
+    "crumbs": [
+      "Resources",
+      "Glossary"
+    ]
+  },
+  {
+    "objectID": "resources/glossary.html#epidemiology",
+    "href": "resources/glossary.html#epidemiology",
+    "title": "Glossary",
+    "section": "",
+    "text": "Attributable fraction (exposed) — the share of disease among the exposed that is due to the exposure: (RR - 1) / RR.\nBias — a systematic error that does not shrink when you collect more data.\nCase-control study — a study that starts from people with the disease and looks back at their exposure. Its usual output is an odds ratio. What that odds ratio estimates depends on how the controls were sampled.\nCohort study — a study that starts from exposure and follows people forward to see who develops the disease.\nConfidence interval — the range of values compatible with the data at a stated level, usually 95%. It says nothing about whether the study was biased.\nConfounding — a third variable that is associated with the exposure, causes the outcome, and is not on the path between them.\nCross-sectional study — a snapshot measuring exposure and outcome at the same moment. It cannot establish which came first.\nCumulative incidence — see Risk.\nDifferential misclassification — measurement error whose size depends on the other variable. Its direction is unpredictable.\nEffect modification — see Interaction.\nHealthy worker effect — employed people are healthier than the general population, so occupational exposures look safer than they are.\nIncidence rate — new cases divided by person-time at risk. It has units and can exceed 1.\nInformation bias — error in how exposure or outcome was measured.\nInteraction — the effect of the exposure genuinely differs between groups. It is a finding to report by stratum, not a nuisance to adjust away.\nMediator — a variable on the causal path from exposure to outcome. Adjusting for it removes part of the effect you are measuring.\nMisclassification — putting a person in the wrong exposure or outcome category.\nNon-differential misclassification — measurement error equally likely in both groups. For a yes/no exposure it pushes the estimate towards 1 on average. With more than two exposure categories it can push the other way, so do not treat it as a rule.\nNNT, number needed to treat — how many people must be treated for one to benefit: 1 / abs(RD). Always report the time period with it.\nNNH, number needed to harm — the same arithmetic when the exposure is harmful.\nOdds — cases divided by non-cases: a / b. Not the same as risk.\nOdds ratio — the cross product (a*d) / (b*cc). It approximates the risk ratio only when the outcome is uncommon.\nOveradjustment — adjusting for a mediator, and so removing part of the real effect.\nPerson-time — the follow-up time each person actually contributed while still at risk, added up.\nPopulation attributable fraction — the share of disease in the whole population that is due to the exposure. It depends on how common the exposure is.\nPrevalence — the proportion of a population with the disease at a point in time. A snapshot, not a speed.\nRandomised controlled trial — a study in which the investigator assigns the exposure at random. Randomisation balances confounders nobody thought of.\nRecall bias — cases remember exposures differently from controls, because they have had reason to think about them.\nRisk — new cases divided by the number at risk at the start, over a stated period. A proportion between 0 and 1.\nRisk difference — risk_exposed - risk_unexposed. It measures impact.\nRisk ratio — risk_exposed / risk_unexposed. It measures strength of association.\nSelection bias — the people in the study differ from the people you meant to study, in a way related to both exposure and outcome. Ordinary adjustment does not fix it. Only a method that models how people were selected can, and only if you know enough about that selection.\nSimpson’s paradox — a crude association that reverses when you stratify. Usually strong confounding, but a mediator or a collider can do the same thing, so find out which before you act on it.\nStratification — splitting the analysis by levels of a third variable, to see the association within each level.",
+    "crumbs": [
+      "Resources",
+      "Glossary"
+    ]
+  },
+  {
+    "objectID": "resources/glossary.html#r",
+    "href": "resources/glossary.html#r",
+    "title": "Glossary",
+    "section": "R",
+    "text": "R\nArgument — a value you pass to a function, inside its brackets.\nAssignment — &lt;-, which puts a value into a name.\nConsole — the pane where you type R and get an answer at once.\nCRAN — the archive R downloads packages from.\nData frame — R’s rectangle of data. A tibble is a data frame with better printing.\nFunction — a verb. It takes arguments and returns a value.\nggplot2 — the plotting package. A plot is data, an aes() mapping, and a geom_.\nLogical — a TRUE/FALSE value. sum() of logicals counts; mean() gives a proportion.\nNA — a missing value. It is contagious on purpose.\nNative pipe |&gt; — puts the value on its left into the first argument of the function on its right.\nObject — anything you have given a name.\nPackage — a bundle of functions someone published. Install once, load every session.\nScript — a file of R code you save and rerun. install.packages() does not belong in one.\nTibble — the tidyverse rectangle: one row per observation, one column per variable.\nTidyverse — the family of packages this course uses: dplyr, ggplot2, readr and others.\nVector — several values of the same type in a row, built with c().\nVectorisation — applying an operation to a whole vector at once, with no loop.\nWebR — R compiled to run inside a web browser. It powers the 7 primers.\nWorking directory — the folder R treats as “here”. Find it with getwd().",
+    "crumbs": [
+      "Resources",
+      "Glossary"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html",
+    "href": "resources/cheatsheet.html",
+    "title": "Cheatsheet",
+    "section": "",
+    "text": "For the explanations, see the R primers, the R primers and the R primer reference.",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html#epidemiological-measures",
+    "href": "resources/cheatsheet.html#epidemiological-measures",
+    "title": "Cheatsheet",
+    "section": "Epidemiological measures",
+    "text": "Epidemiological measures\nThe 4 cells of a 2×2 table. The third is named cc because c() is a function.\n\n\n\n\n\nDisease\n\n\nNo disease\n\n\nTotal\n\n\n\n\nExposed\n\n\na\n\n\nb\n\n\na + b\n\n\n\n\nUnexposed\n\n\ncc\n\n\nd\n\n\ncc + d\n\n\n\n\n\n\n\n\n\n\n\n\nMeasure\nFormula\nRange\nUnits\n\n\n\n\nPrevalence\ncases / population at one point in time\n0 to 1\nnone\n\n\nRisk (cumulative incidence)\nnew cases / at risk at start\n0 to 1\nneeds a time period\n\n\nIncidence rate\nnew cases / person-time\n0 upward\nper person-time\n\n\nRisk ratio\n(a/(a+b)) / (cc/(cc+d))\n0 upward\nnone\n\n\nRisk difference\na/(a+b) - cc/(cc+d)\n−1 to 1\nnone\n\n\nOdds ratio\n(a*d) / (b*cc)\n0 upward\nnone\n\n\nNNT or NNH\n1 / abs(RD)\n1 upward\nneeds a time period\n\n\nAttributable fraction, exposed\n(RR - 1) / RR\nup to 1; negative if protective\nnone\n\n\nPopulation attributable fraction\n(risk_total - risk_unexposed) / risk_total\nup to 1; negative if protective\nnone\n\n\n\na  &lt;- 90; b &lt;- 910; cc &lt;- 30; dd &lt;- 970\n\nrisk_exposed   &lt;- a / (a + b)\nrisk_unexposed &lt;- cc / (cc + dd)\n\nrisk_exposed / risk_unexposed            # RR  3.00\nrisk_exposed - risk_unexposed            # RD  0.06\n1 / abs(risk_exposed - risk_unexposed)   # NNH 16.7 (harmful exposure)\n(a * dd) / (b * cc)                      # OR  3.20\nThe fourth cell is dd, not d, because d is used below for a dataset.\nWith confidence intervals:\nlibrary(epitools)\n\n# epitools wants the unexposed row first and the non-case column first.\n# It does NOT reorder for you; pass rev= if your table is the other way round.\ntab &lt;- matrix(c(dd, cc, b, a), nrow = 2, byrow = TRUE)\n\nriskratio(tab, method = \"wald\")\noddsratio(tab, method = \"wald\")\nriskratio(tab)$measure     # the estimate and its 95% CI\nRead the table epitools prints back before you trust the number.",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html#which-measure-for-which-design",
+    "href": "resources/cheatsheet.html#which-measure-for-which-design",
+    "title": "Cheatsheet",
+    "section": "Which measure for which design",
+    "text": "Which measure for which design\n\n\n\n\n\n\n\nDesign\nYou may compute\n\n\n\n\nCohort\nrisk, rate, RR, RD, OR\n\n\nCase-control\nOR (what it estimates depends on how controls were sampled)\n\n\nCross-sectional\nprevalence, prevalence ratio, prevalence OR\n\n\nTrial\nrisk, rate, RR, RD, NNT",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html#r-basics",
+    "href": "resources/cheatsheet.html#r-basics",
+    "title": "Cheatsheet",
+    "section": "R basics",
+    "text": "R basics\nx &lt;- c(34, 51, 22, 67, 45, 19, 58, NA)   # a vector, with one value missing\n\nlength(x); class(x)        # how many, what type\n\nsum(x, na.rm = TRUE)       # 296\nmean(x, na.rm = TRUE)      # 42.3\nmedian(x, na.rm = TRUE); sd(x, na.rm = TRUE)\nmin(x, na.rm = TRUE); max(x, na.rm = TRUE); range(x, na.rm = TRUE)\n\nmean(x)                    # NA - one value is unknown, so the mean is unknown\nsum(is.na(x))              # 1\n\nsum(x &gt;= 45, na.rm = TRUE)   # 4  - a count\nmean(x &gt;= 45, na.rm = TRUE)  # 0.571 - a proportion\n\nround(mean(x, na.rm = TRUE), 1)",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html#looking-at-a-dataset",
+    "href": "resources/cheatsheet.html#looking-at-a-dataset",
+    "title": "Cheatsheet",
+    "section": "Looking at a dataset",
+    "text": "Looking at a dataset\nnrow(d); ncol(d); dim(d)\nnames(d)\nstr(d)\nglimpse(d)                 # dplyr\nsummary(d)\nhead(d, 10)\n\ntable(d$district)\ntable(d$district, useNA = \"ifany\")\ntable(d$exposed, d$disease)",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html#dplyr",
+    "href": "resources/cheatsheet.html#dplyr",
+    "title": "Cheatsheet",
+    "section": "dplyr",
+    "text": "dplyr\nlibrary(dplyr)\n\nd |&gt; filter(age &gt;= 50)\nd |&gt; filter(age &gt;= 50, sex == \"Female\")     # comma means AND\nd |&gt; filter(district %in% c(\"Kolar\", \"Hassan\"))\n\nd |&gt; select(id, age, sbp)\nd |&gt; select(-dbp)\nd |&gt; rename(bp = sbp)\n\nd |&gt; mutate(bmi_cat = if_else(bmi &gt;= 25, \"overweight\", \"normal\"))\nd |&gt; mutate(band = case_when(\n      age &lt; 40 ~ \"under 40\",\n      age &lt; 60 ~ \"40-59\",\n      .default = \"60+\"\n    ))\n\nd |&gt; arrange(age)\nd |&gt; arrange(desc(age))\n\nd |&gt; count(district)\nd |&gt; count(district, sort = TRUE)\n\nd |&gt;\n  group_by(district) |&gt;\n  summarise(\n    n    = n(),\n    mean = round(mean(age), 1),\n    risk = round(mean(event), 3)\n  )\nfilter() silently drops rows where the condition is NA. Count rows before and after.\nPut n() in every summarise().",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html#ggplot2",
+    "href": "resources/cheatsheet.html#ggplot2",
+    "title": "Cheatsheet",
+    "section": "ggplot2",
+    "text": "ggplot2\nlibrary(ggplot2)\n\nggplot(d, aes(x = age, y = sbp)) + geom_point()\nggplot(d, aes(x = sbp)) + geom_histogram(binwidth = 10)\nggplot(d, aes(x = district, y = sbp)) + geom_boxplot()\nggplot(d, aes(x = district)) + geom_bar()\nggplot(d, aes(x = district, y = n)) + geom_col()     # when you have the counts\nggplot(d, aes(x = date, y = cases)) + geom_line()\nInside aes() means the property comes from a column. Outside aes() means a fixed setting.\nggplot(d, aes(x = age, y = sbp, colour = smoker)) +\n  geom_point(size = 2, alpha = 0.6) +\n  facet_wrap(~ district) +\n  labs(title = \"...\", x = \"...\", y = \"...\", colour = \"...\", caption = \"...\") +\n  theme_minimal()\nLayers join with +, not |&gt;.",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html#tables-for-a-paper",
+    "href": "resources/cheatsheet.html#tables-for-a-paper",
+    "title": "Cheatsheet",
+    "section": "Tables for a paper",
+    "text": "Tables for a paper\nlibrary(gtsummary)\n\nd |&gt;\n  select(age, sex, smoker, sbp, event) |&gt;\n  tbl_summary(by = event) |&gt;\n  add_p() |&gt;\n  add_overall()\nglm(event ~ smoker + age + sex, data = d, family = binomial) |&gt;\n  tbl_regression(exponentiate = TRUE)\nexponentiate = TRUE turns log-odds into odds ratios. Without it the column is not an OR.",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html#keyboard-shortcuts-in-rstudio",
+    "href": "resources/cheatsheet.html#keyboard-shortcuts-in-rstudio",
+    "title": "Cheatsheet",
+    "section": "Keyboard shortcuts in RStudio",
+    "text": "Keyboard shortcuts in RStudio\n\n\n\nShortcut\nDoes\n\n\n\n\nCtrl+Enter\nrun the current line\n\n\nCtrl+Shift+M\ninsert the pipe\n\n\nCtrl+Shift+F10\nrestart R\n\n\nTab\ncomplete a name\n\n\nF1 on a function\nopen its help\n\n\n\nOn macOS, use Cmd in place of Ctrl.",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "resources/cheatsheet.html#getting-help-inside-r",
+    "href": "resources/cheatsheet.html#getting-help-inside-r",
+    "title": "Cheatsheet",
+    "section": "Getting help inside R",
+    "text": "Getting help inside R\n?mean                # help for one function\n??\"risk ratio\"       # search all help\nargs(round)          # what arguments it takes\nsessionInfo()        # your R version and loaded packages",
+    "crumbs": [
+      "Resources",
+      "Cheatsheet"
+    ]
+  },
+  {
+    "objectID": "slides/session1.html#before-we-start",
+    "href": "slides/session1.html#before-we-start",
+    "title": "R for Public Health Data Science",
+    "section": "Before we start",
+    "text": "Before we start\n\nMics off; questions in the chat\nAfter each exercise, type done in the chat\nStuck? Paste the first line of the error in the chat\nNo R yet? Follow along in webR and keep watching\n\n\n\n\n\n\n\nPoll\n\n\nWhich tool do you use for data now? Excel · SPSS · Stata · R · none yet"
+  },
+  {
+    "objectID": "slides/session1.html#from-data-to-decision",
+    "href": "slides/session1.html#from-data-to-decision",
+    "title": "R for Public Health Data Science",
+    "section": "From data to decision",
+    "text": "From data to decision\n\nPublic health runs on routine data: HMIS, NFHS, IDSP, Ni-kshay, facility registers\nThe work is turning them into decisions: who is at risk, where, and why\nPublic health data science = public health questions + data skills + reproducible tools"
+  },
+  {
+    "objectID": "slides/session1.html#the-workflow",
+    "href": "slides/session1.html#the-workflow",
+    "title": "R for Public Health Data Science",
+    "section": "The workflow",
+    "text": "The workflow\nQuestion → Import → Tidy → Transform → Visualise → Model → Communicate\n\nEvery step is code, so every step can be checked and re-run\nToday: Question to Visualise. Tomorrow: Model and Communicate."
+  },
+  {
+    "objectID": "slides/session1.html#the-reproducibility-spectrum",
+    "href": "slides/session1.html#the-reproducibility-spectrum",
+    "title": "R for Public Health Data Science",
+    "section": "The reproducibility spectrum",
+    "text": "The reproducibility spectrum\n\n\n\nPoint-and-click\nScript\nScript + data + report\n\n\n\n\nHard to repeat\nRepeatable by you\nRepeatable by anyone\n\n\n\n\nRaw data is never edited by hand\nFAIR: findable, accessible, interoperable, reusable\nCARE: collective benefit, authority to control, responsibility, ethics: why it matters for tribal health data"
+  },
+  {
+    "objectID": "slides/session1.html#an-rstudio-project",
+    "href": "slides/session1.html#an-rstudio-project",
+    "title": "R for Public Health Data Science",
+    "section": "An RStudio Project",
+    "text": "An RStudio Project\n\nFile → New Project → New Directory\nCreate folders: data, R, outputs\nPut the 5 CSV files in data\nFile → New File → R Script, save it in R\n\nEvery path is now relative: \"data/mch_births_raw.csv\" works on any laptop."
+  },
+  {
+    "objectID": "slides/session1.html#r-in-eight-minutes",
+    "href": "slides/session1.html#r-in-eight-minutes",
+    "title": "R for Public Health Data Science",
+    "section": "R in eight minutes",
+    "text": "R in eight minutes\n\n2 + 3\nbw &lt;- c(2400, 3100, NA, 2850)   # an object: a vector of birth weights\nbw\n\n\nPredict, then run. Type your guess in the chat:\n\nmean(bw)"
+  },
+  {
+    "objectID": "slides/session1.html#one-missing-value",
+    "href": "slides/session1.html#one-missing-value",
+    "title": "R for Public Health Data Science",
+    "section": "One missing value",
+    "text": "One missing value\n\nmean(bw)                 # NA\nmean(bw, na.rm = TRUE)   # 2783.3\nbw &lt; 2500                # TRUE FALSE NA FALSE\n\n\nFunctions take arguments: mean(x, na.rm = TRUE)\nPackages add functions: library(tidyverse)\nThe pipe reads left to right: data |&gt; do_this() |&gt; then_this()"
+  },
+  {
+    "objectID": "slides/session1.html#saraswati-district-2025",
+    "href": "slides/session1.html#saraswati-district-2025",
+    "title": "R for Public Health Data Science",
+    "section": "Saraswati district, 2025",
+    "text": "Saraswati district, 2025\n\nAre babies of Scheduled Tribe mothers more likely to be born with low birth weight, and what explains it?\n\n\nA register of 600 births across 5 blocks, 2 of them tribal blocks\nSynthetic: built for teaching, no real people"
+  },
+  {
+    "objectID": "slides/session1.html#meet-the-data",
+    "href": "slides/session1.html#meet-the-data",
+    "title": "R for Public Health Data Science",
+    "section": "Meet the data",
+    "text": "Meet the data\n\nlibrary(tidyverse)\nlibrary(janitor)\nraw &lt;- read_csv(\"data/mch_births_raw.csv\")\nglimpse(raw)"
+  },
+  {
+    "objectID": "slides/session1.html#exercise-audit-before-any-rate-3-min",
+    "href": "slides/session1.html#exercise-audit-before-any-rate-3-min",
+    "title": "R for Public Health Data Science",
+    "section": "Exercise: audit before any rate (3 min)",
+    "text": "Exercise: audit before any rate (3 min)\n\nraw |&gt; count(`Baby Sex`)\nraw |&gt; count(Block)\nsummary(raw$`Mother Age`)\n\nType in the chat: how many spellings of sex? How many block labels? Youngest and oldest age?\n\n7 spellings · 6 labels for 5 blocks · ages 3 and 99"
+  },
+  {
+    "objectID": "slides/session1.html#tidy-data",
+    "href": "slides/session1.html#tidy-data",
+    "title": "R for Public Health Data Science",
+    "section": "Tidy data",
+    "text": "Tidy data\n\nEach variable is a column\nEach observation is a row\nEach value is a cell\n\nThe register is tidy in shape. It is messy in content."
+  },
+  {
+    "objectID": "slides/session1.html#clean-the-names",
+    "href": "slides/session1.html#clean-the-names",
+    "title": "R for Public Health Data Science",
+    "section": "Clean the names",
+    "text": "Clean the names\n\nbirths &lt;- raw |&gt;\n  clean_names() |&gt;\n  rename(any_of(c(tribal = \"tribal_st\", hb_g_dl = \"hb_g_d_l\"))) |&gt;\n  distinct()\n\n\nclean_names() makes names consistent, not always the names you want\ndistinct() drops exact duplicate rows (5 here)"
+  },
+  {
+    "objectID": "slides/session1.html#fix-the-content",
+    "href": "slides/session1.html#fix-the-content",
+    "title": "R for Public Health Data Science",
+    "section": "Fix the content",
+    "text": "Fix the content\n\nbirths &lt;- births |&gt;\n  mutate(\n    block    = str_to_title(str_trim(block)),\n    baby_sex = case_when(\n      str_to_lower(baby_sex) %in% c(\"f\", \"female\") ~ \"Female\",\n      str_to_lower(baby_sex) %in% c(\"m\", \"male\")   ~ \"Male\"),\n    hb_g_dl    = na_if(hb_g_dl, -99),\n    mother_age = if_else(mother_age &lt; 15 | mother_age &gt; 49, NA, mother_age),\n    birth_weight_g = if_else(birth_weight_g &lt; 10, birth_weight_g * 1000, birth_weight_g),\n    delivery_date  = dmy(delivery_date)\n  )\n\n\nSpot the error: what goes wrong if we make lbw before fixing the kg entries?"
+  },
+  {
+    "objectID": "slides/session1.html#build-the-indicators",
+    "href": "slides/session1.html#build-the-indicators",
+    "title": "R for Public Health Data Science",
+    "section": "Build the indicators",
+    "text": "Build the indicators\n\nbirths &lt;- births |&gt;\n  mutate(\n    lbw     = birth_weight_g &lt; 2500,\n    anaemia = hb_g_dl &lt; 11,\n    anc4    = anc_visits &gt;= 4,\n    preterm = gest_age_weeks &lt; 37\n  )\nwrite_csv(births, \"data/mch_births_mine.csv\")"
+  },
+  {
+    "objectID": "slides/session1.html#exercise-your-turn-6-min",
+    "href": "slides/session1.html#exercise-your-turn-6-min",
+    "title": "R for Public Health Data Science",
+    "section": "Exercise: your turn (6 min)",
+    "text": "Exercise: your turn (6 min)\n\nFix delivery_place: only Home, Public facility, Private facility\nCreate anc4\n\nThen check: births |&gt; count(delivery_place)\nFallback: births &lt;- read_csv(\"data/mch_births_clean.csv\")"
+  },
+  {
+    "objectID": "slides/session1.html#poll-guess-the-district-lbw",
+    "href": "slides/session1.html#poll-guess-the-district-lbw",
+    "title": "R for Public Health Data Science",
+    "section": "Poll: guess the district LBW %",
+    "text": "Poll: guess the district LBW %\n\nbirths |&gt; summarise(lbw_pct = round(100 * mean(lbw), 1))\n\n\n14.7%"
+  },
+  {
+    "objectID": "slides/session1.html#by-tribal-status-and-block",
+    "href": "slides/session1.html#by-tribal-status-and-block",
+    "title": "R for Public Health Data Science",
+    "section": "By tribal status and block",
+    "text": "By tribal status and block\n\nbirths |&gt;\n  group_by(tribal) |&gt;\n  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1))\n\n\n\n\nTribal\nn\nLBW %\n\n\n\n\nNo\n385\n11.7\n\n\nYes\n215\n20.0"
+  },
+  {
+    "objectID": "slides/session1.html#see-it",
+    "href": "slides/session1.html#see-it",
+    "title": "R for Public Health Data Science",
+    "section": "See it",
+    "text": "See it\n\nggplot(births, aes(x = birth_weight_g)) +\n  geom_histogram(binwidth = 100, fill = \"steelblue\", colour = \"white\") +\n  geom_vline(xintercept = 2500, linetype = \"dashed\") +\n  labs(x = \"Birth weight (g)\", y = \"Births\") +\n  theme_minimal()"
+  },
+  {
+    "objectID": "slides/session1.html#exercise-where-does-the-gap-sit-6-min",
+    "href": "slides/session1.html#exercise-where-does-the-gap-sit-6-min",
+    "title": "R for Public Health Data Science",
+    "section": "Exercise: where does the gap sit? (6 min)",
+    "text": "Exercise: where does the gap sit? (6 min)\n\nbirths |&gt;\n  filter(!is.na(anaemia)) |&gt;\n  group_by(anaemia, tribal) |&gt;\n  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1), .groups = \"drop\")\n\n\n\n\n\nAnaemia\nST\nOthers\n\n\n\n\nNo\n10.6%\n9.1%\n\n\nYes\n28.3%\n16.4%\n\n\n\nIn the chat: what might explain this?"
+  },
+  {
+    "objectID": "slides/session1.html#today",
+    "href": "slides/session1.html#today",
+    "title": "R for Public Health Data Science",
+    "section": "Today",
+    "text": "Today\n\nStarted from a question, not a dataset\nAudited before calculating anything\nKept raw data untouched; every fix is in the script\nFound the ST gap, and where it sits"
+  },
+  {
+    "objectID": "slides/session1.html#homework",
+    "href": "slides/session1.html#homework",
+    "title": "R for Public Health Data Science",
+    "section": "Homework",
+    "text": "Homework\n\nLBW % for teenage mothers (under 20) vs 20 or more\nLBW % by anc4 and tribal status together\n\nPost one sentence. Tomorrow: tables, tests and a report."
+  },
+  {
+    "objectID": "sessions/session1.html",
+    "href": "sessions/session1.html",
+    "title": "Session 1: From a public health question to tidy data",
+    "section": "",
+    "text": "The question: are babies of Scheduled Tribe (ST) mothers in Saraswati district more likely to be born with low birth weight, and what explains it?"
+  },
+  {
+    "objectID": "sessions/session1.html#by-the-end-you-can",
+    "href": "sessions/session1.html#by-the-end-you-can",
+    "title": "Session 1: From a public health question to tidy data",
+    "section": "By the end you can",
+    "text": "By the end you can\n\nDescribe the public health data science workflow and why a scripted workflow beats point-and-click.\nSet up an RStudio Project with the raw data kept untouched.\nAudit and clean a messy register, and build indicators with the tidyverse.\nExplore patterns by place, person and time with dplyr and ggplot2."
+  },
+  {
+    "objectID": "sessions/session1.html#plan",
+    "href": "sessions/session1.html#plan",
+    "title": "Session 1: From a public health question to tidy data",
+    "section": "Plan",
+    "text": "Plan\n\n\n\nClock\nBlock\n\n\n\n\n3:00\nWelcome\n\n\n3:05\nPublic health data science\n\n\n3:15\nSet up like a data scientist\n\n\n3:23\nR in eight minutes\n\n\n3:31\nStart with the question, meet the data\n\n\n3:44\nClean and build indicators\n\n\n4:02\nExplore: place, person, time\n\n\n4:20\nQ&A\n\n\n4:28\nWrap-up and homework"
+  },
+  {
+    "objectID": "sessions/session1.html#exercises",
+    "href": "sessions/session1.html#exercises",
+    "title": "Session 1: From a public health question to tidy data",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nNoteExercise 1: audit the data (3 minutes)\n\n\n\nHow many ways is Baby Sex written? How many labels does Block have? What are the youngest and oldest mothers’ ages? Type your answers in the chat.\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\nraw &lt;- read_csv(\"data/mch_births_raw.csv\")\nraw |&gt; count(`Baby Sex`)        # 7 spellings\nraw |&gt; count(Block)             # 6 labels for 5 blocks\nsummary(raw$`Mother Age`)       # 3 and 99: impossible\n\n\n\n\n\n\n\n\n\nNoteExercise 2: fix delivery place and build anc4 (6 minutes)\n\n\n\n\nMake delivery_place take only Home, Public facility or Private facility.\nCreate anc4: TRUE if the mother had 4 or more ANC visits.\n\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\nbirths &lt;- births |&gt;\n  mutate(\n    delivery_place = case_when(\n      str_to_lower(delivery_place) %in% c(\"public facility\", \"govt hospital\", \"phc\") ~ \"Public facility\",\n      str_to_lower(delivery_place) == \"home\" ~ \"Home\",\n      TRUE ~ delivery_place),\n    anc4 = anc_visits &gt;= 4\n  )\nbirths |&gt; count(delivery_place)\n\n\n\n\n\n\n\n\n\nNoteExercise 3: where does the ST gap sit? (6 minutes)\n\n\n\n\nCalculate the low birth weight % for mothers with and without anaemia.\nStretch: split by anaemia and tribal status together. Where is the gap?\n\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\nbirths |&gt;\n  filter(!is.na(anaemia)) |&gt;\n  group_by(anaemia, tribal) |&gt;\n  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1), .groups = \"drop\")\nWithout anaemia the gap almost disappears (10.6% vs 9.1%). With anaemia, ST mothers’ babies are far more often low birth weight (28.3% vs 16.4%), and anaemia is more common among ST mothers.\n\n\n\n\n\n\n\n\n\nImportantIf your cleaning went wrong\n\n\n\nLoad the clean file and carry on: births &lt;- read_csv(\"data/mch_births_clean.csv\"), then create lbw, anaemia and anc4 with mutate()."
+  },
+  {
+    "objectID": "sessions/session1.html#homework",
+    "href": "sessions/session1.html#homework",
+    "title": "Session 1: From a public health question to tidy data",
+    "section": "Homework",
+    "text": "Homework\n\nLow birth weight % for teenage mothers (under 20) and mothers aged 20 or more.\nLow birth weight % by anc4 and tribal status together.\n\nPost one sentence on what you found."
+  },
+  {
+    "objectID": "prelude/primers-r.html",
+    "href": "prelude/primers-r.html",
+    "title": "Step 3: R primers",
+    "section": "",
+    "text": "Before you start: a web browser. Nothing to install. When you finish: you have written R code and drawn a plot.\n5 short pages. Each one has live code cells you edit and run inside the page.\nDo them in order. Each page assumes the ones before it.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers"
+    ]
+  },
+  {
+    "objectID": "prelude/primers-r.html#the-5-primers",
+    "href": "prelude/primers-r.html#the-5-primers",
+    "title": "Step 3: R primers",
+    "section": "The 5 primers",
+    "text": "The 5 primers\n\n\n1 · Objects, functions, vectors\nThe 3 ideas the rest of R is built on. ~17 MB\n\n\n2 · Tibbles\nThe rectangle you analyse: one row per person, one column per variable. ~21 MB\n\n\n3 · Packages and the pipe\nlibrary(), and the |&gt; that makes code read left to right. ~22 MB\n\n\n4 · The dplyr verbs\nfilter, select, mutate, group_by, summarise. Most analysis is these 5. ~22 MB\n\n\n5 · Your first plot\nggplot2, layer by layer. The heavy page: about 37 MB.\n\n\nPrimer 5 is the heavy one. Do it on a connection you trust.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers"
+    ]
+  },
+  {
+    "objectID": "prelude/primers-r.html#how-to-work-through-a-primer",
+    "href": "prelude/primers-r.html#how-to-work-through-a-primer",
+    "title": "Step 3: R primers",
+    "section": "How to work through a primer",
+    "text": "How to work through a primer\n\nOpen the page. Wait for the cells to become ready.\nPress Run on every cell, from the top down.\nChange a number in a cell and press Run again.\nRead what changed, and why.\n\nYou should see: output appear under each cell after you press Run.\nIf it does not work: see the next section.\n\n\n\n\n\n\nNoteWhy this matters\n\n\n\nReading code teaches you very little. The cells are there so that you type, get an error, and fix it, before 26 December rather than during a session.\nNothing is marked and nothing is recorded. Change whatever you like; you cannot break anything.\nNothing carries from one page to the next either. Each page starts R from scratch.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers"
+    ]
+  },
+  {
+    "objectID": "prelude/primers-r.html#if-the-cells-never-become-ready",
+    "href": "prelude/primers-r.html#if-the-cells-never-become-ready",
+    "title": "Step 3: R primers",
+    "section": "If the cells never become ready",
+    "text": "If the cells never become ready\nWait 2 or 3 minutes first. The page has to download R before anything runs.\nIf it still does not work:\n\nTry a phone hotspot. Hospital and institutional wifi often block this.\nUse a current Chrome, Edge, Firefox or Safari.\nTurn off any ad blocker for this site.\nUse the R primer reference in RStudio instead. It teaches the same material.\n\nThere is no Stop button on these pages. If you write a loop that never ends, reload the page.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers"
+    ]
+  },
+  {
+    "objectID": "prelude/primers-r.html#step-3-is-done",
+    "href": "prelude/primers-r.html#step-3-is-done",
+    "title": "Step 3: R primers",
+    "section": "Step 3 is done",
+    "text": "Step 3 is done\n→ Step 4 of 4: download the practice data",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-04-dplyr-verbs.html",
+    "href": "prelude/primer-r-04-dplyr-verbs.html",
+    "title": "Primer 4 · The dplyr verbs",
+    "section": "",
+    "text": "ImportantIf the cells below never become ready\n\n\n\nThis page runs R inside your browser. It needs about 22 MB on first load (the R engine, the machinery that runs your code, and dplyr and tibble) and a minute or two on a slow connection. If nothing happens after that, your network is probably blocking it. Work through the R primer in RStudio instead.\nThere is no Stop button. If you write a loop that never ends, reload the page.\nFive verbs. Almost every table you will ever need is some arrangement of these.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 4 · The dplyr verbs"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-04-dplyr-verbs.html#the-dataset",
+    "href": "prelude/primer-r-04-dplyr-verbs.html#the-dataset",
+    "title": "Primer 4 · The dplyr verbs",
+    "section": "The dataset",
+    "text": "The dataset\nWe use one small cohort throughout this page. Twelve people, followed up for a cardiovascular event.\n\n\n\n\n\n\nRun the cells from the top. The first one builds the data that all the others use. If a later cell says object not found, you have skipped it.\n\n\n\n\n\n\n\n\n\n\n\nyears_fu is how long each person was followed. It is shorter for some people, because they had the event or were lost to follow-up.\nAdd those years up and you have person-time: the total time the group was actually watched. It is what you divide by when people were followed for different lengths. Primer 6 is about that.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 4 · The dplyr verbs"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-04-dplyr-verbs.html#filter-keep-rows",
+    "href": "prelude/primer-r-04-dplyr-verbs.html#filter-keep-rows",
+    "title": "Primer 4 · The dplyr verbs",
+    "section": "filter(): keep rows",
+    "text": "filter(): keep rows\nThe condition goes inside. Note ==, two equals signs, for “is equal to”. One equals sign is assignment and will not work here.\n\n\n\n\n\n\n\n\nSeveral conditions, separated by commas, means and:\n\n\n\n\n\n\n\n\nsmoker on its own works because it is already TRUE/FALSE. Writing smoker == TRUE is the same thing, more typing.\nFor or, use |.\nFor “is it one of these”, use %in%. It reads better than 3 |s in a row:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWarningfilter() drops NA rows without telling you\n\n\n\nIf age is missing for someone, age &gt;= 50 is NA, not TRUE. That row disappears from filter(age &gt;= 50) and from filter(age &lt; 50).\nYour 2 groups then do not add up to your total, and nothing warns you. Count your rows before and after every filter.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 4 · The dplyr verbs"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-04-dplyr-verbs.html#select-keep-columns",
+    "href": "prelude/primer-r-04-dplyr-verbs.html#select-keep-columns",
+    "title": "Primer 4 · The dplyr verbs",
+    "section": "select(): keep columns",
+    "text": "select(): keep columns",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 4 · The dplyr verbs"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-04-dplyr-verbs.html#mutate-add-a-column",
+    "href": "prelude/primer-r-04-dplyr-verbs.html#mutate-add-a-column",
+    "title": "Primer 4 · The dplyr verbs",
+    "section": "mutate(): add a column",
+    "text": "mutate(): add a column\nThe new column is computed from existing ones, for every row at once.\n\n\n\n\n\n\n\n\nif_else() takes three things: the test, what to use when it is true, what to use when it is false. For more than two categories, case_when() does the same job with as many branches as you like:\n\n\n\n\n\n\n\n\nRead each line as “if this, then that”. The first matching line wins, so order matters: a 35-year-old is caught by the first line and never reaches the second.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 4 · The dplyr verbs"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-04-dplyr-verbs.html#group_by-and-summarise-the-pair-that-does-the-work",
+    "href": "prelude/primer-r-04-dplyr-verbs.html#group_by-and-summarise-the-pair-that-does-the-work",
+    "title": "Primer 4 · The dplyr verbs",
+    "section": "group_by() and summarise(): the pair that does the work",
+    "text": "group_by() and summarise(): the pair that does the work\ngroup_by() looks like it does nothing. summarise() then collapses each group to a single row.\n\n\n\n\n\n\n\n\nLook at risk. event is TRUE/FALSE, so sum() counts the events and mean() gives the proportion who had one.\nThat proportion is the risk in each district. That is a stratified analysis, in 4 lines.\nn() counts rows in the group and takes no arguments. Put it in every summarise() you write.\nA mean over 3 people and a mean over 300 look identical on the page. The denominator is the only thing that tells them apart.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 4 · The dplyr verbs"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-04-dplyr-verbs.html#putting-it-together",
+    "href": "prelude/primer-r-04-dplyr-verbs.html#putting-it-together",
+    "title": "Primer 4 · The dplyr verbs",
+    "section": "Putting it together",
+    "text": "Putting it together\n\n\n\n\n\n\n\n\nTwo risks: one for smokers, one for non-smokers, among people aged 40 and over. Divide one by the other and you have a risk ratio. That is Primer 7.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 4 · The dplyr verbs"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-04-dplyr-verbs.html#what-you-should-now-be-able-to-do",
+    "href": "prelude/primer-r-04-dplyr-verbs.html#what-you-should-now-be-able-to-do",
+    "title": "Primer 4 · The dplyr verbs",
+    "section": "What you should now be able to do",
+    "text": "What you should now be able to do\n\nKeep rows with filter(), and remember that NA rows vanish from both sides.\nKeep or drop columns with select().\nAdd a computed column with mutate(), using if_else() or case_when().\nProduce a grouped table with group_by() and summarise(), always including n().\nGet a risk from mean() of a logical column, and a rate by dividing by person-time instead.\n\n→ Primer 5: your first plot",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 4 · The dplyr verbs"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-02-tibbles.html",
+    "href": "prelude/primer-r-02-tibbles.html",
+    "title": "Primer 2 · Tibbles",
+    "section": "",
+    "text": "ImportantIf the cells below never become ready\n\n\n\nThis page runs R inside your browser. The first load downloads about 21 MB: R itself, the machinery that runs your code, and the tibble package.\nIf nothing happens after 2 or 3 minutes, your network is blocking it. Work through the R primer in RStudio instead.\nThere is no Stop button. If you write a loop that never ends, reload the page.\nPrimer 1 left you with vectors. Stand several of them side by side, all the same length, and you have a rectangle.\nThat rectangle is what you analyse. One row per observation: a person, a household, a notification. One column per variable. In the tidyverse the rectangle is called a tibble.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 2 · Tibbles"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-02-tibbles.html#building-a-tibble",
+    "href": "prelude/primer-r-02-tibbles.html#building-a-tibble",
+    "title": "Primer 2 · Tibbles",
+    "section": "Building a tibble",
+    "text": "Building a tibble\ntibble() takes named vectors and lines them up as columns. Each one must be the same length.\n\n\n\n\n\n\n\n\nRead the header it printed. # A tibble: 5 × 5 means 5 rows by 5 columns.\nUnder each column name sits its type. &lt;chr&gt; is text. &lt;dbl&gt; is a number with decimals. &lt;lgl&gt; is TRUE/FALSE. A plain data.frame tells you none of that until you ask.\n\n\n\n\n\n\nNoteKnow what one row represents\n\n\n\nMany “how do I do X in R” problems turn out to be data in the wrong shape.\nSay a person appears on 3 rows because they had 3 visits. One row is now a visit, not a person. That is fine, as long as you know it. But if you then count the rows and call it “patients”, you have tripled your sample size without noticing. Before you analyse anything, finish this sentence: “one row is one ____”.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 2 · Tibbles"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-02-tibbles.html#looking-at-one",
+    "href": "prelude/primer-r-02-tibbles.html#looking-at-one",
+    "title": "Primer 2 · Tibbles",
+    "section": "Looking at one",
+    "text": "Looking at one\n4 functions. Use them on every dataset you open, before anything else.\n\n\n\n\n\n\n\n\nsummary() is the fifth, and it is worth the extra second:\n\n\n\n\n\n\n\n\nA minimum age of 3, or a blood pressure of 0, shows up here and nowhere else until it has already ruined an analysis.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 2 · Tibbles"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-02-tibbles.html#getting-a-column-out",
+    "href": "prelude/primer-r-02-tibbles.html#getting-a-column-out",
+    "title": "Primer 2 · Tibbles",
+    "section": "Getting a column out",
+    "text": "Getting a column out\n$ unwraps one column back into the vector it was.\n\n\n\n\n\n\n\n\nThat is the pattern: a tibble is a bundle of vectors, and $ gets one.\nEverything you learned in Primer 1 now applies to a real dataset:",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 2 · Tibbles"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-02-tibbles.html#counting-a-categorical-variable",
+    "href": "prelude/primer-r-02-tibbles.html#counting-a-categorical-variable",
+    "title": "Primer 2 · Tibbles",
+    "section": "Counting a categorical variable",
+    "text": "Counting a categorical variable\ntable() is base R and it is still the fastest way to see what is in a column.\n\n\n\n\n\n\n\n\nCross two columns and you have the beginning of a 2×2 table, which is where Primer 7 starts:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWarningtable() drops missing values silently\n\n\n\nBy default table() does not count NAs and does not tell you it left them out. Your percentages then quietly refer to a smaller denominator than you think. Use table(x, useNA = \"ifany\") whenever the column might have holes.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 2 · Tibbles"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-02-tibbles.html#what-you-should-now-be-able-to-do",
+    "href": "prelude/primer-r-02-tibbles.html#what-you-should-now-be-able-to-do",
+    "title": "Primer 2 · Tibbles",
+    "section": "What you should now be able to do",
+    "text": "What you should now be able to do\n\nBuild a tibble from named, equal-length vectors.\nSay what one row of any dataset represents, before you analyse it.\nLook at a new dataset with nrow, names, str and summary.\nPull a column out with $ and use everything from Primer 1 on it.\nCount categories with table(), and remember that it hides NA by default.\nSee why an overall proportion is not the average of group proportions.\n\n→ Primer 3: packages and the pipe",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 2 · Tibbles"
+    ]
+  },
+  {
+    "objectID": "prelude/install.html",
+    "href": "prelude/install.html",
+    "title": "Step 1: Install R and RStudio",
+    "section": "",
+    "text": "Before you start: the laptop you will use for the webinar, and administrator rights on it. When you finish: R and RStudio are installed and working together.\nYou are installing 2 programs. R does the work. RStudio is the window you look at it through. Install R first.\nThere are 5 things to do on this page. You can skip the fourth if you have never used R on this laptop.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 1: Install R and RStudio"
+    ]
+  },
+  {
+    "objectID": "prelude/install.html#install-r",
+    "href": "prelude/install.html#install-r",
+    "title": "Step 1: Install R and RStudio",
+    "section": "1. Install R",
+    "text": "1. Install R\n\nGo to cran.r-project.org.\nClick the link for your operating system.\nWindows: click base, then the download link. Run the .exe. Accept every default.\nmacOS: click the .pkg for your chip. Apple Silicon (M1, M2, M3, M4) needs the arm64 build. Older Intel Macs need the plain one.\nLinux: follow the CRAN instructions for your distribution.\n\nYou should see: an installer that finishes with no error box.\nIf it does not work: install into the default location. A folder path with spaces or non-English characters in it breaks package installs later.\n\n\n\n\n\n\nTipNot sure which Mac you have?\n\n\n\nClick the Apple menu, then About This Mac. Read the Chip line.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 1: Install R and RStudio"
+    ]
+  },
+  {
+    "objectID": "prelude/install.html#check-that-r-opens",
+    "href": "prelude/install.html#check-that-r-opens",
+    "title": "Step 1: Install R and RStudio",
+    "section": "2. Check that R opens",
+    "text": "2. Check that R opens\n\nOpen R on its own. On Windows, choose R x64 from the Start menu. On macOS, open R.app.\nRead the first line in the console window.\n\nYou should see: a version number of 4.1.0 or higher.\nIf it does not work: go back to 1 above. Do not go on until R itself opens.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 1: Install R and RStudio"
+    ]
+  },
+  {
+    "objectID": "prelude/install.html#install-rstudio",
+    "href": "prelude/install.html#install-rstudio",
+    "title": "Step 1: Install R and RStudio",
+    "section": "3. Install RStudio",
+    "text": "3. Install RStudio\n\nGo to posit.co/download/rstudio-desktop.\nDownload the installer the page offers you.\nRun it. Accept the defaults.\n\nYou should see: RStudio open, with the Console filling the left-hand side. It shows the same R version you read in 2 above. (You will see 3 panes until you open a file, and 4 after that.)\nIf it does not work: if the console says R is missing, close RStudio. Check that R itself opens. Then install RStudio again.\n\n\n\n\n\n\nNoteR and RStudio are 2 different programs\n\n\n\nUpdating one does not update the other. When you update, you have 2 things to update.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 1: Install R and RStudio"
+    ]
+  },
+  {
+    "objectID": "prelude/install.html#point-rstudio-at-the-right-r",
+    "href": "prelude/install.html#point-rstudio-at-the-right-r",
+    "title": "Step 1: Install R and RStudio",
+    "section": "4. Point RStudio at the right R",
+    "text": "4. Point RStudio at the right R\nSkip this step if you have never used R on this laptop.\nMore than one R can be installed at once. Check which one RStudio picked.\n\nIn RStudio, click Tools → Global Options → General.\nRead the R version line at the top.\n\nYou should see: the R you installed in 1 above.\nIf it does not work: click Change, choose the right R, then restart RStudio.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 1: Install R and RStudio"
+    ]
+  },
+  {
+    "objectID": "prelude/install.html#test-the-pipe",
+    "href": "prelude/install.html#test-the-pipe",
+    "title": "Step 1: Install R and RStudio",
+    "section": "5. Test the pipe",
+    "text": "5. Test the pipe\n\nClick once inside the Console pane, on the left.\nType c(1, 2, 3) |&gt; sum() and press Enter.\n\nYou should see: [1] 6.\nIf it does not work: an error here means your R is older than 4.1.0. Go back to 1 above.\n\n\n\n\n\n\nNote6. Install Microsoft Teams\n\n\n\nThe webinar runs on Microsoft Teams. Install the desktop app from Microsoft’s download page and sign in once before 26 December.\nYou should see: Teams opens and shows your name.\nIf it does not work: you can join from the browser with the link CSHR sends, but the desktop app shares screens more smoothly.\n\nWhy this matters\nRStudio looks for R when it starts. Install them the other way round and RStudio reports that R is missing, even when it is not.\n|&gt; is the pipe, and it only exists in R 4.1.0 and newer. So typing it is a better version check than reading a version number: if [1] 6 comes back, your R is new enough for everything on this course.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 1: Install R and RStudio"
+    ]
+  },
+  {
+    "objectID": "prelude/install.html#why-this-matters",
+    "href": "prelude/install.html#why-this-matters",
+    "title": "Step 1: Install R and RStudio",
+    "section": "Why this matters",
+    "text": "Why this matters\nRStudio looks for R when it starts. Install them the other way round and RStudio reports that R is missing, even when it is not.\n|&gt; is the pipe, and it only exists in R 4.1.0 and newer. So typing it is a better version check than reading a version number: if [1] 6 comes back, your R is new enough for everything on this course.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 1: Install R and RStudio"
+    ]
+  },
+  {
+    "objectID": "prelude/install.html#step-1-is-done",
+    "href": "prelude/install.html#step-1-is-done",
+    "title": "Step 1: Install R and RStudio",
+    "section": "Step 1 is done",
+    "text": "Step 1 is done\n→ Step 2 of 4: install the packages",
+    "crumbs": [
+      "Before the webinar",
+      "Step 1: Install R and RStudio"
+    ]
+  },
+  {
+    "objectID": "prelude/data.html",
+    "href": "prelude/data.html",
+    "title": "Step 4: Download the practice data",
+    "section": "",
+    "text": "Before you start: an RStudio Project (see Step 1). When you finish: 5 files in a folder called data inside your Project.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 4: Download the practice data"
+    ]
+  },
+  {
+    "objectID": "prelude/data.html#the-files",
+    "href": "prelude/data.html#the-files",
+    "title": "Step 4: Download the practice data",
+    "section": "The files",
+    "text": "The files\n\n\n\nFile\nSession\nWhat it is\n\n\n\n\nmch_births_raw.csv\n1\nA messy maternal and child health register, 605 rows. Synthetic.\n\n\nmch_births_clean.csv\n1 and homework\nThe same register, cleaned. Your fallback if cleaning goes wrong.\n\n\ndata_dictionary.csv\n1\nWhat each register column means\n\n\ndistrict_caesarean.csv\n2\n713 Indian districts, NFHS-6 indicators\n\n\ndistrict_dictionary.csv\n2\nWhat each district column means\n\n\n\nRight-click each link and choose Save link as. Save all 5 into the data folder of your Project.\nYou should see: in RStudio’s Files pane, a data folder with 5 files.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 4: Download the practice data"
+    ]
+  },
+  {
+    "objectID": "prelude/data.html#check-it-worked",
+    "href": "prelude/data.html#check-it-worked",
+    "title": "Step 4: Download the practice data",
+    "section": "Check it worked",
+    "text": "Check it worked\nlibrary(tidyverse)\nread_csv(\"data/mch_births_raw.csv\") |&gt; nrow()      # 605\nread_csv(\"data/district_caesarean.csv\") |&gt; nrow()  # 713\n\n\n\n\n\n\nImportantAbout the data\n\n\n\nThe Session 1 register is synthetic. No real person, place or record is in it. “Saraswati district” and its blocks are fictional.\nThe Session 2 district indicators come from the NFHS-6 district fact sheets. The hotspot and hotspot_sector columns come from Dr. Arun Mitra’s ongoing analysis of caesarean sections. They are unpublished and for teaching only. Please do not cite or reuse them.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 4: Download the practice data"
+    ]
+  },
+  {
+    "objectID": "prelude/data.html#short-of-time",
+    "href": "prelude/data.html#short-of-time",
+    "title": "Step 4: Download the practice data",
+    "section": "Short of time?",
+    "text": "Short of time?\nLook at the register once in RStudio: View(read_csv(\"data/mch_births_raw.csv\")). Can you spot anything wrong? We start there on Saturday.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 4: Download the practice data"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "R for Public Health Data Science",
+    "section": "",
+    "text": "Two hands-on sessions that take a public health question from raw data to a reproducible report, in R.\nSession 1 follows a district maternal health register: is low birth weight more common among babies of Scheduled Tribe mothers, and why? Session 2 moves to real district-level NFHS data on caesarean sections: how do caesarean hotspot districts differ from the rest?"
+  },
+  {
+    "objectID": "index.html#the-sessions",
+    "href": "index.html#the-sessions",
+    "title": "R for Public Health Data Science",
+    "section": "The sessions",
+    "text": "The sessions\n\n\n\n\nDate\nTheme\nMaterials\n\n\n\n\nSession 1\nSat 26 Dec, 3:00–4:30 PM\nFrom a public health question to tidy data\nSession page · Slides\n\n\nSession 2\nSun 27 Dec, 3:00–4:30 PM\nFrom evidence to communication\nSession page · Slides"
+  },
+  {
+    "objectID": "index.html#who-this-is-for",
+    "href": "index.html#who-this-is-for",
+    "title": "R for Public Health Data Science",
+    "section": "Who this is for",
+    "text": "Who this is for\nPublic health students, professionals and researchers. No programming is assumed. You need a laptop with R, RStudio and Microsoft Teams installed."
+  },
+  {
+    "objectID": "index.html#resource-person",
+    "href": "index.html#resource-person",
+    "title": "R for Public Health Data Science",
+    "section": "Resource person",
+    "text": "Resource person\nDr. Arun Mitra Peddireddy, Department of Community Medicine and Family Medicine, AIIMS Bibinagar."
+  },
+  {
+    "objectID": "index.html#how-to-use-this-site",
+    "href": "index.html#how-to-use-this-site",
+    "title": "R for Public Health Data Science",
+    "section": "How to use this site",
+    "text": "How to use this site\n\nBefore the webinar: install, check, practise in the browser, download the data.\nSession pages: the plan, the scripts and the exercises, with solutions.\nResources: cheatsheet, troubleshooting, glossary and further reading.\n\n\n\n\n\n\n\nMaterials are licensed CC BY 4.0; code is MIT. The Session 2 hotspot groups come from unpublished research and are for teaching only."
+  },
+  {
+    "objectID": "prelude/check-setup.html",
+    "href": "prelude/check-setup.html",
+    "title": "Step 2: Install the packages",
+    "section": "",
+    "text": "Before you start: Step 1 finished, and RStudio open. When you finish: the packages installed, and a check that says your laptop is ready.\nThere are no files to download. Both lines below run straight from this site.\nThere are 2 things to do on this page, and a third only if something fails.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 2: Install the packages"
+    ]
+  },
+  {
+    "objectID": "prelude/check-setup.html#install-the-packages",
+    "href": "prelude/check-setup.html#install-the-packages",
+    "title": "Step 2: Install the packages",
+    "section": "1. Install the packages",
+    "text": "1. Install the packages\n\nOpen RStudio.\nClick once inside the Console pane, on the left.\nCopy the line below. Paste it into the Console. Press Enter.\n\nsource(\"https://drarunmitra.github.io/cshr-r4phds/setup/install_packages.R\")\n\nLeave the computer alone until it finishes.\n\nYou should see: lines of text scrolling past, naming each package as it installs. You are finished when the &gt; prompt comes back and stops moving.\nOn a first run this takes a while. Start it and go and do something else.\nIf it does not work: if R asks Do you want to install from sources the package which needs compilation?, type n and press Enter.\n\n\n\n\n\n\nWarningDo not interrupt it\n\n\n\nClose RStudio part way through and some packages are left half-installed. The line above installs only what is still missing, so run it again and let it finish.\nRed text in R is not always an error. Most of it is ordinary progress output.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 2: Install the packages"
+    ]
+  },
+  {
+    "objectID": "prelude/check-setup.html#run-the-check",
+    "href": "prelude/check-setup.html#run-the-check",
+    "title": "Step 2: Install the packages",
+    "section": "2. Run the check",
+    "text": "2. Run the check\n\nClick once inside the Console pane.\nCopy the line below. Paste it into the Console. Press Enter.\n\nsource(\"https://drarunmitra.github.io/cshr-r4phds/setup/check_setup.R\")\nYou should see: a line for each check, then this:\nYou are ready for 26 December. See you on Teams.\nIf it does not work: read Troubleshooting first. Then read the line that starts with a cross; it names the fix.\n\n\n\nSymbol\nMeans\n\n\n\n\n✔\nthat check passed\n\n\n!\na warning; usually fine, read the text\n\n\n✖\nthat check failed; fix this one",
+    "crumbs": [
+      "Before the webinar",
+      "Step 2: Install the packages"
+    ]
+  },
+  {
+    "objectID": "prelude/check-setup.html#email-us-if-anything-failed",
+    "href": "prelude/check-setup.html#email-us-if-anything-failed",
+    "title": "Step 2: Install the packages",
+    "section": "3. Email us if anything failed",
+    "text": "3. Email us if anything failed\nOnly if you saw a cross.\n\nSelect the whole check output in the Console and copy it.\nEmail it to the Teams chat at the start of Session 1, with a screenshot.\nSay which operating system you use, and its version, and paste the output of sessionInfo().\n\nYou should see: the email in your Sent folder.\nIf it does not work: paste the output as text, not as a screenshot. We cannot search a picture.\n\n\n\n\n\n\nNoteWhy this matters\n\n\n\nR on its own does very little. Packages do the work. The script installs 16 of them, plus everything they depend on.\nThe check tests behaviour, not only what sits on disk. It runs epitools on a 2×2 table with a known answer. A broken install fails now, not in front of the class.\nTell us about a failure early. A problem we see on Wednesday is a working laptop by Friday.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 2: Install the packages"
+    ]
+  },
+  {
+    "objectID": "prelude/check-setup.html#step-2-is-done",
+    "href": "prelude/check-setup.html#step-2-is-done",
+    "title": "Step 2: Install the packages",
+    "section": "Step 2 is done",
+    "text": "Step 2 is done\n→ Step 3 of 4: the R primers",
+    "crumbs": [
+      "Before the webinar",
+      "Step 2: Install the packages"
+    ]
+  },
+  {
+    "objectID": "prelude/index.html",
+    "href": "prelude/index.html",
+    "title": "Before the webinar",
+    "section": "",
+    "text": "Before you start: the laptop you will use for the webinar. When you finish: your laptop runs R, you have written R code, and the practice data is in a folder.",
+    "crumbs": [
+      "Before the webinar"
+    ]
+  },
+  {
+    "objectID": "prelude/index.html#the-4-steps",
+    "href": "prelude/index.html#the-4-steps",
+    "title": "Before the webinar",
+    "section": "The 4 steps",
+    "text": "The 4 steps\n\n\n\n\nStep\nGo here\n\n\n\n\n☐\n1. Install R, RStudio and Microsoft Teams\nStep 1\n\n\n☐\n2. Install the packages and run the check\nStep 2\n\n\n☐\n3. R primers, in your browser\nStep 3\n\n\n☐\n4. Download the practice data\nStep 4\n\n\n\nDo Step 1 first.",
+    "crumbs": [
+      "Before the webinar"
+    ]
+  },
+  {
+    "objectID": "prelude/index.html#short-of-time",
+    "href": "prelude/index.html#short-of-time",
+    "title": "Before the webinar",
+    "section": "Short of time?",
+    "text": "Short of time?\nDo Steps 1, 2 and 4. Without them you cannot do the hands-on work. Step 3 can wait: Session 1 re-teaches the R basics.",
+    "crumbs": [
+      "Before the webinar"
+    ]
+  },
+  {
+    "objectID": "prelude/index.html#stuck",
+    "href": "prelude/index.html#stuck",
+    "title": "Before the webinar",
+    "section": "Stuck?",
+    "text": "Stuck?\nRead Troubleshooting. If it is still stuck, post the first line of the error in the Teams chat at the start of Session 1. You can follow along in the browser while we fix it.",
+    "crumbs": [
+      "Before the webinar"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-01-objects.html",
+    "href": "prelude/primer-r-01-objects.html",
+    "title": "Primer 1 · Objects, functions and vectors",
+    "section": "",
+    "text": "ImportantIf the cells below never become ready\n\n\n\nThis page runs R inside your browser. The first load downloads about 17 MB: R itself, plus the machinery that runs your code. On a slow connection that takes a minute or two.\nIf nothing happens after that, your network is blocking it. Work through the R primer in RStudio instead. It teaches the same material.\nThere is no Stop button. If you write a loop that never ends, reload the page.\nThree ideas carry most of the R in this course. R stores things in objects, you do things with functions, and the commonest object is a vector. Run the cells, change the numbers, and try things that might not work.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 1 · Objects, functions and vectors"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-01-objects.html#objects",
+    "href": "prelude/primer-r-01-objects.html#objects",
+    "title": "Primer 1 · Objects, functions and vectors",
+    "section": "Objects",
+    "text": "Objects\n&lt;- is the assignment arrow. It puts the thing on its right into the name on its left.\n\n\n\n\n\n\n\n\nNothing printed when you assigned. R stored the value silently. Typing the name on its own line is what prints it.\nChange 2400 to a number from your own work and run it again.\n\n\n\n\n\n\nYou will see = used for assignment in other people’s code. It mostly works. Use &lt;- anyway: it is the convention, and = means something different inside a function call, which is exactly where beginners get caught.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 1 · Objects, functions and vectors"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-01-objects.html#functions",
+    "href": "prelude/primer-r-01-objects.html#functions",
+    "title": "Primer 1 · Objects, functions and vectors",
+    "section": "Functions",
+    "text": "Functions\nA function is a verb. It takes arguments in brackets, separated by commas, and gives back a value.\n\n\n\n\n\n\n\n\nround(3.14159, 2) passed 2 arguments: the number, and how many decimal places. Most confusion about R functions is confusion about which argument is which.\nYou can name arguments, and then the order stops mattering:",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 1 · Objects, functions and vectors"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-01-objects.html#vectors",
+    "href": "prelude/primer-r-01-objects.html#vectors",
+    "title": "Primer 1 · Objects, functions and vectors",
+    "section": "Vectors",
+    "text": "Vectors\nA vector is several values of the same type in a row. c() combines them. The c is for combine.\n\n\n\n\n\n\n\n\nFunctions applied to a vector work on every element at once. There is no loop to write.\n\n\n\n\n\n\n\n\nArithmetic works the same way. This is vectorisation, and it is why R code for data work is usually short.\n\n\n\n\n\n\n\n\nSix divisions, one line, no loop.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 1 · Objects, functions and vectors"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-01-objects.html#types",
+    "href": "prelude/primer-r-01-objects.html#types",
+    "title": "Primer 1 · Objects, functions and vectors",
+    "section": "Types",
+    "text": "Types\nA vector holds one type. The 3 you will meet most often:\n\n\n\n\n\n\n\n\nMix them and R quietly converts everything to the most forgiving type, usually character. This is a common source of “why is my column text?”.\n\n\n\n\n\n\n\n\nLook at what happened: 14 became \"14\", with quotation marks. You can no longer take its mean.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 1 · Objects, functions and vectors"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-01-objects.html#comparison-and-why-logicals-matter",
+    "href": "prelude/primer-r-01-objects.html#comparison-and-why-logicals-matter",
+    "title": "Primer 1 · Objects, functions and vectors",
+    "section": "Comparison, and why logicals matter",
+    "text": "Comparison, and why logicals matter\nComparing a vector gives you a logical vector, one answer per element.\n\n\n\n\n\n\n\n\nAnd a logical vector sums as if TRUE were 1 and FALSE were 0. So sum() counts, and mean() gives a proportion.\n\n\n\n\n\n\n\n\nThat second line is prevalence in miniature: the share of a group who have something. Primer 6 does it properly.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 1 · Objects, functions and vectors"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-01-objects.html#missing-values",
+    "href": "prelude/primer-r-01-objects.html#missing-values",
+    "title": "Primer 1 · Objects, functions and vectors",
+    "section": "Missing values",
+    "text": "Missing values\nReal data has holes. R writes a hole as NA, and it is contagious on purpose: the mean of a set of numbers you do not fully know is not knowable.\n\n\n\n\n\n\n\n\nYou get NA, not an error. R is telling you the answer depends on the 2 values you do not have.\nTo average only the ones you do have, say so:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWarningna.rm = TRUE is a decision, not a fix\n\n\n\nIt changes the question. You asked for the mean of 7 people. You now have the mean of the 5 you measured.\nSometimes that is fine. Sometimes the 2 missing people are missing because they were the sickest. Then it is not fine. Ask why the values are missing before you drop them.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 1 · Objects, functions and vectors"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-01-objects.html#what-you-should-now-be-able-to-do",
+    "href": "prelude/primer-r-01-objects.html#what-you-should-now-be-able-to-do",
+    "title": "Primer 1 · Objects, functions and vectors",
+    "section": "What you should now be able to do",
+    "text": "What you should now be able to do\n\nStore a value in a name with &lt;-, and print it by typing the name.\nCall a function with positional or named arguments.\nBuild a vector with c(), and apply a function to all of it at once.\nRecognise the three common types, and why mixing them turns numbers to text.\nCount and take proportions with sum() and mean() over a comparison.\nSee NA for what it is, and decide about it deliberately.\n\n→ Primer 2: tibbles",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 1 · Objects, functions and vectors"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-03-packages-pipe.html",
+    "href": "prelude/primer-r-03-packages-pipe.html",
+    "title": "Primer 3 · Packages and the pipe",
+    "section": "",
+    "text": "ImportantIf the cells below never become ready\n\n\n\nThis page runs R inside your browser. It needs about 22 MB on first load (the R engine, the machinery that runs your code, and dplyr) and a minute or two on a slow connection. If nothing happens after that, your network is probably blocking it. Work through the R primer in RStudio instead.\nThere is no Stop button. If you write a loop that never ends, reload the page.\nTwo small things that change how all your later code looks.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 3 · Packages and the pipe"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-03-packages-pipe.html#packages",
+    "href": "prelude/primer-r-03-packages-pipe.html#packages",
+    "title": "Primer 3 · Packages and the pipe",
+    "section": "Packages",
+    "text": "Packages\nBase R ships with a few thousand functions. Everything else lives in packages other people wrote and published. Using one is 2 steps, and people mix them up:\n\n\n\n\n\n\n\n\nStep\nCommand\nHow often\n\n\n\n\nInstall: get it onto your disk\ninstall.packages(\"dplyr\")\nonce, ever\n\n\nLoad: make it available now\nlibrary(dplyr)\nevery session\n\n\n\nInstalling is like buying a book. Loading is like taking it off the shelf. You buy once; you take it off the shelf every time you want to read it.\n\n\n\n\n\n\nImportantThis browser does one thing your own R will not\n\n\n\nThis page has already loaded dplyr for you before you ran anything. Your own RStudio will not. There, every script starts with its library() calls, and a script that forgets them fails with could not find function.\nSo the library(dplyr) line below is a no-op here and essential there. Type it anyway. It is the habit that matters, and a missing library() is a common reason a script that worked yesterday fails today.\n\n\n\n\n\n\n\n\n\n\ninstall.packages() goes in your console, never in a script.\nA script that reinstalls its packages every run takes 4 minutes to do 2 seconds of work. On a machine with no internet it fails outright.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 3 · Packages and the pipe"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-03-packages-pipe.html#the-pipe",
+    "href": "prelude/primer-r-03-packages-pipe.html#the-pipe",
+    "title": "Primer 3 · Packages and the pipe",
+    "section": "The pipe",
+    "text": "The pipe\nRead this and try to say what it does:\n\n\n\n\n\n\n\n\nYou had to read it inside out: the innermost bracket happens first. That is the opposite of the order you would describe the work in.\n|&gt; is the native pipe. It takes the thing on its left and makes it the first argument of the function on its right. Same answer, read left to right:\n\n\n\n\n\n\n\n\n“Take these numbers, average them, square-root that, round to two places.” That sentence and that code are now in the same order.\n\n\n\n\n\n\nNoteTyping it\n\n\n\nRStudio has a shortcut: Ctrl+Shift+M on Windows and Linux, Cmd+Shift+M on macOS. By default it inserts the other pipe, %&gt;%. Turn on the native one in Tools → Global Options → Code → Use native pipe operator.\nYou will meet %&gt;% in older code and older books. It behaves almost identically. We use |&gt; because it is part of R itself and needs no package.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 3 · Packages and the pipe"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-03-packages-pipe.html#why-this-matters-more-than-it-looks",
+    "href": "prelude/primer-r-03-packages-pipe.html#why-this-matters-more-than-it-looks",
+    "title": "Primer 3 · Packages and the pipe",
+    "section": "Why this matters more than it looks",
+    "text": "Why this matters more than it looks\nAn analysis is a sequence: start with data, keep some rows, add a column, group it, summarise it. Written with nested brackets, that sequence is written backwards and is very hard to edit. Written with pipes it is a list of steps you can add to, comment out, or reorder.\n\n\n\n\n\n\n\n\nComment out any one line with a # and the rest still runs. That is the real payoff, and it is why the next primer is entirely pipes.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 3 · Packages and the pipe"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-03-packages-pipe.html#a-pipe-is-not-magic",
+    "href": "prelude/primer-r-03-packages-pipe.html#a-pipe-is-not-magic",
+    "title": "Primer 3 · Packages and the pipe",
+    "section": "A pipe is not magic",
+    "text": "A pipe is not magic\nIt only ever does one thing: put the left side into the first argument slot on the right. These two are identical:\n\n\n\n\n\n\n\n\nIf a function needs the piped value somewhere other than first, the pipe cannot help you, and you write the call normally. That is uncommon in the tidyverse, because tidyverse functions are designed to take the data first for exactly this reason.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 3 · Packages and the pipe"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-03-packages-pipe.html#what-you-should-now-be-able-to-do",
+    "href": "prelude/primer-r-03-packages-pipe.html#what-you-should-now-be-able-to-do",
+    "title": "Primer 3 · Packages and the pipe",
+    "section": "What you should now be able to do",
+    "text": "What you should now be able to do\n\nTell installing a package from loading one, and say where each belongs.\nStart every script with its library() calls, even though this browser does not make you.\nRead and write a |&gt; pipeline, and explain why it reads better than nested brackets.\nRecognise %&gt;% in other people’s code as the older equivalent.\n\n→ Primer 4: the dplyr verbs",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 3 · Packages and the pipe"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html",
+    "href": "prelude/primer-r-05-first-plot.html",
+    "title": "Primer 5 · Your first plot",
+    "section": "",
+    "text": "ImportantThis is the heavy page\n\n\n\nThis page needs about 37 MB on first load, because drawing plots in a browser means downloading ggplot2 and everything it depends on. On a fast connection expect around 30 seconds before the first cell will run; on a slow or shared connection, considerably longer.\nOpen this one before the webinar. Your browser keeps the download for 7 days, so a page you open this week costs nothing on the day.\nIf the cells never become ready, your network is blocking it. The static R primer covers the same material for RStudio.\nThere is no Stop button. If you write a loop that never ends, reload the page.\nggplot2 is not a menu of chart types. It is a grammar: you say what data to use, which variable maps to which visual property, and what shape to draw. Three decisions, three pieces of code.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html#the-three-pieces",
+    "href": "prelude/primer-r-05-first-plot.html#the-three-pieces",
+    "title": "Primer 5 · Your first plot",
+    "section": "The three pieces",
+    "text": "The three pieces\n\n\n\n\n\n\n\n\nRead it in three parts:\n\n\n\nPart\nSays\n\n\n\n\nggplot(survey, ...)\nuse this dataset\n\n\naes(x = age, y = sbp)\nput age on the x axis, blood pressure on y\n\n\ngeom_point()\ndraw each row as a point\n\n\n\naes() is short for aesthetic mapping: it connects a column in your data to something you can see. geom_ functions say what shape to draw.\n\n\n\n\n\n\nWarningLayers join with +, not |&gt;\n\n\n\nThis is the one place in the tidyverse where the pipe does not apply. ggplot2 is older than the pipe and uses + to add layers. Using |&gt; here gives an error that does not explain itself.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html#mapping-a-third-variable",
+    "href": "prelude/primer-r-05-first-plot.html#mapping-a-third-variable",
+    "title": "Primer 5 · Your first plot",
+    "section": "Mapping a third variable",
+    "text": "Mapping a third variable\nAnything inside aes() is driven by the data. Map smoker to colour and ggplot2 splits the points and builds a legend for you:\n\n\n\n\n\n\n\n\nNote where size = 3 went: outside aes(). That is the rule, and it is easy to get wrong the first time.\n\nInside aes() — “this property comes from a column”.\nOutside aes() — “this property is a fixed setting for the whole layer”.\n\ncolour = smoker inside means colour by the smoking column. colour = \"blue\" outside would mean make every point blue.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html#distributions-the-histogram",
+    "href": "prelude/primer-r-05-first-plot.html#distributions-the-histogram",
+    "title": "Primer 5 · Your first plot",
+    "section": "Distributions: the histogram",
+    "text": "Distributions: the histogram\nOne variable, so only x. A histogram counts how many observations fall in each bin.\n\n\n\n\n\n\n\n\nChange binwidth to 5, then to 25, and run it again. The data has not changed; the story has. Always say what binwidth you used.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html#comparing-groups-the-boxplot",
+    "href": "prelude/primer-r-05-first-plot.html#comparing-groups-the-boxplot",
+    "title": "Primer 5 · Your first plot",
+    "section": "Comparing groups: the boxplot",
+    "text": "Comparing groups: the boxplot\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteA boxplot of 7 points looks as confident as one of 600\n\n\n\nEach box here rests on 6 or 7 observations. A box drawn over that few points looks as authoritative as one drawn over 600. Add the points on top so the reader can see how thin the evidence is:\nggplot(survey, aes(x = district, y = sbp)) +\n  geom_boxplot(outlier.shape = NA) +\n  geom_jitter(width = 0.15, alpha = 0.6)",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html#counting-categories-the-bar-chart",
+    "href": "prelude/primer-r-05-first-plot.html#counting-categories-the-bar-chart",
+    "title": "Primer 5 · Your first plot",
+    "section": "Counting categories: the bar chart",
+    "text": "Counting categories: the bar chart\ngeom_bar() counts rows for you. Give it only an x.\n\n\n\n\n\n\n\n\nIf you already have the counts in a column, use geom_col() instead, which draws the number you give it rather than counting rows.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html#summarise-first-then-plot",
+    "href": "prelude/primer-r-05-first-plot.html#summarise-first-then-plot",
+    "title": "Primer 5 · Your first plot",
+    "section": "Summarise first, then plot",
+    "text": "Summarise first, then plot\nMost real plots are not drawn from the raw rows. You summarise with the Primer 4 verbs, then pipe the result into ggplot().\nNote the join in the middle: |&gt; between the dplyr steps, then + between the ggplot layers. That switch is the whole trick.\n\n\n\n\n\n\n\n\ngeom_col() here, not geom_bar(): you have already worked out the number, so you want it drawn, not counted again.\nAdd filter(n &gt;= 7) as a line after summarise() and run it again. Hassan disappears, because only 6 people there were surveyed. The pipeline is a list of steps, so you can insert one anywhere.\nIt has to go after summarise(), because that is the step that creates the n column. Put it before and R will tell you n does not exist.\n\n\n\n\n\n\nNoteWhy summarise before plotting\n\n\n\nA bar chart of raw rows can only ever show counts. The moment you want a percentage, a mean, a rate or a risk on the y axis, you have to compute it first. That is why dplyr and ggplot2 are taught together.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html#labels-are-not-decoration",
+    "href": "prelude/primer-r-05-first-plot.html#labels-are-not-decoration",
+    "title": "Primer 5 · Your first plot",
+    "section": "Labels are not decoration",
+    "text": "Labels are not decoration\nA plot that needs you standing next to it is not finished. labs() is the cheapest improvement you can make to one.\n\n\n\n\n\n\n\n\nTwo habits worth copying from that cell:\n\nThe title says what the reader should conclude, not what the axes are. “Systolic blood pressure rises with age” beats “Scatter plot of SBP by age”.\nThe caption says the data is simulated. If your data is real, the caption is where the source goes.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html#what-you-should-now-be-able-to-do",
+    "href": "prelude/primer-r-05-first-plot.html#what-you-should-now-be-able-to-do",
+    "title": "Primer 5 · Your first plot",
+    "section": "What you should now be able to do",
+    "text": "What you should now be able to do\n\nBuild a plot from data, an aes() mapping, and a geom_.\nTell when something goes inside aes() (it comes from a column) and when it goes outside (it is a fixed setting).\nDraw a scatter plot, a histogram, a boxplot and a bar chart.\nAdd layers with +, not |&gt;.\nLabel a plot so it survives being separated from you.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/primer-r-05-first-plot.html#you-have-finished-the-r-primers",
+    "href": "prelude/primer-r-05-first-plot.html#you-have-finished-the-r-primers",
+    "title": "Primer 5 · Your first plot",
+    "section": "You have finished the R primers",
+    "text": "You have finished the R primers\n→ Step 4: download the practice data. They are lighter than this page.",
+    "crumbs": [
+      "Before the webinar",
+      "Step 3: R primers",
+      "Primer 5 · Your first plot"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html",
+    "href": "prelude/r-primer.html",
+    "title": "R primer (reference)",
+    "section": "",
+    "text": "Use this page if the browser primers will not run on your network, or if you prefer to work in RStudio.\nEverything taught in the browser primers is taught here, including the 2×2 table from Primer 7. The difference is that you run the code in your own R, so you also have to load packages yourself.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#objects",
+    "href": "prelude/r-primer.html#objects",
+    "title": "R primer (reference)",
+    "section": "Objects",
+    "text": "Objects\n&lt;- puts the value on its right into the name on its left.\nn_screened &lt;- 2400\ndistrict   &lt;- \"Kolar\"\n\nn_screened\ndistrict\nNothing prints when you assign. Typing the name on its own line prints it.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#functions",
+    "href": "prelude/r-primer.html#functions",
+    "title": "R primer (reference)",
+    "section": "Functions",
+    "text": "Functions\nA function takes arguments in brackets and returns a value.\nsqrt(144)                     # 12\nround(3.14159, 2)             # 3.14\nround(x = 3.14159, digits = 2)  # the same, with the arguments named",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#vectors",
+    "href": "prelude/r-primer.html#vectors",
+    "title": "R primer (reference)",
+    "section": "Vectors",
+    "text": "Vectors\nc() combines values of the same type.\ncases &lt;- c(14, 22, 31, 27, 19, 11)\n\nlength(cases)   # 6\nsum(cases)      # 124\nmean(cases)     # 20.66667\nrange(cases)    # 11 31\nArithmetic applies to the whole vector at once. There is no loop to write.\ncases      &lt;- c(14, 22, 31, 27, 19, 11)\npopulation &lt;- c(12000, 12000, 12500, 12500, 13000, 13000)\n\ncases / population * 1000",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#types",
+    "href": "prelude/r-primer.html#types",
+    "title": "R primer (reference)",
+    "section": "Types",
+    "text": "Types\ncounts   &lt;- c(14, 22, 31)                    # numeric\ndistrict &lt;- c(\"Kolar\", \"Tumkur\", \"Hassan\")   # character\nexposed  &lt;- c(TRUE, FALSE, TRUE)             # logical\n\nclass(counts)\nMixing types converts everything to the most forgiving one, usually character. That is how a column of numbers becomes text.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#comparison-and-counting",
+    "href": "prelude/r-primer.html#comparison-and-counting",
+    "title": "R primer (reference)",
+    "section": "Comparison and counting",
+    "text": "Comparison and counting\nA comparison returns one TRUE or FALSE per element. sum() then counts, and mean() gives a proportion.\nage &lt;- c(34, 51, 22, 67, 45, 19, 58, 40)\n\nage &gt;= 45          # TRUE/FALSE for each\nsum(age &gt;= 45)     # 4\nmean(age &gt;= 45)    # 0.5\nmean() of a comparison is prevalence in miniature.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#missing-values",
+    "href": "prelude/r-primer.html#missing-values",
+    "title": "R primer (reference)",
+    "section": "Missing values",
+    "text": "Missing values\nsbp &lt;- c(128, 142, NA, 136, 151, NA, 119)\n\nmean(sbp)                 # NA\nmean(sbp, na.rm = TRUE)   # 135.2\nsum(is.na(sbp))           # 2\nna.rm = TRUE changes the question from “the mean of these 7 people” to “the mean of the 5 we measured”. Ask why the values are missing before you drop them.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#tibbles",
+    "href": "prelude/r-primer.html#tibbles",
+    "title": "R primer (reference)",
+    "section": "Tibbles",
+    "text": "Tibbles\nA tibble is several equal-length vectors side by side: one row per observation, one column per variable.\nlibrary(dplyr)\n\nparticipants &lt;- tibble(\n  id       = c(\"P01\", \"P02\", \"P03\", \"P04\", \"P05\"),\n  district = c(\"Kolar\", \"Kolar\", \"Tumkur\", \"Hassan\", \"Tumkur\"),\n  age      = c(34, 51, 22, 67, 45),\n  smoker   = c(TRUE, FALSE, FALSE, TRUE, TRUE),\n  sbp      = c(128, 142, 118, 156, 134)\n)\n\nparticipants\nLook at any new dataset with these before you analyse it.\nnrow(participants)\nnames(participants)\nstr(participants)\nsummary(participants)\n$ pulls a column back out as a vector.\nparticipants$age\nmean(participants$sbp)\nmean(participants$smoker)          # proportion of smokers\nsum(participants$sbp &gt;= 140)       # how many have raised BP\ntable() counts a categorical column. It hides NA unless you ask.\ntable(participants$district)\ntable(participants$district, useNA = \"ifany\")",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#a-dataset-to-practise-on",
+    "href": "prelude/r-primer.html#a-dataset-to-practise-on",
+    "title": "R primer (reference)",
+    "section": "A dataset to practise on",
+    "text": "A dataset to practise on\nThe examples below use survey. Build it by running this once.\nlibrary(dplyr)\n\nset.seed(2026)\n\nsurvey &lt;- tibble(\n  id           = sprintf(\"S%03d\", 1:200),\n  district     = sample(c(\"Kolar\", \"Tumkur\", \"Hassan\"), 200, replace = TRUE),\n  residence    = sample(c(\"Urban\", \"Rural\"), 200, replace = TRUE),\n  sex          = sample(c(\"Female\", \"Male\"), 200, replace = TRUE),\n  age          = round(runif(200, 18, 80))\n) |&gt;\n  mutate(\n    sbp          = round(rnorm(200, 104 + 0.38 * age, 14)),\n    dbp          = round(rnorm(200, 68 + 0.14 * age, 9)),\n    hypertension = sbp &gt;= 140 | dbp &gt;= 90\n  )\n\nglimpse(survey)\nThese numbers are made up. They exist so the code below has something to run on.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#packages",
+    "href": "prelude/r-primer.html#packages",
+    "title": "R primer (reference)",
+    "section": "Packages",
+    "text": "Packages\n2 separate steps, and people mix them up.\n\n\n\nStep\nCommand\nHow often\n\n\n\n\nInstall\ninstall.packages(\"dplyr\")\nonce, ever\n\n\nLoad\nlibrary(dplyr)\nevery session\n\n\n\ninstall.packages() belongs in the Console, never in a script.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#the-native-pipe",
+    "href": "prelude/r-primer.html#the-native-pipe",
+    "title": "R primer (reference)",
+    "section": "The native pipe",
+    "text": "The native pipe\n|&gt; puts the value on its left into the first argument of the function on its right.\n# Nested: read inside out\nround(sqrt(mean(c(4, 9, 16, 25, 36))), 2)\n\n# Piped: read left to right\nc(4, 9, 16, 25, 36) |&gt;\n  mean() |&gt;\n  sqrt() |&gt;\n  round(2)\nTurn on the native pipe shortcut in Tools → Global Options → Code → Use native pipe operator. The shortcut is Ctrl+Shift+M, or Cmd+Shift+M on macOS.\nYou will see %&gt;% in older code. It behaves almost the same. We use |&gt; because it is part of R itself.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#the-5-dplyr-verbs",
+    "href": "prelude/r-primer.html#the-5-dplyr-verbs",
+    "title": "R primer (reference)",
+    "section": "The 5 dplyr verbs",
+    "text": "The 5 dplyr verbs\n\n\n\nVerb\nDoes what\n\n\n\n\nfilter()\nkeeps rows matching a condition\n\n\nselect()\nkeeps columns you name\n\n\nmutate()\nadds or changes a column\n\n\ngroup_by()\nsplits into groups\n\n\nsummarise()\ncollapses each group to one row\n\n\n\nlibrary(dplyr)\n\nsurvey |&gt; filter(residence == \"Urban\")\nsurvey |&gt; filter(residence == \"Urban\", age &gt;= 50)\nsurvey |&gt; filter(district %in% c(\"Kolar\", \"Hassan\"))\n\nsurvey |&gt; select(id, age, sbp)\nsurvey |&gt; select(-dbp)\n\nsurvey |&gt; mutate(age_group = if_else(age &gt;= 50, \"50+\", \"under 50\"))\n\nsurvey |&gt;\n  mutate(age_band = case_when(\n    age &lt; 40 ~ \"under 40\",\n    age &lt; 60 ~ \"40-59\",\n    .default = \"60+\"\n  ))\nfilter() drops rows where the condition is NA, silently. Count your rows before and after.\nsurvey |&gt;\n  group_by(district) |&gt;\n  summarise(\n    n            = n(),\n    mean_age     = round(mean(age), 1),\n    n_hypertense = sum(hypertension),\n    prevalence   = round(mean(hypertension), 3)\n  )\nPut n() in every summarise() you write. A mean over 3 people and one over 300 look the same on the page without it.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#plots",
+    "href": "prelude/r-primer.html#plots",
+    "title": "R primer (reference)",
+    "section": "Plots",
+    "text": "Plots\n3 pieces: the data, the aes() mapping, and a geom_.\nlibrary(ggplot2)\n\nggplot(survey, aes(x = age, y = sbp)) +\n  geom_point()\nLayers join with +, not |&gt;.\nInside aes() means the property comes from a column. Outside aes() means it is a fixed setting for the whole layer.\nggplot(survey, aes(x = age, y = sbp, colour = residence)) +\n  geom_point(size = 2, alpha = 0.6)\nggplot(survey, aes(x = sbp)) +\n  geom_histogram(binwidth = 10, colour = \"white\")\n\nggplot(survey, aes(x = district, y = sbp)) +\n  geom_boxplot()\n\nggplot(survey, aes(x = district, fill = hypertension)) +\n  geom_bar(position = \"dodge\")\nLabel every plot. A title that states the finding beats one that names the axes.\nggplot(survey, aes(x = age, y = sbp, colour = residence)) +\n  geom_point(size = 2, alpha = 0.6) +\n  labs(\n    title    = \"Systolic blood pressure rises with age in both urban and rural adults\",\n    x        = \"Age (years)\",\n    y        = \"Systolic BP (mmHg)\",\n    colour   = \"Residence\",\n    caption  = \"Simulated data for teaching.\"\n  ) +\n  theme_minimal()",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#epidemiological-measures-from-a-22",
+    "href": "prelude/r-primer.html#epidemiological-measures-from-a-22",
+    "title": "R primer (reference)",
+    "section": "Epidemiological measures from a 2×2",
+    "text": "Epidemiological measures from a 2×2\nThe 4 cells are called a, b, cc and d. The third is cc because c() is a function.\n\n\n\n\n\nDisease\n\n\nNo disease\n\n\n\n\nExposed\n\n\na\n\n\nb\n\n\n\n\nUnexposed\n\n\ncc\n\n\nd\n\n\n\na  &lt;- 90\nb  &lt;- 910\ncc &lt;- 30\nd  &lt;- 970\n\nrisk_exposed   &lt;- a / (a + b)          # 0.09\nrisk_unexposed &lt;- cc / (cc + d)        # 0.03\n\nrisk_exposed / risk_unexposed          # risk ratio   3.00\nrisk_exposed - risk_unexposed          # risk difference 0.06\n1 / abs(risk_exposed - risk_unexposed) # NNH  16.7 (harmful exposure)\n(a * d) / (b * cc)                     # odds ratio  3.20\nOn the course we use epitools, which does this and gives confidence intervals as well.\nlibrary(epitools)\n\ntab &lt;- matrix(c(d, cc, b, a), nrow = 2, byrow = TRUE)\nriskratio(tab, method = \"wald\")\nepitools wants the unexposed row first and the non-case column first. Read the table it prints back before you trust the number.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "prelude/r-primer.html#where-to-go-next",
+    "href": "prelude/r-primer.html#where-to-go-next",
+    "title": "R primer (reference)",
+    "section": "Where to go next",
+    "text": "Where to go next\n\nThe interactive versions: Primer 1 onwards.\nCheatsheet for the same code without the explanation.\nTroubleshooting when something breaks.",
+    "crumbs": [
+      "Before the webinar",
+      "Reference",
+      "R primer (reference)"
+    ]
+  },
+  {
+    "objectID": "sessions/session2.html",
+    "href": "sessions/session2.html",
+    "title": "Session 2: From evidence to communication",
+    "section": "",
+    "text": "The question: how do caesarean hotspot districts differ from other districts?"
+  },
+  {
+    "objectID": "sessions/session2.html#by-the-end-you-can",
+    "href": "sessions/session2.html#by-the-end-you-can",
+    "title": "Session 2: From evidence to communication",
+    "section": "By the end you can",
+    "text": "By the end you can\n\nDescribe groups with a gtsummary Table 1.\nRun and read a t-test and a chi-square test: the difference, its 95% CI, then the p-value.\nSpot when a comparison is confounded, and compare like with like.\nTurn the analysis into a Quarto report that re-renders when the data change."
+  },
+  {
+    "objectID": "sessions/session2.html#plan",
+    "href": "sessions/session2.html#plan",
+    "title": "Session 2: From evidence to communication",
+    "section": "Plan",
+    "text": "Plan\n\n\n\nClock\nBlock\n\n\n\n\n3:00\nRecap and switch to district data\n\n\n3:05\nMeet the table\n\n\n3:14\nDescribe\n\n\n3:30\nInferential example 1: compare means\n\n\n3:44\nInferential example 2: compare proportions\n\n\n3:52\nCommunicate with Quarto\n\n\n4:03\nCase study: write the rule before you run\n\n\n4:11\nShare responsibly\n\n\n4:16\nWhere to go next\n\n\n4:20\nQ&A\n\n\n4:28\nClose"
+  },
+  {
+    "objectID": "sessions/session2.html#exercises",
+    "href": "sessions/session2.html#exercises",
+    "title": "Session 2: From evidence to communication",
+    "section": "Exercises",
+    "text": "Exercises\n\n\n\n\n\n\nNoteExercise 1: WHO caesarean bands (4 minutes)\n\n\n\nSort districts into below 10%, 10 to 15%, and 15% or more using case_when(). How many fall in each band? Which region has no district below 15%?\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\ndistricts &lt;- districts |&gt;\n  mutate(cs_band = case_when(cs_all &lt; 10 ~ \"Below 10%\",\n                             cs_all &lt; 15 ~ \"10 to 15%\",\n                             TRUE        ~ \"15% or more\"))\ndistricts |&gt; count(cs_band)          # 92, 95, 523\ndistricts |&gt; count(region, cs_band)  # the South: all 132 at 15% or more\n\n\n\n\n\n\n\n\n\nNoteExercise 2: compare like with like (5 minutes)\n\n\n\nRun a t-test of women_overweight by hotspot for all districts, then only for the South. What happens to the difference, and why?\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\nt.test(women_overweight ~ hotspot, data = districts)\nsouth &lt;- districts |&gt; filter(region == \"South\")\nt.test(women_overweight ~ hotspot, data = south)\nAcross India: 41.9% in hotspots vs 27.2% elsewhere. Within the South: 41.4% vs 40.6% (p = 0.57). Most hotspots are in the South, where overweight is common everywhere. Region confounded the first comparison.\n\n\n\n\n\n\n\n\n\nNoteExercise 3: stunting and hotspots (4 minutes)\n\n\n\nMake stunting_high (child stunting 30% or more) and test whether it is associated with hotspot. Check the expected counts.\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\ndistricts &lt;- districts |&gt;\n  mutate(stunting_high = if_else(child_stunting &gt;= 30, \"Yes\", \"No\"))\ntab &lt;- table(districts$stunting_high, districts$hotspot)\nchisq.test(tab)            # X-squared = 27.6, p &lt; 0.001\nchisq.test(tab)$expected   # all above 5\n9 of 81 hotspots have high stunting, against 264 of 629 other districts."
+  },
+  {
+    "objectID": "sessions/session2.html#homework-answer-session-1s-question-with-todays-tools",
+    "href": "sessions/session2.html#homework-answer-session-1s-question-with-todays-tools",
+    "title": "Session 2: From evidence to communication",
+    "section": "Homework: answer Session 1’s question with today’s tools",
+    "text": "Homework: answer Session 1’s question with today’s tools\nbirths &lt;- read_csv(\"data/mch_births_clean.csv\") |&gt;\n  mutate(lbw = birth_weight_g &lt; 2500)\nt.test(birth_weight_g ~ tribal, data = births)\nchisq.test(table(births$tribal, births$lbw))"
+  },
+  {
+    "objectID": "slides/session2.html#yesterday-in-one-slide",
+    "href": "slides/session2.html#yesterday-in-one-slide",
+    "title": "R for Public Health Data Science",
+    "section": "Yesterday, in one slide",
+    "text": "Yesterday, in one slide\n\nQuestion → audit → clean → indicators → explore\nLow birth weight: 20.0% for ST mothers’ babies vs 11.7%; the gap sits with anaemia\nToday: describe, test, report, on real district data"
+  },
+  {
+    "objectID": "slides/session2.html#one-row-per-district",
+    "href": "slides/session2.html#one-row-per-district",
+    "title": "R for Public Health Data Science",
+    "section": "One row per district",
+    "text": "One row per district\n\nlibrary(tidyverse)\nlibrary(gtsummary)\ndistricts &lt;- read_csv(\"data/district_caesarean.csv\") |&gt;\n  filter(hotspot != \"Not tested\")\nglimpse(districts)\n\n\n710 NFHS-6 districts with caesarean rates and other indicators\nConclusions are about districts, not women (the ecological fallacy)"
+  },
+  {
+    "objectID": "slides/session2.html#the-question",
+    "href": "slides/session2.html#the-question",
+    "title": "R for Public Health Data Science",
+    "section": "The question",
+    "text": "The question\n\nHow do caesarean hotspot districts differ from other districts?\n\n\nA hotspot: a district with a high caesarean rate surrounded by high-rate neighbours\n81 hotspots, 629 other districts\nFrom ongoing, unpublished research: for teaching only"
+  },
+  {
+    "objectID": "slides/session2.html#missing-is-not-random",
+    "href": "slides/session2.html#missing-is-not-random",
+    "title": "R for Public Health Data Science",
+    "section": "Missing is not random",
+    "text": "Missing is not random\n\ndistricts |&gt;\n  group_by(region) |&gt;\n  summarise(n = n(), missing = sum(is.na(cs_private)))\n\n\nNFHS suppresses rates based on fewer than 25 births\n55 of 100 North East districts have no private rate; 1 of 132 in the South\nAverages of the rest are biased"
+  },
+  {
+    "objectID": "slides/session2.html#too-many-or-too-few",
+    "href": "slides/session2.html#too-many-or-too-few",
+    "title": "R for Public Health Data Science",
+    "section": "Too many or too few?",
+    "text": "Too many or too few?\n\ndistricts &lt;- districts |&gt;\n  mutate(cs_band = case_when(cs_all &lt; 10 ~ \"Below 10%\",\n                             cs_all &lt; 15 ~ \"10 to 15%\",\n                             TRUE        ~ \"15% or more\"))\ndistricts |&gt; count(cs_band)\n\n\n92 below 10% · 95 at 10 to 15% · 523 at 15% or more\nOveruse and unmet need in the same country."
+  },
+  {
+    "objectID": "slides/session2.html#table-1",
+    "href": "slides/session2.html#table-1",
+    "title": "R for Public Health Data Science",
+    "section": "Table 1",
+    "text": "Table 1\n\ndistricts |&gt;\n  select(hotspot, region, cs_public, cs_private, inst_births,\n         public_facility_births, women_overweight, child_stunting) |&gt;\n  tbl_summary(by = hotspot,\n              statistic = all_continuous() ~ \"{mean} ({sd})\",\n              missing_text = \"Missing (suppressed)\") |&gt;\n  add_overall()"
+  },
+  {
+    "objectID": "slides/session2.html#poll-is-this-a-fair-test",
+    "href": "slides/session2.html#poll-is-this-a-fair-test",
+    "title": "R for Public Health Data Science",
+    "section": "Poll: is this a fair test?",
+    "text": "Poll: is this a fair test?\n\nShould we t-test cs_all by hotspot?\n\n\nNo. Hotspots were defined from cs_all. The test would be circular."
+  },
+  {
+    "objectID": "slides/session2.html#public-facility-births",
+    "href": "slides/session2.html#public-facility-births",
+    "title": "R for Public Health Data Science",
+    "section": "Public-facility births",
+    "text": "Public-facility births\nPredict: will the difference be positive or negative?\n\nt.test(public_facility_births ~ hotspot, data = districts)\n\n\n\nR reports No minus Yes: +5.7 points (95% CI 2.3 to 9.0)\nRead the difference, then the CI, then the p-value\nNeighbouring districts are not independent: treat p-values as optimistic"
+  },
+  {
+    "objectID": "slides/session2.html#compare-like-with-like",
+    "href": "slides/session2.html#compare-like-with-like",
+    "title": "R for Public Health Data Science",
+    "section": "Compare like with like",
+    "text": "Compare like with like\n\nt.test(women_overweight ~ hotspot, data = districts)\nsouth &lt;- districts |&gt; filter(region == \"South\")\nt.test(women_overweight ~ hotspot, data = south)\n\n\n\n\n\n\nHotspots\nOthers\np\n\n\n\n\nAll India\n41.9%\n27.2%\n&lt; 0.001\n\n\nSouth only\n41.4%\n40.6%\n0.57\n\n\n\nIn the chat: why did the gap disappear?"
+  },
+  {
+    "objectID": "slides/session2.html#hotspots-by-region",
+    "href": "slides/session2.html#hotspots-by-region",
+    "title": "R for Public Health Data Science",
+    "section": "Hotspots by region",
+    "text": "Hotspots by region\n\ntab &lt;- table(districts$region, districts$hotspot)\nchisq.test(tab)\nchisq.test(tab)$expected   # all 5 or more? otherwise fisher.test()"
+  },
+  {
+    "objectID": "slides/session2.html#exercise-stunting-and-hotspots-4-min",
+    "href": "slides/session2.html#exercise-stunting-and-hotspots-4-min",
+    "title": "R for Public Health Data Science",
+    "section": "Exercise: stunting and hotspots (4 min)",
+    "text": "Exercise: stunting and hotspots (4 min)\n\ndistricts &lt;- districts |&gt;\n  mutate(stunting_high = if_else(child_stunting &gt;= 30, \"Yes\", \"No\"))\nchisq.test(table(districts$stunting_high, districts$hotspot))\n\nSpot the problem: why can’t we cross cs_band with hotspot?"
+  },
+  {
+    "objectID": "slides/session2.html#p-values-in-table-1",
+    "href": "slides/session2.html#p-values-in-table-1",
+    "title": "R for Public Health Data Science",
+    "section": "p-values in Table 1",
+    "text": "p-values in Table 1\n\ntbl1 |&gt; add_p(test = all_continuous() ~ \"t.test\")\n\nBy default add_p() uses a Wilcoxon test. Ask for the t-test so the table matches."
+  },
+  {
+    "objectID": "slides/session2.html#one-file-the-whole-analysis",
+    "href": "slides/session2.html#one-file-the-whole-analysis",
+    "title": "R for Public Health Data Science",
+    "section": "One file, the whole analysis",
+    "text": "One file, the whole analysis\n\ndistrict_report.qmd: text, code and results together\nNumbers written inline: `r n_hotspot` hotspots\nRender to HTML or Word"
+  },
+  {
+    "objectID": "slides/session2.html#change-the-data-the-report-follows",
+    "href": "slides/session2.html#change-the-data-the-report-follows",
+    "title": "R for Public Health Data Science",
+    "section": "Change the data, the report follows",
+    "text": "Change the data, the report follows\nparams:\n  region: \"South\"\nRender again: every number, table and figure updates. Nothing is copied by hand."
+  },
+  {
+    "objectID": "slides/session2.html#the-temptation",
+    "href": "slides/session2.html#the-temptation",
+    "title": "R for Public Health Data Science",
+    "section": "The temptation",
+    "text": "The temptation\nFit a model, it looks wrong, tweak until it looks right.\nEvery tweak is an undisclosed decision."
+  },
+  {
+    "objectID": "slides/session2.html#write-the-rule-first",
+    "href": "slides/session2.html#write-the-rule-first",
+    "title": "R for Public Health Data Science",
+    "section": "Write the rule first",
+    "text": "Write the rule first\n\nA dated entry in decisions.md, kept with the code\nWhat will be checked, the pass condition, what happens if it fails\nWritten before anyone sees the result"
+  },
+  {
+    "objectID": "slides/session2.html#the-gate",
+    "href": "slides/session2.html#the-gate",
+    "title": "R for Public Health Data Science",
+    "section": "The gate",
+    "text": "The gate\n[One sentence from Arun: what the resting-state gate checked and its pass condition]\n\nThe model ran, the check failed\nThe model was stopped, as the rule said\nStopping is a result"
+  },
+  {
+    "objectID": "slides/session2.html#do-this-tomorrow",
+    "href": "slides/session2.html#do-this-tomorrow",
+    "title": "R for Public Health Data Science",
+    "section": "Do this tomorrow",
+    "text": "Do this tomorrow\n\nKeep a decisions.md in every Project: date, rule, reason, outcome\nLet Quarto render the check, so the report shows its outcome"
+  },
+  {
+    "objectID": "slides/session2.html#good-habits",
+    "href": "slides/session2.html#good-habits",
+    "title": "R for Public Health Data Science",
+    "section": "Good habits",
+    "text": "Good habits\n\nProject structure and consistent names\nVersion control with Git and GitHub\nAI assistants: give context, then check every line they write\nNever share person-level health data; de-identify, or use synthetic data to teach"
+  },
+  {
+    "objectID": "slides/session2.html#where-to-go-next",
+    "href": "slides/session2.html#where-to-go-next",
+    "title": "R for Public Health Data Science",
+    "section": "Where to go next",
+    "text": "Where to go next\n\nMaps: sf (what the hotspot study used)\nSurvey data: survey and srvyr for NFHS weights\nSurveillance: IDSP time series\nBooks: R for Data Science, The Epidemiologist R Handbook"
+  },
+  {
+    "objectID": "slides/session2.html#homework",
+    "href": "slides/session2.html#homework",
+    "title": "R for Public Health Data Science",
+    "section": "Homework",
+    "text": "Homework\nAnswer yesterday’s question with today’s tools:\n\nbirths &lt;- read_csv(\"data/mch_births_clean.csv\") |&gt;\n  mutate(lbw = birth_weight_g &lt; 2500)\nt.test(birth_weight_g ~ tribal, data = births)\nchisq.test(table(births$tribal, births$lbw))"
+  },
+  {
+    "objectID": "slides/session2.html#thank-you",
+    "href": "slides/session2.html#thank-you",
+    "title": "R for Public Health Data Science",
+    "section": "Thank you",
+    "text": "Thank you\nQuestions in the chat · materials on the workshop site"
+  },
+  {
+    "objectID": "resources/further-reading.html",
+    "href": "resources/further-reading.html",
+    "title": "Further reading",
+    "section": "",
+    "text": "None of this is assumed on the course. Use it afterwards, or when a topic catches you.",
+    "crumbs": [
+      "Resources",
+      "Further reading"
+    ]
+  },
+  {
+    "objectID": "resources/further-reading.html#epidemiology-textbooks",
+    "href": "resources/further-reading.html#epidemiology-textbooks",
+    "title": "Further reading",
+    "section": "Epidemiology textbooks",
+    "text": "Epidemiology textbooks\n\n\n\nBook\nSuits you if\n\n\n\n\nBonita R, Beaglehole R, Kjellström T. Basic Epidemiology, 2nd ed. WHO, 2006. Free PDF\nYou want one short book covering everything this course does. Written for a global audience and free.\n\n\nWebb P, Bain C, Page A. Essential Epidemiology, 4th ed. Cambridge, 2019.\nYou want a full textbook with exercises. The clearest of the standard undergraduate texts.\n\n\nRothman KJ. Epidemiology: An Introduction, 2nd ed. Oxford, 2012.\nYou want the reasoning rather than the recipes. Short, and unusually honest about what the methods cannot do.\n\n\nRothman KJ, Greenland S, Lash TL. Modern Epidemiology, 4th ed. Wolters Kluwer, 2021.\nYou are going further into methods. This is the reference, not an introduction.",
+    "crumbs": [
+      "Resources",
+      "Further reading"
+    ]
+  },
+  {
+    "objectID": "resources/further-reading.html#papers-worth-an-hour",
+    "href": "resources/further-reading.html#papers-worth-an-hour",
+    "title": "Further reading",
+    "section": "Papers worth an hour",
+    "text": "Papers worth an hour\n\n\n\n\n\n\n\nPaper\nWhy\n\n\n\n\nGrimes DA, Schulz KF. An overview of clinical research: the lay of the land. Lancet 2002;359:57–61.\nEvery study design in 5 pages. The clearest thing written on the subject.\n\n\nDelgado-Rodríguez M, Llorca J. Bias. J Epidemiol Community Health 2004;58:635–41.\nA catalogue of biases with an example of each.\n\n\nGreenland S et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations. Eur J Epidemiol 2016;31:337–50.\n25 ways to misread a p-value, each corrected. Read it before you write a results section.\n\n\nGigerenzer G et al. Helping doctors and patients make sense of health statistics. Psychol Sci Public Interest 2007;8:53–96.\nWhy absolute risks communicate and relative risks mislead.\n\n\nDoll R, Hill AB. Smoking and carcinoma of the lung. BMJ 1950;2:739–48.\nThe case-control study that started modern epidemiology. The reasoning is all on the surface.\n\n\nHill AB. The environment and disease: association or causation? Proc R Soc Med 1965;58:295–300.\nThe 9 viewpoints, from the man who wrote them. Shorter and more careful than its reputation.",
+    "crumbs": [
+      "Resources",
+      "Further reading"
+    ]
+  },
+  {
+    "objectID": "resources/further-reading.html#reporting-guidelines",
+    "href": "resources/further-reading.html#reporting-guidelines",
+    "title": "Further reading",
+    "section": "Reporting guidelines",
+    "text": "Reporting guidelines\nUse the one that matches your design, from the first day of the study rather than the week before submission.\n\n\n\nDesign\nGuideline\n\n\n\n\nObservational (cohort, case-control, cross-sectional)\nSTROBE\n\n\nRandomised trial\nCONSORT\n\n\nSystematic review\nPRISMA\n\n\nRoutinely collected data\nRECORD\n\n\nDiagnostic accuracy\nSTARD\n\n\nPrediction model\nTRIPOD\n\n\n\nThe EQUATOR Network indexes all of them.",
+    "crumbs": [
+      "Resources",
+      "Further reading"
+    ]
+  },
+  {
+    "objectID": "resources/further-reading.html#r",
+    "href": "resources/further-reading.html#r",
+    "title": "Further reading",
+    "section": "R",
+    "text": "R\n\n\n\nResource\nSuits you if\n\n\n\n\nWickham H, Çetinkaya-Rundel M, Grolemund G. R for Data Science, 2nd ed. Free online\nYou want the standard tidyverse book. Start at the Data Transformation chapter.\n\n\nThe Epidemiologist R Handbook. Free online\nYou want recipes for outbreak and surveillance work, written by field epidemiologists. The most directly useful R book for this audience.\n\n\nKabacoff R. R in Action, 3rd ed. Manning, 2022.\nYou come from SPSS or Stata and want base R as well as the tidyverse.\n\n\nPosit cheatsheets\nYou want one printable page per package.\n\n\nWickham H. ggplot2: Elegant Graphics for Data Analysis. Free online\nYou want to understand the grammar rather than copy plots.",
+    "crumbs": [
+      "Resources",
+      "Further reading"
+    ]
+  },
+  {
+    "objectID": "resources/further-reading.html#quarto-and-reproducibility",
+    "href": "resources/further-reading.html#quarto-and-reproducibility",
+    "title": "Further reading",
+    "section": "Quarto and reproducibility",
+    "text": "Quarto and reproducibility\n\n\n\nResource\nSuits you if\n\n\n\n\nQuarto documentation\nYou want the reference. The Authoring section is the part you need first.\n\n\nThe Turing Way\nYou want the case for reproducible research, and the practices that deliver it.\n\n\nWilson G et al. Good enough practices in scientific computing. PLoS Comput Biol 2017;13:e1005510.\nYou want a realistic minimum rather than a counsel of perfection.",
+    "crumbs": [
+      "Resources",
+      "Further reading"
+    ]
+  },
+  {
+    "objectID": "resources/further-reading.html#free-courses",
+    "href": "resources/further-reading.html#free-courses",
+    "title": "Further reading",
+    "section": "Free courses",
+    "text": "Free courses\n\n\n\nCourse\nNote\n\n\n\n\nCoursera: Epidemiology in Public Health Practice\nJohns Hopkins. Free to audit.\n\n\nOpenWHO\nShort outbreak and surveillance courses, free, several in more than one language.",
+    "crumbs": [
+      "Resources",
+      "Further reading"
+    ]
+  },
+  {
+    "objectID": "resources/index.html",
+    "href": "resources/index.html",
+    "title": "Additional resources",
+    "section": "",
+    "text": "Before you start: nothing. When you finish: you know what is here, so you can come back to it during the course.\n4 reference pages. Open them when you need them.",
+    "crumbs": [
+      "Resources",
+      "Additional resources"
+    ]
+  },
+  {
+    "objectID": "resources/index.html#getting-help",
+    "href": "resources/index.html#getting-help",
+    "title": "Additional resources",
+    "section": "Getting help",
+    "text": "Getting help\n\nRead Troubleshooting first.\nThen post the first line of the error in the Teams chat.\n\nWhen you ask, include 3 things:\n\nyour operating system and its version;\nthe exact error message, as text rather than a screenshot;\nthe output of sessionInfo().\n\nThose 3 things turn a question we cannot answer into one we can.",
+    "crumbs": [
+      "Resources",
+      "Additional resources"
+    ]
+  },
+  {
+    "objectID": "resources/index.html#step-5-is-done",
+    "href": "resources/index.html#step-5-is-done",
+    "title": "Additional resources",
+    "section": "Step 5 is done",
+    "text": "Step 5 is done\nSee you on Teams on 26 December.\nThe materials are licensed CC BY 4.0 and the code is MIT, so you may reuse and adapt them with attribution. Corrections are welcome: use the Report an issue link at the top right of any page.",
+    "crumbs": [
+      "Resources",
+      "Additional resources"
+    ]
+  }
+]

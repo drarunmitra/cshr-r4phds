@@ -1,0 +1,46 @@
+---
+title: "Step 4: Download the practice data"
+subtitle: "Step 4 of 4"
+---
+
+**Before you start:** an RStudio Project (see [Step 1](install.qmd)).
+**When you finish:** 5 files in a folder called `data` inside your Project.
+
+## The files
+
+| File | Session | What it is |
+|---|---|---|
+| [`mch_births_raw.csv`](../data/mch_births_raw.csv) | 1 | A messy maternal and child health register, 605 rows. **Synthetic.** |
+| [`mch_births_clean.csv`](../data/mch_births_clean.csv) | 1 and homework | The same register, cleaned. Your fallback if cleaning goes wrong. |
+| [`data_dictionary.csv`](../data/data_dictionary.csv) | 1 | What each register column means |
+| [`district_caesarean.csv`](../data/district_caesarean.csv) | 2 | 713 Indian districts, NFHS-6 indicators |
+| [`district_dictionary.csv`](../data/district_dictionary.csv) | 2 | What each district column means |
+
+Right-click each link and choose **Save link as**. Save all 5 into the `data`
+folder of your Project.
+
+**You should see:** in RStudio's **Files** pane, a `data` folder with 5 files.
+
+## Check it worked
+
+```r
+library(tidyverse)
+read_csv("data/mch_births_raw.csv") |> nrow()      # 605
+read_csv("data/district_caesarean.csv") |> nrow()  # 713
+```
+
+::: {.callout-important}
+## About the data
+The Session 1 register is **synthetic**. No real person, place or record is in
+it. "Saraswati district" and its blocks are fictional.
+
+The Session 2 district indicators come from the NFHS-6 district fact sheets.
+The `hotspot` and `hotspot_sector` columns come from Dr. Arun Mitra's ongoing
+analysis of caesarean sections. They are **unpublished and for teaching only**.
+Please do not cite or reuse them.
+:::
+
+## Short of time?
+
+Look at the register once in RStudio: `View(read_csv("data/mch_births_raw.csv"))`.
+Can you spot anything wrong? We start there on Saturday.

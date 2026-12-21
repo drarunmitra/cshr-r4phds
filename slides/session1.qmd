@@ -1,0 +1,257 @@
+---
+title: "R for Public Health Data Science"
+subtitle: "Session 1 · From a public health question to tidy data"
+author: "Dr. Arun Mitra Peddireddy · AIIMS Bibinagar"
+date: "26 December 2026 · CSHR Foundation"
+format:
+  revealjs:
+    theme: [default]
+    slide-number: true
+    preview-links: auto
+    code-copy: true
+    footer: "R for Public Health Data Science · Session 1"
+execute:
+  eval: false
+  echo: true
+---
+
+## Before we start {.smaller}
+
+- Mics off; questions in the **chat**
+- After each exercise, type **done** in the chat
+- Stuck? Paste the **first line** of the error in the chat
+- No R yet? Follow along in [webR](https://webr.r-wasm.org/latest/) and keep watching
+
+::: {.callout-note}
+## Poll
+Which tool do you use for data now? Excel · SPSS · Stata · R · none yet
+:::
+
+# Public health data science
+
+## From data to decision
+
+- Public health runs on routine data: **HMIS**, **NFHS**, **IDSP**, **Ni-kshay**, facility registers
+- The work is turning them into decisions: who is at risk, where, and why
+- **Public health data science** = public health questions + data skills + reproducible tools
+
+## The workflow
+
+Question → Import → Tidy → Transform → Visualise → Model → Communicate
+
+- Every step is code, so every step can be checked and re-run
+- Today: Question to Visualise. Tomorrow: Model and Communicate.
+
+## The reproducibility spectrum
+
+| Point-and-click | Script | Script + data + report |
+|---|---|---|
+| Hard to repeat | Repeatable by you | Repeatable by anyone |
+
+- Raw data is never edited by hand
+- **FAIR**: findable, accessible, interoperable, reusable
+- **CARE**: collective benefit, authority to control, responsibility, ethics: why it matters for tribal health data
+
+# Set up like a data scientist
+
+## An RStudio Project
+
+1. **File → New Project → New Directory**
+2. Create folders: `data`, `R`, `outputs`
+3. Put the 5 CSV files in `data`
+4. **File → New File → R Script**, save it in `R`
+
+Every path is now relative: `"data/mch_births_raw.csv"` works on any laptop.
+
+## R in eight minutes
+
+```{r}
+2 + 3
+bw <- c(2400, 3100, NA, 2850)   # an object: a vector of birth weights
+bw
+```
+
+::: {.fragment}
+**Predict, then run.** Type your guess in the chat:
+
+```{r}
+mean(bw)
+```
+:::
+
+## One missing value
+
+```{r}
+mean(bw)                 # NA
+mean(bw, na.rm = TRUE)   # 2783.3
+bw < 2500                # TRUE FALSE NA FALSE
+```
+
+- Functions take arguments: `mean(x, na.rm = TRUE)`
+- Packages add functions: `library(tidyverse)`
+- The pipe reads left to right: `data |> do_this() |> then_this()`
+
+# The question
+
+## Saraswati district, 2025
+
+> Are babies of Scheduled Tribe mothers more likely to be born with **low birth weight**, and what explains it?
+
+- A register of 600 births across 5 blocks, 2 of them tribal blocks
+- **Synthetic**: built for teaching, no real people
+
+## Meet the data
+
+```{r}
+library(tidyverse)
+library(janitor)
+raw <- read_csv("data/mch_births_raw.csv")
+glimpse(raw)
+```
+
+## Exercise: audit before any rate (3 min)
+
+```{r}
+raw |> count(`Baby Sex`)
+raw |> count(Block)
+summary(raw$`Mother Age`)
+```
+
+Type in the chat: how many spellings of sex? How many block labels? Youngest and oldest age?
+
+::: {.fragment}
+7 spellings · 6 labels for 5 blocks · ages 3 and 99
+:::
+
+## Tidy data
+
+- Each **variable** is a column
+- Each **observation** is a row
+- Each **value** is a cell
+
+The register is tidy in shape. It is messy in **content**.
+
+# Clean and build indicators
+
+## Clean the names
+
+```{r}
+births <- raw |>
+  clean_names() |>
+  rename(any_of(c(tribal = "tribal_st", hb_g_dl = "hb_g_d_l"))) |>
+  distinct()
+```
+
+- `clean_names()` makes names consistent, not always the names you want
+- `distinct()` drops exact duplicate rows (5 here)
+
+## Fix the content
+
+```{r}
+births <- births |>
+  mutate(
+    block    = str_to_title(str_trim(block)),
+    baby_sex = case_when(
+      str_to_lower(baby_sex) %in% c("f", "female") ~ "Female",
+      str_to_lower(baby_sex) %in% c("m", "male")   ~ "Male"),
+    hb_g_dl    = na_if(hb_g_dl, -99),
+    mother_age = if_else(mother_age < 15 | mother_age > 49, NA, mother_age),
+    birth_weight_g = if_else(birth_weight_g < 10, birth_weight_g * 1000, birth_weight_g),
+    delivery_date  = dmy(delivery_date)
+  )
+```
+
+::: {.fragment}
+**Spot the error:** what goes wrong if we make `lbw` before fixing the kg entries?
+:::
+
+## Build the indicators
+
+```{r}
+births <- births |>
+  mutate(
+    lbw     = birth_weight_g < 2500,
+    anaemia = hb_g_dl < 11,
+    anc4    = anc_visits >= 4,
+    preterm = gest_age_weeks < 37
+  )
+write_csv(births, "data/mch_births_mine.csv")
+```
+
+## Exercise: your turn (6 min)
+
+1. Fix `delivery_place`: only `Home`, `Public facility`, `Private facility`
+2. Create `anc4`
+
+Then check: `births |> count(delivery_place)`
+
+Fallback: `births <- read_csv("data/mch_births_clean.csv")`
+
+# Explore: place, person, time
+
+## Poll: guess the district LBW %
+
+```{r}
+births |> summarise(lbw_pct = round(100 * mean(lbw), 1))
+```
+
+::: {.fragment}
+**14.7%**
+:::
+
+## By tribal status and block
+
+```{r}
+births |>
+  group_by(tribal) |>
+  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1))
+```
+
+| Tribal | n | LBW % |
+|---|---|---|
+| No | 385 | 11.7 |
+| Yes | 215 | 20.0 |
+
+## See it
+
+```{r}
+ggplot(births, aes(x = birth_weight_g)) +
+  geom_histogram(binwidth = 100, fill = "steelblue", colour = "white") +
+  geom_vline(xintercept = 2500, linetype = "dashed") +
+  labs(x = "Birth weight (g)", y = "Births") +
+  theme_minimal()
+```
+
+## Exercise: where does the gap sit? (6 min)
+
+```{r}
+births |>
+  filter(!is.na(anaemia)) |>
+  group_by(anaemia, tribal) |>
+  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1), .groups = "drop")
+```
+
+::: {.fragment}
+| Anaemia | ST | Others |
+|---|---|---|
+| No | 10.6% | 9.1% |
+| Yes | 28.3% | 16.4% |
+
+In the chat: what might explain this?
+:::
+
+# Wrap-up
+
+## Today
+
+- Started from a **question**, not a dataset
+- Audited before calculating anything
+- Kept raw data untouched; every fix is in the script
+- Found the ST gap, and where it sits
+
+## Homework
+
+1. LBW % for teenage mothers (under 20) vs 20 or more
+2. LBW % by `anc4` and tribal status together
+
+Post one sentence. Tomorrow: tables, tests and a report.

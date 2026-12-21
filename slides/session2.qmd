@@ -1,0 +1,231 @@
+---
+title: "R for Public Health Data Science"
+subtitle: "Session 2 · From evidence to communication"
+author: "Dr. Arun Mitra Peddireddy · AIIMS Bibinagar"
+date: "27 December 2026 · CSHR Foundation"
+format:
+  revealjs:
+    theme: [default]
+    slide-number: true
+    preview-links: auto
+    code-copy: true
+    footer: "R for Public Health Data Science · Session 2"
+execute:
+  eval: false
+  echo: true
+---
+
+## Yesterday, in one slide
+
+- Question → audit → clean → indicators → explore
+- Low birth weight: 20.0% for ST mothers' babies vs 11.7%; the gap sits with anaemia
+- Today: **describe, test, report**, on real district data
+
+# The district table
+
+## One row per district
+
+```{r}
+library(tidyverse)
+library(gtsummary)
+districts <- read_csv("data/district_caesarean.csv") |>
+  filter(hotspot != "Not tested")
+glimpse(districts)
+```
+
+- 710 NFHS-6 districts with caesarean rates and other indicators
+- Conclusions are about **districts, not women** (the ecological fallacy)
+
+## The question
+
+> How do caesarean **hotspot** districts differ from other districts?
+
+- A hotspot: a district with a high caesarean rate surrounded by high-rate neighbours
+- 81 hotspots, 629 other districts
+- From ongoing, **unpublished** research: for teaching only
+
+## Missing is not random
+
+```{r}
+districts |>
+  group_by(region) |>
+  summarise(n = n(), missing = sum(is.na(cs_private)))
+```
+
+- NFHS suppresses rates based on fewer than 25 births
+- 55 of 100 North East districts have no private rate; 1 of 132 in the South
+- Averages of the rest are biased
+
+# Describe
+
+## Too many or too few?
+
+```{r}
+districts <- districts |>
+  mutate(cs_band = case_when(cs_all < 10 ~ "Below 10%",
+                             cs_all < 15 ~ "10 to 15%",
+                             TRUE        ~ "15% or more"))
+districts |> count(cs_band)
+```
+
+::: {.fragment}
+92 below 10% · 95 at 10 to 15% · 523 at 15% or more
+
+Overuse and unmet need in the same country.
+:::
+
+## Table 1
+
+```{r}
+districts |>
+  select(hotspot, region, cs_public, cs_private, inst_births,
+         public_facility_births, women_overweight, child_stunting) |>
+  tbl_summary(by = hotspot,
+              statistic = all_continuous() ~ "{mean} ({sd})",
+              missing_text = "Missing (suppressed)") |>
+  add_overall()
+```
+
+# Compare means: the t-test
+
+## Poll: is this a fair test?
+
+> Should we t-test `cs_all` by hotspot?
+
+::: {.fragment}
+**No.** Hotspots were defined from `cs_all`. The test would be circular.
+:::
+
+## Public-facility births
+
+**Predict:** will the difference be positive or negative?
+
+```{r}
+t.test(public_facility_births ~ hotspot, data = districts)
+```
+
+::: {.fragment}
+- R reports **No minus Yes**: +5.7 points (95% CI 2.3 to 9.0)
+- Read the difference, then the CI, then the p-value
+- Neighbouring districts are not independent: treat p-values as optimistic
+:::
+
+## Compare like with like
+
+```{r}
+t.test(women_overweight ~ hotspot, data = districts)
+south <- districts |> filter(region == "South")
+t.test(women_overweight ~ hotspot, data = south)
+```
+
+::: {.fragment}
+| | Hotspots | Others | p |
+|---|---|---|---|
+| All India | 41.9% | 27.2% | < 0.001 |
+| South only | 41.4% | 40.6% | 0.57 |
+
+In the chat: why did the gap disappear?
+:::
+
+# Compare proportions: chi-square
+
+## Hotspots by region
+
+```{r}
+tab <- table(districts$region, districts$hotspot)
+chisq.test(tab)
+chisq.test(tab)$expected   # all 5 or more? otherwise fisher.test()
+```
+
+## Exercise: stunting and hotspots (4 min)
+
+```{r}
+districts <- districts |>
+  mutate(stunting_high = if_else(child_stunting >= 30, "Yes", "No"))
+chisq.test(table(districts$stunting_high, districts$hotspot))
+```
+
+**Spot the problem:** why can't we cross `cs_band` with `hotspot`?
+
+## p-values in Table 1
+
+```{r}
+tbl1 |> add_p(test = all_continuous() ~ "t.test")
+```
+
+By default `add_p()` uses a Wilcoxon test. Ask for the t-test so the table matches.
+
+# Communicate
+
+## One file, the whole analysis
+
+- `district_report.qmd`: text, code and results together
+- Numbers written inline: `` `r knitr::inline_expr("n_hotspot")` `` hotspots
+- **Render** to HTML or Word
+
+## Change the data, the report follows
+
+```yaml
+params:
+  region: "South"
+```
+
+Render again: every number, table and figure updates. Nothing is copied by hand.
+
+# Case study: write the rule before you run
+
+## The temptation
+
+Fit a model, it looks wrong, tweak until it looks right.
+
+Every tweak is an undisclosed decision.
+
+## Write the rule first
+
+- A dated entry in `decisions.md`, kept with the code
+- What will be checked, the pass condition, what happens if it fails
+- Written **before** anyone sees the result
+
+## The gate
+
+[One sentence from Arun: what the resting-state gate checked and its pass condition]
+
+- The model ran, the check failed
+- The model was stopped, as the rule said
+- **Stopping is a result**
+
+## Do this tomorrow
+
+- Keep a `decisions.md` in every Project: date, rule, reason, outcome
+- Let Quarto render the check, so the report shows its outcome
+
+# Share responsibly
+
+## Good habits
+
+- Project structure and consistent names
+- Version control with Git and GitHub
+- AI assistants: give context, then **check every line** they write
+- Never share person-level health data; de-identify, or use synthetic data to teach
+
+## Where to go next
+
+- **Maps**: `sf` (what the hotspot study used)
+- **Survey data**: `survey` and `srvyr` for NFHS weights
+- **Surveillance**: IDSP time series
+- **Books**: *R for Data Science*, *The Epidemiologist R Handbook*
+
+## Homework
+
+Answer yesterday's question with today's tools:
+
+```{r}
+births <- read_csv("data/mch_births_clean.csv") |>
+  mutate(lbw = birth_weight_g < 2500)
+t.test(birth_weight_g ~ tribal, data = births)
+chisq.test(table(births$tribal, births$lbw))
+```
+
+## Thank you
+
+Questions in the chat · materials on the workshop site

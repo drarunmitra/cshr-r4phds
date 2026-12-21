@@ -1,0 +1,30 @@
+---
+title: "Before the webinar"
+subtitle: "Do this before Saturday 26 December"
+---
+
+**Before you start:** the laptop you will use for the webinar.
+**When you finish:** your laptop runs R, you have written R code, and the
+practice data is in a folder.
+
+## The 4 steps
+
+| | Step | Go here |
+|---|---|---|
+| ☐ | 1. Install R, RStudio and Microsoft Teams | [Step 1](install.qmd) |
+| ☐ | 2. Install the packages and run the check | [Step 2](check-setup.qmd) |
+| ☐ | 3. R primers, in your browser | [Step 3](primers-r.qmd) |
+| ☐ | 4. Download the practice data | [Step 4](data.qmd) |
+
+Do Step 1 first.
+
+## Short of time?
+
+Do Steps 1, 2 and 4. Without them you cannot do the hands-on work.
+Step 3 can wait: Session 1 re-teaches the R basics.
+
+## Stuck?
+
+Read [Troubleshooting](../resources/troubleshooting.qmd). If it is still
+stuck, post the first line of the error in the Teams chat at the start of
+Session 1. You can follow along in the browser while we fix it.

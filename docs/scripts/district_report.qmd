@@ -1,0 +1,72 @@
+---
+title: "Caesarean hotspot districts: how do they differ?"
+subtitle: "R for Public Health Data Science · Session 2"
+author: "Your name"
+date: today
+format:
+  html: default
+  docx: default
+params:
+  region: "All"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(gtsummary)
+
+districts <- read_csv("data/district_caesarean.csv") |>
+  filter(hotspot != "Not tested")
+
+if (params$region != "All") {
+  districts <- districts |> filter(region == params$region)
+}
+
+n_districts <- nrow(districts)
+n_hotspot   <- sum(districts$hotspot == "Yes")
+tt <- t.test(public_facility_births ~ hotspot, data = districts)
+diff_pf <- unname(tt$estimate[1] - tt$estimate[2])
+```
+
+## Summary
+
+This report covers `r n_districts` districts (region: `r params$region`), of
+which `r n_hotspot` are caesarean hotspots. Births in public facilities were
+`r round(abs(diff_pf), 1)` percentage points
+`r if (diff_pf > 0) "lower" else "higher"` in hotspot districts
+(95% CI `r round(tt$conf.int[1], 1)` to `r round(tt$conf.int[2], 1)`).
+
+## Table 1
+
+```{r}
+#| label: tbl-one
+districts |>
+  select(hotspot, cs_public, cs_private, inst_births, public_facility_births,
+         women_overweight, child_stunting) |>
+  tbl_summary(by = hotspot, statistic = all_continuous() ~ "{mean} ({sd})",
+              missing_text = "Missing (suppressed)") |>
+  add_p(test = all_continuous() ~ "t.test")
+```
+
+## Figure
+
+```{r}
+#| label: fig-cs
+#| fig-cap: "Caesarean births by hotspot status"
+ggplot(districts, aes(x = hotspot, y = cs_all)) +
+  geom_boxplot() +
+  labs(x = "Hotspot district", y = "Caesarean births (%)") +
+  theme_minimal()
+```
+
+::: {.callout-note}
+District-level data: these results describe districts, not individual women.
+Hotspot groups are from unpublished research and are for teaching only.
+:::
+
+<!-- Try it: render once, then change `region: "All"` to `region: "South"`
+     in the header and render again. Every number updates. -->

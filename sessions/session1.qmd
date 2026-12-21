@@ -1,0 +1,97 @@
+---
+title: "Session 1: From a public health question to tidy data"
+subtitle: "Saturday 26 December 2026 · 3:00–4:30 PM IST · Microsoft Teams"
+---
+
+**The question:** are babies of Scheduled Tribe (ST) mothers in Saraswati
+district more likely to be born with low birth weight, and what explains it?
+
+- [Slides](../slides/session1.qmd)
+- [Follow-along script](../scripts/session1_question_to_tidy_data.R): right-click, **Save link as**, into your Project
+- Data: `mch_births_raw.csv` ([Step 4](../prelude/data.qmd))
+
+## By the end you can
+
+1. Describe the public health data science workflow and why a scripted workflow beats point-and-click.
+2. Set up an RStudio Project with the raw data kept untouched.
+3. Audit and clean a messy register, and build indicators with the tidyverse.
+4. Explore patterns by place, person and time with `dplyr` and `ggplot2`.
+
+## Plan
+
+| Clock | Block |
+|---|---|
+| 3:00 | Welcome |
+| 3:05 | Public health data science |
+| 3:15 | Set up like a data scientist |
+| 3:23 | R in eight minutes |
+| 3:31 | Start with the question, meet the data |
+| 3:44 | Clean and build indicators |
+| 4:02 | Explore: place, person, time |
+| 4:20 | Q&A |
+| 4:28 | Wrap-up and homework |
+
+## Exercises
+
+::: {.callout-note title="Exercise 1: audit the data (3 minutes)"}
+How many ways is `Baby Sex` written? How many labels does `Block` have? What
+are the youngest and oldest mothers' ages? Type your answers in the chat.
+:::
+
+::: {.callout-tip title="Solution" collapse="true"}
+```r
+raw <- read_csv("data/mch_births_raw.csv")
+raw |> count(`Baby Sex`)        # 7 spellings
+raw |> count(Block)             # 6 labels for 5 blocks
+summary(raw$`Mother Age`)       # 3 and 99: impossible
+```
+:::
+
+::: {.callout-note title="Exercise 2: fix delivery place and build anc4 (6 minutes)"}
+1. Make `delivery_place` take only `Home`, `Public facility` or `Private facility`.
+2. Create `anc4`: `TRUE` if the mother had 4 or more ANC visits.
+:::
+
+::: {.callout-tip title="Solution" collapse="true"}
+```r
+births <- births |>
+  mutate(
+    delivery_place = case_when(
+      str_to_lower(delivery_place) %in% c("public facility", "govt hospital", "phc") ~ "Public facility",
+      str_to_lower(delivery_place) == "home" ~ "Home",
+      TRUE ~ delivery_place),
+    anc4 = anc_visits >= 4
+  )
+births |> count(delivery_place)
+```
+:::
+
+::: {.callout-note title="Exercise 3: where does the ST gap sit? (6 minutes)"}
+1. Calculate the low birth weight % for mothers with and without anaemia.
+2. Stretch: split by anaemia **and** tribal status together. Where is the gap?
+:::
+
+::: {.callout-tip title="Solution" collapse="true"}
+```r
+births |>
+  filter(!is.na(anaemia)) |>
+  group_by(anaemia, tribal) |>
+  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1), .groups = "drop")
+```
+Without anaemia the gap almost disappears (10.6% vs 9.1%). With anaemia, ST
+mothers' babies are far more often low birth weight (28.3% vs 16.4%), and
+anaemia is more common among ST mothers.
+:::
+
+::: {.callout-important}
+## If your cleaning went wrong
+Load the clean file and carry on: `births <- read_csv("data/mch_births_clean.csv")`,
+then create `lbw`, `anaemia` and `anc4` with `mutate()`.
+:::
+
+## Homework
+
+1. Low birth weight % for teenage mothers (under 20) and mothers aged 20 or more.
+2. Low birth weight % by `anc4` and tribal status together.
+
+Post one sentence on what you found.

@@ -1,0 +1,50 @@
+---
+title: "R for Public Health Data Science"
+subtitle: "Two online sessions · CSHR Foundation · 26–27 December 2026 · 3:00–4:30 PM IST"
+toc: false
+---
+
+Two hands-on sessions that take a public health question from raw data to a
+reproducible report, in R.
+
+**Session 1** follows a district maternal health register: is low birth weight
+more common among babies of Scheduled Tribe mothers, and why?
+**Session 2** moves to real district-level NFHS data on caesarean sections:
+how do caesarean hotspot districts differ from the rest?
+
+::: {.callout-important}
+## Before the webinar
+There are 4 steps to work through before Saturday 26 December. Install the
+software first. It is the one step that cannot be fixed during the session.
+
+→ [**Start here: the 4 steps**](prelude/index.qmd)
+:::
+
+## The sessions
+
+| | Date | Theme | Materials |
+|---|---|---|---|
+| **Session 1** | Sat 26 Dec, 3:00–4:30 PM | From a public health question to tidy data | [Session page](sessions/session1.qmd) · [Slides](slides/session1.qmd) |
+| **Session 2** | Sun 27 Dec, 3:00–4:30 PM | From evidence to communication | [Session page](sessions/session2.qmd) · [Slides](slides/session2.qmd) |
+
+## Who this is for
+
+Public health students, professionals and researchers. No programming is
+assumed. You need a laptop with R, RStudio and Microsoft Teams installed.
+
+## Resource person
+
+Dr. Arun Mitra Peddireddy, Department of Community Medicine and Family
+Medicine, AIIMS Bibinagar.
+
+## How to use this site
+
+- **[Before the webinar](prelude/index.qmd):** install, check, practise in the browser, download the data.
+- **Session pages:** the plan, the scripts and the exercises, with solutions.
+- **[Resources](resources/index.qmd):** cheatsheet, troubleshooting, glossary and further reading.
+
+::: {.callout-note appearance="simple"}
+Materials are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
+code is MIT. The Session 2 hotspot groups come from unpublished research and
+are for teaching only.
+:::

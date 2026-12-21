@@ -1,0 +1,601 @@
+mother_id,block,area,tribal,mother_age,education,wealth_quintile,parity,anc_visits,ifa_100_days,hb_g_dl,delivery_date,delivery_place,delivery_mode,gest_age_weeks,baby_sex,birth_weight_g
+M0001,Ramnagar,Urban,No,18,Primary,Richer,0,5,Yes,9.9,2025-01-01,Private facility,Caesarean,35,Female,2630
+M0002,Giriwada,Rural,Yes,29,Primary,Poorer,2,1,No,9.0,2025-01-01,Public facility,Caesarean,39,Male,3140
+M0003,Vanagiri,Rural,Yes,25,No schooling,Middle,4,2,No,11.0,2025-01-03,Home,Vaginal,41,Female,3060
+M0004,Kondapur,Rural,No,18,No schooling,Poorest,0,4,No,8.6,2025-01-04,Public facility,Vaginal,38,Male,2400
+M0005,Ramnagar,Urban,No,23,Higher,Richer,1,2,No,12.7,2025-01-04,Public facility,Vaginal,38,Male,3450
+M0006,Vanagiri,Rural,Yes,23,Primary,Middle,2,8,No,8.5,2025-01-04,Public facility,Vaginal,37,Male,2540
+M0007,Giriwada,Rural,Yes,24,Primary,Poorer,1,5,Yes,8.9,2025-01-05,Public facility,Vaginal,37,Male,2740
+M0008,Ramnagar,Urban,Yes,27,Primary,Poorest,2,1,Yes,12.9,2025-01-05,Home,Vaginal,38,Male,2940
+M0009,Sitapalli,Urban,No,26,Higher,Middle,0,6,No,12.6,2025-01-05,Public facility,Vaginal,38,Male,2740
+M0010,Kondapur,Rural,No,30,Primary,Poorer,2,4,No,13.0,2025-01-05,Private facility,Vaginal,41,Male,3610
+M0011,Vanagiri,Rural,No,25,Higher,Richer,1,4,No,12.4,2025-01-06,Public facility,Vaginal,37,Female,3150
+M0012,Ramnagar,Urban,No,21,Secondary,Middle,0,4,Yes,12.5,2025-01-06,Home,Vaginal,36,Male,2450
+M0013,Giriwada,Rural,Yes,23,No schooling,Poorer,1,2,No,11.3,2025-01-07,Public facility,Vaginal,39,Female,3600
+M0014,Kondapur,Rural,No,25,Higher,Richest,1,4,Yes,12.3,2025-01-07,Home,Vaginal,39,Male,3130
+M0015,Giriwada,Rural,No,24,No schooling,Poorer,3,5,No,9.3,2025-01-07,Public facility,Vaginal,38,Female,2670
+M0016,Ramnagar,Rural,No,25,Secondary,Poorer,1,7,No,10.5,2025-01-08,Public facility,Caesarean,40,Male,3440
+M0017,Ramnagar,Urban,No,25,Higher,Richer,0,5,Yes,10.8,2025-01-09,Public facility,Vaginal,39,Female,3160
+M0018,Kondapur,Rural,No,22,Secondary,Middle,1,9,Yes,10.0,2025-01-10,Public facility,Vaginal,40,Male,3690
+M0019,Kondapur,Rural,No,24,Secondary,Middle,0,5,Yes,11.8,2025-01-10,Public facility,Vaginal,36,Male,2330
+M0020,Kondapur,Urban,No,20,Secondary,Poorest,0,2,Yes,10.8,2025-01-11,Home,Vaginal,37,Female,3060
+M0021,Kondapur,Urban,No,18,Secondary,Middle,1,8,Yes,12.4,2025-01-11,Private facility,Vaginal,39,Male,3510
+M0022,Sitapalli,Urban,Yes,22,Higher,Middle,0,1,Yes,12.8,2025-01-11,Public facility,Vaginal,41,Male,3190
+M0023,Vanagiri,Rural,Yes,28,Higher,Middle,4,1,No,13.9,2025-01-12,Public facility,Caesarean,40,Male,3140
+M0024,Kondapur,Urban,No,21,Secondary,Poorest,1,0,No,9.3,2025-01-12,Public facility,Vaginal,39,Female,2740
+M0025,Ramnagar,Rural,No,23,Secondary,Middle,0,7,No,11.8,2025-01-12,Public facility,Vaginal,38,Male,3180
+M0026,Ramnagar,Urban,No,25,Primary,Poorest,2,4,Yes,11.5,2025-01-14,Public facility,Vaginal,42,Female,3600
+M0027,Kondapur,Urban,No,15,Secondary,Middle,0,6,No,11.3,2025-01-15,Public facility,Vaginal,38,Female,3370
+M0028,Kondapur,Rural,No,25,Higher,Middle,0,4,Yes,12.3,2025-01-15,Private facility,Vaginal,37,Male,2600
+M0029,Sitapalli,Rural,No,16,Primary,Middle,1,1,No,10.9,2025-01-15,Public facility,Vaginal,35,Female,2510
+M0030,Giriwada,Rural,Yes,25,No schooling,Poorer,1,5,No,9.8,2025-01-15,Public facility,Vaginal,38,Female,2880
+M0031,Giriwada,Rural,Yes,21,No schooling,Poorest,1,6,Yes,11.5,2025-01-15,Public facility,Vaginal,37,Male,2410
+M0032,Vanagiri,Rural,No,24,Higher,Middle,0,6,No,10.3,2025-01-16,Public facility,Vaginal,37,Male,2280
+M0033,Ramnagar,Rural,No,17,Secondary,Richest,1,8,Yes,12.5,2025-01-17,Public facility,Vaginal,39,Male,2260
+M0034,Giriwada,Rural,Yes,20,No schooling,Poorer,0,5,No,9.7,2025-01-17,Public facility,Vaginal,39,Male,2680
+M0035,Sitapalli,Rural,Yes,21,No schooling,Poorer,0,1,No,8.7,2025-01-18,Home,Vaginal,38,Female,2700
+M0036,Kondapur,Urban,No,19,Primary,Poorer,0,2,Yes,11.0,2025-01-18,Public facility,Vaginal,36,Female,2360
+M0037,Sitapalli,Rural,No,22,Higher,Middle,0,4,No,9.8,2025-01-19,Public facility,Vaginal,40,Female,3840
+M0038,Giriwada,Rural,Yes,27,Secondary,Poorest,2,3,Yes,9.8,2025-01-20,Public facility,Caesarean,39,Female,2620
+M0039,Ramnagar,Urban,Yes,23,Higher,Richest,1,5,No,12.2,2025-01-21,Public facility,Vaginal,36,Male,2780
+M0040,Kondapur,Urban,No,28,Primary,Richer,1,4,No,9.4,2025-01-21,Public facility,Vaginal,38,Female,2470
+M0041,Giriwada,Rural,Yes,24,Primary,Poorer,0,4,Yes,12.5,2025-01-21,Public facility,Vaginal,39,Male,2810
+M0042,Vanagiri,Rural,Yes,25,No schooling,Poorest,2,4,No,11.2,2025-01-22,Public facility,Vaginal,39,Male,3620
+M0043,Vanagiri,Rural,Yes,18,No schooling,Poorer,1,5,Yes,11.4,2025-01-22,Public facility,Caesarean,38,Female,2640
+M0044,Kondapur,Urban,No,22,Secondary,Richest,2,6,No,9.6,2025-01-23,Private facility,Caesarean,36,Female,2660
+M0045,Ramnagar,Rural,No,25,Primary,Poorest,2,2,Yes,11.1,2025-01-23,Public facility,Caesarean,41,Female,3070
+M0046,Kondapur,Urban,No,31,Secondary,Richer,2,5,No,11.4,2025-01-23,Public facility,Vaginal,41,Male,3260
+M0047,Kondapur,Urban,Yes,27,Secondary,Poorer,0,2,No,11.6,2025-01-23,Public facility,Vaginal,41,Female,3050
+M0048,Kondapur,Rural,No,30,Primary,Poorer,2,4,No,11.5,2025-01-24,Public facility,Vaginal,38,Female,2980
+M0049,Ramnagar,Rural,Yes,22,Primary,Poorer,1,3,No,9.8,2025-01-25,Public facility,Vaginal,42,Female,3400
+M0050,Sitapalli,Rural,No,30,Secondary,Middle,3,4,No,9.5,2025-01-25,Public facility,Vaginal,39,Male,3250
+M0051,Sitapalli,Urban,No,28,Secondary,Middle,1,3,Yes,12.8,2025-01-26,Public facility,Caesarean,36,Male,1890
+M0052,Kondapur,Urban,No,22,Secondary,Middle,0,5,No,13.9,2025-01-29,Public facility,Vaginal,39,Female,3190
+M0053,Vanagiri,Rural,Yes,19,No schooling,Poorer,1,3,No,10.7,2025-01-29,Home,Vaginal,35,Female,2530
+M0054,Sitapalli,Urban,No,18,Higher,Poorer,0,6,No,10.6,2025-01-30,Public facility,Vaginal,40,Female,2900
+M0055,Sitapalli,Urban,No,28,Higher,Middle,2,3,Yes,8.9,2025-01-31,Private facility,Vaginal,36,Male,2560
+M0056,Ramnagar,Rural,Yes,28,No schooling,Poorest,3,6,Yes,11.8,2025-01-31,Public facility,Vaginal,39,Male,3120
+M0057,Kondapur,Urban,No,16,Secondary,Middle,0,3,No,12.9,2025-02-01,Private facility,Caesarean,38,Male,3180
+M0058,Sitapalli,Urban,Yes,27,Secondary,Poorer,5,3,No,12.5,2025-02-02,Public facility,Vaginal,39,Female,2800
+M0059,Vanagiri,Rural,Yes,15,No schooling,Middle,0,3,Yes,10.0,2025-02-03,Home,Vaginal,40,Female,2680
+M0060,Ramnagar,Rural,No,20,No schooling,Poorest,0,3,No,11.2,2025-02-03,Home,Vaginal,39,Male,2440
+M0061,Giriwada,Rural,Yes,22,Higher,Middle,0,3,Yes,10.6,2025-02-03,Public facility,Vaginal,39,Male,2690
+M0062,Giriwada,Rural,No,26,Higher,Richest,1,2,Yes,10.4,2025-02-03,Public facility,Vaginal,38,Female,2690
+M0063,Kondapur,Rural,Yes,18,Primary,Poorest,0,3,Yes,10.1,2025-02-04,Public facility,Vaginal,40,Male,3090
+M0064,Vanagiri,Rural,Yes,24,Primary,Poorest,1,2,No,11.1,2025-02-05,Home,Vaginal,38,Female,3110
+M0065,Giriwada,Rural,No,21,Secondary,Poorer,0,3,No,12.6,2025-02-05,Public facility,Vaginal,38,Male,3060
+M0066,Kondapur,Rural,No,17,Primary,Poorer,0,5,Yes,12.4,2025-02-06,Public facility,Vaginal,39,Female,3530
+M0067,Kondapur,Urban,No,30,Higher,Richest,1,8,Yes,12.7,2025-02-07,Public facility,Vaginal,41,Female,3880
+M0068,Vanagiri,Rural,Yes,30,No schooling,Poorest,3,3,Yes,11.4,2025-02-07,Home,Vaginal,39,Male,3010
+M0069,Giriwada,Rural,No,22,Primary,Richer,2,7,Yes,12.4,2025-02-08,Public facility,Vaginal,39,Male,2910
+M0070,Kondapur,Urban,No,30,Secondary,Middle,1,2,No,13.7,2025-02-08,Home,Vaginal,39,Female,2750
+M0071,Vanagiri,Rural,No,30,Primary,Poorer,3,2,No,13.6,2025-02-09,Public facility,Vaginal,40,Male,2460
+M0072,Ramnagar,Urban,No,25,Higher,Richest,2,1,No,11.5,2025-02-09,Private facility,Vaginal,40,Male,3590
+M0073,Ramnagar,Rural,No,31,Primary,Poorest,1,6,No,10.4,2025-02-09,Home,Vaginal,39,Female,2990
+M0074,Sitapalli,Rural,No,27,No schooling,Poorer,4,3,No,9.5,2025-02-11,Public facility,Vaginal,38,Female,3500
+M0075,Ramnagar,Urban,No,18,Secondary,Poorer,0,4,No,10.2,2025-02-12,Public facility,Vaginal,40,Female,2640
+M0076,Ramnagar,Rural,No,21,Primary,Richer,1,5,No,11.6,2025-02-12,Private facility,Vaginal,36,Female,3310
+M0077,Ramnagar,Rural,No,28,Secondary,Richer,2,5,Yes,13.4,2025-02-13,Public facility,Vaginal,40,Female,3650
+M0078,Kondapur,Urban,No,15,Secondary,Middle,1,5,Yes,10.9,2025-02-13,Home,Vaginal,39,Female,3600
+M0079,Giriwada,Rural,Yes,24,No schooling,Poorer,2,1,Yes,12.4,2025-02-13,Home,Vaginal,37,Female,2890
+M0080,Kondapur,Urban,No,28,Higher,Richest,2,6,Yes,12.6,2025-02-13,Public facility,Vaginal,35,Male,2090
+M0081,Kondapur,Urban,No,21,Higher,Richer,0,10,Yes,10.6,2025-02-13,Public facility,Vaginal,39,Male,3200
+M0082,Vanagiri,Rural,Yes,28,Higher,Poorest,3,3,Yes,9.3,2025-02-13,Public facility,Vaginal,34,Male,2450
+M0083,Kondapur,Rural,No,24,No schooling,Middle,2,4,No,11.5,2025-02-14,Public facility,Vaginal,42,Male,3230
+M0084,Ramnagar,Rural,No,31,Secondary,Poorer,2,6,Yes,11.6,2025-02-14,Public facility,Caesarean,41,Female,3490
+M0085,Kondapur,Rural,No,30,Secondary,Poorer,2,2,No,11.3,2025-02-14,Public facility,Vaginal,41,Male,3110
+M0086,Ramnagar,Rural,No,31,Primary,Middle,3,3,No,11.1,2025-02-15,Public facility,Vaginal,40,Male,3530
+M0087,Giriwada,Rural,Yes,26,No schooling,Poorest,1,5,No,9.7,2025-02-17,Public facility,Vaginal,37,Male,3040
+M0088,Giriwada,Rural,Yes,21,No schooling,Middle,1,5,No,9.8,2025-02-17,Public facility,Vaginal,40,Female,2860
+M0089,Giriwada,Rural,Yes,28,Primary,Poorer,1,2,No,12.0,2025-02-18,Private facility,Vaginal,38,Female,2460
+M0090,Kondapur,Rural,No,23,Primary,Poorest,0,5,Yes,10.4,2025-02-18,Public facility,Vaginal,39,Male,2920
+M0091,Giriwada,Rural,Yes,21,Secondary,Middle,1,3,No,11.4,2025-02-19,Public facility,Vaginal,39,Female,3170
+M0092,Giriwada,Rural,No,23,Higher,Richer,1,3,Yes,10.4,2025-02-20,Public facility,Vaginal,40,Female,3650
+M0093,Sitapalli,Urban,No,17,Higher,Middle,0,7,No,10.5,2025-02-21,Public facility,Vaginal,38,Female,2860
+M0094,Giriwada,Rural,Yes,16,Primary,Poorer,0,3,No,12.4,2025-02-21,Public facility,Vaginal,42,Female,2890
+M0095,Kondapur,Rural,Yes,21,Primary,Poorer,0,8,No,12.7,2025-02-21,Public facility,Vaginal,38,Female,2810
+M0096,Kondapur,Rural,No,31,Primary,Poorer,2,2,No,10.1,2025-02-22,Public facility,Vaginal,37,Female,3350
+M0097,Vanagiri,Rural,Yes,33,No schooling,Poorest,2,2,No,12.8,2025-02-23,Public facility,Vaginal,38,Male,3410
+M0098,Vanagiri,Rural,No,23,Primary,Poorest,0,5,Yes,12.0,2025-02-23,Public facility,Vaginal,39,Female,3010
+M0099,Kondapur,Rural,No,23,Higher,Middle,0,4,Yes,10.4,2025-02-25,Public facility,Vaginal,38,Male,3470
+M0100,Sitapalli,Rural,No,31,Secondary,Middle,3,5,Yes,13.6,2025-02-26,Private facility,Vaginal,39,Female,3980
+M0101,Sitapalli,Rural,No,25,Primary,Poorer,1,2,No,10.8,2025-02-26,Public facility,Vaginal,38,Male,2660
+M0102,Vanagiri,Rural,Yes,22,Primary,Poorest,0,3,Yes,12.6,2025-02-27,Public facility,Vaginal,40,Female,3090
+M0103,Ramnagar,Rural,No,26,Higher,Richest,3,8,Yes,10.2,2025-02-27,Public facility,Vaginal,38,Female,3190
+M0104,Ramnagar,Rural,No,28,Higher,Richest,0,4,No,10.7,2025-02-28,Public facility,Vaginal,37,Female,2690
+M0105,Sitapalli,Urban,No,23,Secondary,Poorer,0,3,No,12.3,2025-03-01,Home,Vaginal,41,Female,3990
+M0106,Kondapur,Rural,Yes,22,No schooling,Poorer,0,3,Yes,9.4,2025-03-02,Home,Vaginal,38,Male,3060
+M0107,Ramnagar,Rural,No,29,Primary,Poorest,2,2,No,12.4,2025-03-06,Public facility,Vaginal,36,Male,2530
+M0108,Ramnagar,Rural,No,28,Higher,Middle,0,6,Yes,13.5,2025-03-07,Private facility,Vaginal,38,Male,2750
+M0109,Ramnagar,Rural,No,29,No schooling,Poorest,0,5,Yes,13.4,2025-03-08,Public facility,Vaginal,42,Female,3590
+M0110,Giriwada,Rural,Yes,30,Primary,Middle,3,5,Yes,12.6,2025-03-08,Public facility,Vaginal,40,Male,3460
+M0111,Kondapur,Urban,No,31,Higher,Richer,2,3,No,9.9,2025-03-08,Public facility,Caesarean,37,Female,2990
+M0112,Ramnagar,Urban,No,25,Secondary,Middle,1,6,No,11.4,2025-03-09,Home,Vaginal,40,Female,3200
+M0113,Sitapalli,Rural,No,25,No schooling,Middle,1,5,Yes,9.9,2025-03-09,Public facility,Vaginal,42,Female,3630
+M0114,Vanagiri,Rural,No,19,Primary,Middle,1,1,Yes,11.3,2025-03-11,Home,Vaginal,39,Female,3070
+M0115,Sitapalli,Urban,Yes,19,Secondary,Middle,0,3,No,10.7,2025-03-11,Home,Vaginal,41,Female,3190
+M0116,Kondapur,Urban,No,31,Higher,Poorer,3,3,No,13.5,2025-03-11,Public facility,Vaginal,38,Female,2720
+M0117,Kondapur,Rural,Yes,28,Higher,Middle,5,2,No,13.9,2025-03-12,Public facility,Caesarean,37,Female,2460
+M0118,Sitapalli,Urban,Yes,18,Primary,Middle,0,8,Yes,10.4,2025-03-12,Public facility,Vaginal,38,Female,2600
+M0119,Sitapalli,Rural,No,28,Higher,Middle,2,5,Yes,10.7,2025-03-12,Private facility,Caesarean,38,Male,2310
+M0120,Giriwada,Rural,No,28,Secondary,Poorer,1,7,Yes,11.7,2025-03-12,Public facility,Vaginal,39,Female,3010
+M0121,Ramnagar,Urban,No,19,Secondary,Richer,0,9,No,10.4,2025-03-13,Public facility,Caesarean,36,Male,2420
+M0122,Vanagiri,Rural,No,17,Primary,Middle,0,4,No,10.3,2025-03-14,Public facility,Caesarean,41,Male,3700
+M0123,Sitapalli,Urban,No,22,Secondary,Middle,0,8,No,10.8,2025-03-14,Public facility,Vaginal,35,Male,1870
+M0124,Kondapur,Rural,No,28,Primary,Middle,3,6,Yes,11.9,2025-03-14,Private facility,Vaginal,38,Female,3110
+M0125,Kondapur,Urban,No,19,Primary,Poorest,1,1,No,11.2,2025-03-14,Public facility,Caesarean,37,Female,2440
+M0126,Ramnagar,Urban,No,25,Higher,Richer,2,6,Yes,12.1,2025-03-14,Public facility,Vaginal,42,Female,3160
+M0127,Ramnagar,Urban,No,35,Secondary,Richest,6,5,No,10.8,2025-03-15,Private facility,Caesarean,38,Male,2690
+M0128,Ramnagar,Urban,No,24,Primary,Poorer,0,2,No,10.5,2025-03-18,Public facility,Vaginal,39,Female,3220
+M0129,Sitapalli,Urban,No,29,Secondary,Poorer,1,4,No,12.4,2025-03-18,Private facility,Caesarean,37,Male,2910
+M0130,Giriwada,Rural,Yes,20,Primary,Poorer,0,3,No,12.4,2025-03-19,Private facility,Caesarean,38,Female,3150
+M0131,Kondapur,Rural,No,33,Secondary,Richer,4,7,Yes,11.5,2025-03-19,Public facility,Vaginal,39,Male,3910
+M0132,Giriwada,Rural,No,25,Primary,Poorer,0,4,Yes,10.3,2025-03-19,Public facility,Vaginal,40,Male,3060
+M0133,Sitapalli,Urban,No,30,Secondary,Richer,4,5,Yes,10.5,2025-03-19,Public facility,Vaginal,38,Male,3180
+M0134,Ramnagar,Urban,No,26,Higher,Middle,1,3,Yes,11.5,2025-03-19,Public facility,Vaginal,38,Female,2900
+M0135,Kondapur,Rural,No,27,Primary,Richer,1,1,Yes,12.0,2025-03-20,Private facility,Vaginal,38,Male,2930
+M0136,Ramnagar,Urban,No,28,Higher,Richer,0,9,No,12.9,2025-03-21,Public facility,Vaginal,39,Male,3480
+M0137,Sitapalli,Urban,No,23,Primary,Poorer,1,3,Yes,13.3,2025-03-21,Private facility,Caesarean,36,Female,2100
+M0138,Ramnagar,Urban,No,29,Primary,Richer,2,3,No,11.1,2025-03-22,Public facility,Vaginal,38,Female,3700
+M0139,Sitapalli,Rural,Yes,24,Primary,Poorer,4,4,No,10.8,2025-03-22,Home,Vaginal,36,Female,2490
+M0140,Giriwada,Rural,Yes,32,No schooling,Poorest,2,5,Yes,11.2,2025-03-23,Public facility,Vaginal,35,Male,2500
+M0141,Kondapur,Urban,Yes,23,Primary,Poorer,1,3,No,12.2,2025-03-23,Public facility,Vaginal,39,Female,2760
+M0142,Ramnagar,Rural,No,22,No schooling,Middle,1,4,No,12.3,2025-03-23,Public facility,Vaginal,39,Male,3030
+M0143,Vanagiri,Rural,No,24,Primary,Middle,3,0,No,12.9,2025-03-23,Home,Vaginal,39,Female,2730
+M0144,Ramnagar,Rural,No,17,Higher,Richer,0,5,Yes,14.4,2025-03-23,Private facility,Vaginal,41,Male,2970
+M0145,Ramnagar,Urban,No,17,Secondary,Poorer,1,5,Yes,12.8,2025-03-25,Public facility,Caesarean,38,Male,3470
+M0146,Sitapalli,Rural,No,29,Secondary,Richer,1,4,No,13.9,2025-03-25,Private facility,Caesarean,39,Male,2940
+M0147,Ramnagar,Rural,Yes,28,Primary,Poorest,1,3,No,8.2,2025-03-26,Public facility,Vaginal,37,Female,2570
+M0148,Ramnagar,Rural,No,24,Higher,Richer,0,7,No,9.1,2025-03-26,Public facility,Vaginal,40,Male,3020
+M0149,Vanagiri,Rural,Yes,16,Secondary,Poorer,0,5,No,11.0,2025-03-28,Public facility,Vaginal,39,Female,2800
+M0150,Ramnagar,Urban,No,22,Primary,Middle,0,7,Yes,14.8,2025-03-28,Private facility,Vaginal,38,Female,2750
+M0151,Kondapur,Urban,No,28,Secondary,Poorer,1,6,No,11.0,2025-03-28,Public facility,Vaginal,42,Female,3390
+M0152,Vanagiri,Rural,Yes,29,Primary,Poorest,0,2,Yes,10.1,2025-03-29,Home,Vaginal,42,Male,3780
+M0153,Giriwada,Rural,Yes,19,Primary,Poorer,0,4,No,11.4,2025-04-01,Public facility,Vaginal,38,Male,2470
+M0154,Vanagiri,Rural,Yes,23,No schooling,Poorest,0,4,Yes,11.6,2025-04-01,Public facility,Vaginal,38,Male,3080
+M0155,Ramnagar,Urban,No,25,Secondary,Richest,2,3,Yes,12.6,2025-04-02,Public facility,Vaginal,38,Female,3040
+M0156,Vanagiri,Rural,Yes,23,No schooling,Poorer,1,2,No,10.4,2025-04-03,Home,Vaginal,39,Female,2440
+M0157,Kondapur,Urban,Yes,20,Primary,Middle,2,0,No,10.0,2025-04-03,Public facility,Vaginal,36,Female,2070
+M0158,Sitapalli,Rural,No,26,Secondary,Richest,3,4,Yes,10.9,2025-04-04,Public facility,Vaginal,39,Female,3430
+M0159,Kondapur,Urban,Yes,17,Higher,Richest,0,8,Yes,11.0,2025-04-04,Private facility,Caesarean,39,Male,3170
+M0160,Kondapur,Rural,No,29,Higher,Poorer,1,8,Yes,11.9,2025-04-05,Public facility,Vaginal,41,Male,3480
+M0161,Sitapalli,Rural,No,26,Secondary,Middle,0,1,Yes,10.2,2025-04-05,Private facility,Caesarean,40,Male,2580
+M0162,Ramnagar,Urban,No,23,Higher,Richest,0,2,Yes,12.8,2025-04-06,Public facility,Vaginal,40,Male,3180
+M0163,Vanagiri,Rural,No,16,Higher,Poorest,0,3,No,11.2,2025-04-06,Public facility,Vaginal,35,Female,2040
+M0164,Giriwada,Rural,Yes,25,Primary,Richer,2,5,Yes,11.0,2025-04-06,Public facility,Vaginal,38,Male,3640
+M0165,Giriwada,Rural,No,20,Primary,Poorer,0,4,No,11.6,2025-04-06,Public facility,Vaginal,39,Female,3030
+M0166,Ramnagar,Rural,No,24,Secondary,Poorer,1,4,Yes,14.2,2025-04-07,Public facility,Vaginal,40,Male,3410
+M0167,Ramnagar,Rural,No,22,Higher,Richest,1,9,Yes,11.2,2025-04-08,Public facility,Vaginal,38,Male,3940
+M0168,Giriwada,Rural,Yes,29,No schooling,Poorest,0,4,No,10.6,2025-04-10,Public facility,Vaginal,37,Male,2870
+M0169,Giriwada,Rural,Yes,18,No schooling,Poorer,0,1,No,9.7,2025-04-10,Home,Vaginal,40,Male,2620
+M0170,Ramnagar,Rural,No,21,Primary,Poorest,1,4,No,12.4,2025-04-10,Public facility,Vaginal,39,Female,2450
+M0171,Ramnagar,Urban,No,27,Primary,Middle,2,7,No,13.0,2025-04-11,Public facility,Vaginal,39,Male,3450
+M0172,Kondapur,Rural,No,24,Primary,Poorest,1,3,Yes,10.6,2025-04-12,Private facility,Vaginal,35,Female,2730
+M0173,Vanagiri,Rural,Yes,21,No schooling,Poorer,1,5,No,10.6,2025-04-13,Public facility,Vaginal,38,Female,3130
+M0174,Vanagiri,Rural,Yes,24,Primary,Poorest,1,4,No,8.9,2025-04-14,Home,Vaginal,37,Male,2450
+M0175,Giriwada,Rural,Yes,27,No schooling,Poorer,4,1,No,8.8,2025-04-15,Home,Vaginal,37,Male,2560
+M0176,Kondapur,Urban,No,23,Higher,Middle,1,5,No,14.5,2025-04-15,Private facility,Vaginal,37,Female,2960
+M0177,Ramnagar,Urban,No,24,Higher,Richer,2,2,No,12.3,2025-04-16,Home,Vaginal,37,Male,2260
+M0178,Sitapalli,Rural,No,33,Secondary,Richer,1,3,No,9.4,2025-04-16,Private facility,Vaginal,39,Male,3160
+M0179,Ramnagar,Urban,No,23,Primary,Middle,0,5,Yes,13.3,2025-04-17,Public facility,Vaginal,40,Male,2800
+M0180,Ramnagar,Rural,No,23,Secondary,Richer,0,6,Yes,12.2,2025-04-19,Private facility,Caesarean,39,Female,3340
+M0181,Sitapalli,Rural,Yes,26,Secondary,Poorest,0,1,No,10.6,2025-04-20,Public facility,Vaginal,37,Male,2470
+M0182,Giriwada,Rural,Yes,29,Primary,Middle,1,4,Yes,10.1,2025-04-20,Public facility,Vaginal,37,Female,2320
+M0183,Vanagiri,Rural,Yes,25,Primary,Poorer,2,4,No,9.4,2025-04-21,Public facility,Caesarean,38,Female,2320
+M0184,Ramnagar,Urban,No,18,Higher,Richer,0,3,No,10.7,2025-04-22,Private facility,Vaginal,37,Male,2430
+M0185,Sitapalli,Rural,No,24,Secondary,Middle,1,4,Yes,12.9,2025-04-24,Private facility,Vaginal,37,Female,2920
+M0186,Vanagiri,Rural,Yes,17,No schooling,Poorer,0,4,No,10.4,2025-04-24,Public facility,Vaginal,34,Male,1860
+M0187,Kondapur,Rural,No,28,Higher,Middle,1,5,Yes,9.8,2025-04-25,Public facility,Vaginal,39,Male,3300
+M0188,Ramnagar,Rural,Yes,22,Primary,Poorer,0,1,No,11.4,2025-04-26,Public facility,Vaginal,40,Female,3050
+M0189,Kondapur,Urban,Yes,26,Secondary,Poorer,1,2,Yes,12.0,2025-04-27,Public facility,Caesarean,36,Female,2520
+M0190,Ramnagar,Urban,No,29,Secondary,Richer,0,4,No,11.4,2025-04-27,Private facility,Caesarean,42,Female,3890
+M0191,Ramnagar,Rural,No,28,Primary,Poorer,1,7,No,12.0,2025-04-27,Public facility,Vaginal,39,Female,3680
+M0192,Giriwada,Rural,Yes,19,Secondary,Middle,0,5,No,12.1,2025-04-28,Private facility,Vaginal,38,Female,2990
+M0193,Giriwada,Rural,Yes,24,Primary,Poorest,3,1,No,10.3,2025-04-29,Home,Vaginal,38,Female,2590
+M0194,Kondapur,Rural,No,27,Primary,Poorer,2,3,Yes,12.0,2025-04-30,Private facility,Caesarean,38,Female,3090
+M0195,Giriwada,Rural,No,20,Higher,Middle,0,6,No,10.5,2025-04-30,Public facility,Vaginal,40,Male,3420
+M0196,Ramnagar,Rural,Yes,24,Primary,Poorer,1,5,No,12.0,2025-05-02,Public facility,Vaginal,38,Female,2520
+M0197,Vanagiri,Rural,No,18,Secondary,Poorer,0,9,Yes,11.6,2025-05-03,Private facility,Vaginal,40,Female,3380
+M0198,Giriwada,Rural,Yes,26,Primary,Middle,2,4,No,11.1,2025-05-03,Public facility,Vaginal,37,Male,3050
+M0199,Ramnagar,Urban,No,20,Secondary,Richer,0,5,No,12.1,2025-05-03,Public facility,Vaginal,37,Male,2760
+M0200,Kondapur,Rural,No,17,Higher,Middle,0,5,Yes,9.1,2025-05-04,Public facility,Vaginal,38,Male,2820
+M0201,Kondapur,Rural,No,32,No schooling,Poorer,5,5,No,13.9,2025-05-04,Home,Vaginal,39,Female,2820
+M0202,Giriwada,Rural,Yes,21,No schooling,Poorer,0,3,No,12.3,2025-05-05,Public facility,Vaginal,35,Male,2950
+M0203,Ramnagar,Rural,No,24,Secondary,Richest,2,5,No,9.7,2025-05-06,Public facility,Vaginal,39,Male,3570
+M0204,Giriwada,Rural,Yes,29,Primary,Poorer,0,1,No,10.6,2025-05-06,Public facility,Vaginal,40,Female,3190
+M0205,Sitapalli,Urban,No,23,Primary,Richer,0,2,No,12.4,2025-05-07,Home,Vaginal,37,Male,2580
+M0206,Sitapalli,Rural,No,25,Secondary,Middle,1,4,Yes,12.3,2025-05-07,Public facility,Vaginal,39,Male,2800
+M0207,Sitapalli,Rural,Yes,22,No schooling,Poorest,0,2,No,10.3,2025-05-07,Public facility,Vaginal,40,Female,2740
+M0208,Kondapur,Urban,No,27,Primary,Poorer,2,3,No,11.7,2025-05-08,Public facility,Vaginal,38,Male,3100
+M0209,Giriwada,Rural,Yes,27,Primary,Poorest,2,2,Yes,10.5,2025-05-08,Private facility,Caesarean,40,Female,3020
+M0210,Kondapur,Urban,No,27,Secondary,Richest,1,4,Yes,14.5,2025-05-08,Public facility,Caesarean,40,Male,3560
+M0211,Sitapalli,Rural,No,25,Primary,Middle,1,0,No,11.6,2025-05-09,Public facility,Vaginal,40,Male,4070
+M0212,Kondapur,Rural,No,25,No schooling,Poorest,0,4,Yes,13.5,2025-05-09,Public facility,Vaginal,42,Male,3670
+M0213,Kondapur,Rural,Yes,31,Secondary,Poorer,3,6,No,12.2,2025-05-13,Public facility,Vaginal,37,Female,2880
+M0214,Ramnagar,Rural,No,24,Higher,Richer,1,4,No,11.6,2025-05-13,Private facility,Vaginal,39,Male,3230
+M0215,Sitapalli,Rural,No,20,Higher,Poorer,1,5,Yes,11.8,2025-05-14,Private facility,Caesarean,42,Male,3690
+M0216,Vanagiri,Rural,Yes,17,Secondary,Richest,0,4,Yes,12.7,2025-05-16,Private facility,Caesarean,38,Male,2530
+M0217,Giriwada,Rural,Yes,25,Primary,Poorer,2,6,No,11.4,2025-05-16,Public facility,Vaginal,42,Male,3370
+M0218,Vanagiri,Rural,Yes,20,Primary,Poorer,0,4,Yes,11.1,2025-05-17,Home,Vaginal,40,Male,2910
+M0219,Vanagiri,Rural,No,19,Higher,Middle,0,1,No,10.1,2025-05-19,Public facility,Vaginal,40,Female,3090
+M0220,Ramnagar,Urban,No,21,Primary,Richer,1,6,No,9.1,2025-05-19,Public facility,Vaginal,37,Male,2480
+M0221,Ramnagar,Rural,No,32,Primary,Poorer,3,5,Yes,12.5,2025-05-19,Public facility,Vaginal,36,Female,2570
+M0222,Sitapalli,Rural,No,21,Secondary,Richer,0,8,Yes,11.9,2025-05-19,Public facility,Vaginal,38,Female,3010
+M0223,Kondapur,Urban,No,29,Higher,Middle,3,6,Yes,12.9,2025-05-20,Public facility,Caesarean,37,Male,3110
+M0224,Kondapur,Rural,Yes,23,Secondary,Poorest,1,3,Yes,8.3,2025-05-20,Public facility,Caesarean,38,Male,3120
+M0225,Giriwada,Rural,Yes,29,Secondary,Poorest,2,2,Yes,10.1,2025-05-20,Public facility,Caesarean,36,Male,2170
+M0226,Sitapalli,Rural,Yes,29,Secondary,Poorer,0,1,No,11.9,2025-05-20,Public facility,Vaginal,36,Female,3350
+M0227,Ramnagar,Urban,No,28,Secondary,Middle,2,3,No,12.6,2025-05-22,Public facility,Vaginal,39,Female,2940
+M0228,Ramnagar,Rural,No,23,Primary,Poorer,0,3,No,11.4,2025-05-24,Public facility,Vaginal,38,Male,2640
+M0229,Kondapur,Urban,No,22,Secondary,Richer,1,7,Yes,10.9,2025-05-24,Home,Vaginal,42,Female,3580
+M0230,Giriwada,Rural,Yes,29,No schooling,Poorer,4,8,Yes,11.3,2025-05-24,Public facility,Vaginal,39,Male,3470
+M0231,Vanagiri,Rural,No,21,Secondary,Middle,2,2,No,10.0,2025-05-24,Private facility,Vaginal,37,Female,2840
+M0232,Vanagiri,Rural,Yes,25,No schooling,Poorest,1,2,No,9.3,2025-05-25,Home,Vaginal,38,Female,2480
+M0233,Kondapur,Rural,No,15,Higher,Richer,0,10,Yes,13.0,2025-05-26,Public facility,Vaginal,38,Male,3060
+M0234,Kondapur,Rural,No,19,Primary,Poorest,0,3,Yes,14.0,2025-05-26,Home,Vaginal,37,Female,2860
+M0235,Sitapalli,Rural,Yes,19,No schooling,Poorest,0,2,No,11.4,2025-05-27,Home,Vaginal,38,Male,2800
+M0236,Sitapalli,Rural,No,21,Higher,Middle,1,1,No,11.4,2025-05-28,Public facility,Vaginal,36,Male,2260
+M0237,Sitapalli,Urban,Yes,24,Primary,Middle,3,6,Yes,11.5,2025-05-28,Public facility,Vaginal,39,Male,3570
+M0238,Giriwada,Rural,Yes,26,No schooling,Poorer,4,4,No,9.0,2025-05-28,Public facility,Vaginal,39,Female,2820
+M0239,Giriwada,Rural,Yes,27,Secondary,Richer,3,4,Yes,9.6,2025-05-29,Public facility,Vaginal,34,Male,2700
+M0240,Vanagiri,Rural,Yes,19,Primary,Poorest,0,2,Yes,11.7,2025-05-29,Home,Vaginal,41,Male,2920
+M0241,Ramnagar,Rural,No,27,Primary,Richer,5,7,Yes,12.6,2025-05-31,Private facility,Vaginal,36,Female,2860
+M0242,Kondapur,Rural,No,24,Secondary,Middle,1,2,No,11.2,2025-05-31,Private facility,Vaginal,40,Female,2900
+M0243,Sitapalli,Rural,Yes,31,Primary,Poorer,2,4,No,10.6,2025-05-31,Public facility,Vaginal,37,Male,2750
+M0244,Giriwada,Rural,Yes,30,No schooling,Poorer,4,5,Yes,10.8,2025-06-01,Private facility,Caesarean,35,Female,2190
+M0245,Giriwada,Rural,Yes,25,Primary,Poorest,3,1,Yes,13.7,2025-06-02,Public facility,Vaginal,40,Male,3950
+M0246,Sitapalli,Urban,No,18,Higher,Richest,0,9,Yes,12.4,2025-06-03,Private facility,Vaginal,39,Female,3080
+M0247,Sitapalli,Rural,Yes,20,No schooling,Poorer,1,1,No,8.9,2025-06-03,Home,Vaginal,38,Female,2190
+M0248,Ramnagar,Urban,No,24,Higher,Poorer,1,6,Yes,12.8,2025-06-04,Public facility,Vaginal,37,Female,3270
+M0249,Sitapalli,Rural,Yes,16,No schooling,Poorer,1,3,Yes,12.0,2025-06-04,Home,Vaginal,37,Female,2520
+M0250,Giriwada,Rural,Yes,25,Secondary,Poorer,2,5,Yes,12.2,2025-06-04,Private facility,Vaginal,39,Female,3100
+M0251,Giriwada,Rural,Yes,19,Primary,Poorest,0,1,No,12.2,2025-06-06,Home,Vaginal,38,Male,3360
+M0252,Giriwada,Rural,Yes,23,Secondary,Poorer,0,4,Yes,13.1,2025-06-06,Public facility,Vaginal,39,Female,3060
+M0253,Giriwada,Rural,No,21,Primary,Middle,0,3,No,10.5,2025-06-07,Public facility,Vaginal,38,Female,2280
+M0254,Kondapur,Urban,No,26,Primary,Middle,2,3,No,11.0,2025-06-07,Public facility,Vaginal,41,Male,3400
+M0255,Kondapur,Rural,No,22,Higher,Middle,0,6,Yes,11.8,2025-06-07,Public facility,Vaginal,39,Female,3200
+M0256,Sitapalli,Rural,Yes,28,Primary,Poorest,3,1,No,11.8,2025-06-07,Home,Vaginal,39,Female,3670
+M0257,Vanagiri,Rural,Yes,21,No schooling,Poorest,0,2,No,11.6,2025-06-08,Home,Vaginal,39,Male,2730
+M0258,Sitapalli,Urban,No,19,Primary,Middle,0,8,No,12.1,2025-06-09,Private facility,Caesarean,41,Male,3270
+M0259,Kondapur,Urban,Yes,25,No schooling,Poorest,3,2,No,11.5,2025-06-09,Home,Vaginal,38,Female,2890
+M0260,Kondapur,Urban,No,20,Secondary,Poorer,0,4,Yes,10.4,2025-06-10,Public facility,Vaginal,40,Male,3260
+M0261,Giriwada,Rural,Yes,30,Primary,Poorest,3,4,Yes,10.8,2025-06-11,Public facility,Vaginal,39,Female,2770
+M0262,Giriwada,Rural,Yes,23,Primary,Middle,1,4,Yes,12.4,2025-06-12,Private facility,Caesarean,38,Female,3270
+M0263,Ramnagar,Rural,No,33,Secondary,Richest,4,4,No,10.9,2025-06-12,Public facility,Vaginal,41,Male,3440
+M0264,Kondapur,Rural,Yes,22,No schooling,Poorer,0,5,Yes,10.3,2025-06-12,Private facility,Vaginal,39,Female,2990
+M0265,Kondapur,Rural,No,28,Higher,Richer,3,4,No,10.4,2025-06-13,Home,Vaginal,38,Female,3300
+M0266,Vanagiri,Rural,Yes,25,Primary,Poorest,1,4,No,9.9,2025-06-13,Home,Vaginal,38,Female,2880
+M0267,Kondapur,Urban,No,26,Secondary,Richer,2,5,No,10.5,2025-06-13,Public facility,Vaginal,40,Male,3490
+M0268,Giriwada,Rural,Yes,20,No schooling,Poorer,0,2,No,9.9,2025-06-14,Home,Vaginal,36,Female,2190
+M0269,Ramnagar,Urban,No,25,Higher,Middle,0,2,Yes,10.4,2025-06-14,Home,Vaginal,38,Male,3470
+M0270,Kondapur,Urban,No,24,Secondary,Richest,0,3,No,11.2,2025-06-14,Public facility,Vaginal,41,Female,2960
+M0271,Sitapalli,Rural,Yes,22,No schooling,Poorer,0,4,No,10.8,2025-06-15,Public facility,Vaginal,40,Female,3670
+M0272,Sitapalli,Rural,Yes,28,No schooling,Poorer,1,3,Yes,9.1,2025-06-19,Home,Vaginal,38,Male,2910
+M0273,Kondapur,Rural,Yes,19,Primary,Poorest,0,3,Yes,10.1,2025-06-19,Public facility,Vaginal,36,Male,2240
+M0274,Vanagiri,Rural,Yes,28,No schooling,Poorer,5,1,No,12.4,2025-06-19,Home,Vaginal,39,Female,3240
+M0275,Ramnagar,Rural,No,25,Primary,Middle,0,4,No,11.6,2025-06-20,Home,Vaginal,39,Female,2380
+M0276,Vanagiri,Rural,Yes,27,Primary,Middle,5,4,No,8.6,2025-06-23,Public facility,Vaginal,36,Male,2980
+M0277,Vanagiri,Rural,No,24,Secondary,Richer,0,8,No,10.5,2025-06-23,Private facility,Caesarean,39,Male,3330
+M0278,Giriwada,Rural,Yes,16,No schooling,Poorest,0,3,No,7.9,2025-06-23,Public facility,Caesarean,37,Male,2370
+M0279,Ramnagar,Urban,No,30,Secondary,Richer,2,6,Yes,10.2,2025-06-23,Public facility,Caesarean,38,Male,3500
+M0280,Kondapur,Rural,No,20,Higher,Middle,3,4,Yes,13.8,2025-06-24,Private facility,Vaginal,40,Male,3090
+M0281,Ramnagar,Urban,No,20,Higher,Richest,1,6,Yes,9.8,2025-06-25,Public facility,Vaginal,41,Female,3410
+M0282,Kondapur,Rural,No,24,Secondary,Richest,1,2,No,12.7,2025-06-25,Public facility,Vaginal,36,Male,2780
+M0283,Giriwada,Rural,No,24,Primary,Middle,1,6,No,9.9,2025-06-26,Public facility,Vaginal,39,Male,3330
+M0284,Ramnagar,Urban,No,17,Secondary,Richer,0,7,Yes,11.3,2025-06-29,Public facility,Vaginal,37,Female,2860
+M0285,Kondapur,Urban,No,28,Secondary,Middle,1,9,Yes,11.1,2025-07-01,Public facility,Vaginal,37,Female,2810
+M0286,Kondapur,Rural,No,26,Secondary,Middle,0,3,No,11.3,2025-07-01,Public facility,Vaginal,35,Female,2520
+M0287,Ramnagar,Rural,No,21,Primary,Poorer,1,2,No,9.5,2025-07-01,Public facility,Vaginal,40,Female,2850
+M0288,Vanagiri,Rural,No,23,Secondary,Poorer,2,2,No,11.6,2025-07-01,Home,Vaginal,38,Female,2650
+M0289,Giriwada,Rural,Yes,17,No schooling,Poorest,1,9,Yes,11.2,2025-07-02,Public facility,Caesarean,39,Male,3000
+M0290,Vanagiri,Rural,Yes,17,Primary,Middle,0,6,Yes,10.7,2025-07-02,Private facility,Caesarean,38,Male,2450
+M0291,Sitapalli,Rural,No,21,Secondary,Middle,0,4,No,13.4,2025-07-02,Private facility,Vaginal,38,Female,2770
+M0292,Ramnagar,Urban,No,21,Secondary,Richer,0,4,No,14.4,2025-07-02,Public facility,Vaginal,40,Female,3810
+M0293,Ramnagar,Rural,No,17,Higher,Middle,0,5,Yes,12.3,2025-07-02,Public facility,Vaginal,40,Male,3330
+M0294,Vanagiri,Rural,Yes,23,Higher,Poorest,0,3,No,12.0,2025-07-03,Public facility,Caesarean,35,Male,2590
+M0295,Vanagiri,Rural,Yes,26,No schooling,Poorest,3,7,No,10.3,2025-07-04,Public facility,Vaginal,37,Male,3050
+M0296,Sitapalli,Rural,No,24,Secondary,Poorer,0,4,No,11.0,2025-07-04,Public facility,Vaginal,37,Female,2690
+M0297,Kondapur,Urban,Yes,19,Secondary,Middle,1,3,No,10.7,2025-07-05,Public facility,Vaginal,39,Female,2700
+M0298,Kondapur,Urban,No,25,Secondary,Poorer,2,1,No,10.2,2025-07-05,Public facility,Caesarean,38,Female,2990
+M0299,Giriwada,Rural,Yes,16,Primary,Poorer,0,1,Yes,13.2,2025-07-06,Home,Vaginal,37,Male,2640
+M0300,Ramnagar,Rural,No,32,Secondary,Middle,0,2,No,12.4,2025-07-07,Home,Vaginal,39,Female,3100
+M0301,Giriwada,Rural,Yes,28,No schooling,Poorest,0,3,No,10.8,2025-07-07,Private facility,Caesarean,35,Female,1950
+M0302,Ramnagar,Rural,No,22,Higher,Middle,2,2,Yes,13.2,2025-07-08,Public facility,Caesarean,39,Male,3190
+M0303,Vanagiri,Rural,Yes,16,No schooling,Poorer,0,1,No,11.3,2025-07-08,Home,Vaginal,39,Female,2810
+M0304,Kondapur,Rural,No,25,Primary,Middle,2,2,No,12.3,2025-07-09,Public facility,Vaginal,36,Male,3180
+M0305,Giriwada,Rural,Yes,25,Primary,Poorer,3,5,Yes,11.9,2025-07-09,Private facility,Vaginal,39,Female,3780
+M0306,Sitapalli,Rural,No,25,Primary,Middle,2,6,Yes,12.2,2025-07-10,Private facility,Caesarean,37,Female,3070
+M0307,Sitapalli,Urban,No,17,Higher,Richer,0,3,Yes,9.4,2025-07-11,Public facility,Vaginal,39,Male,3190
+M0308,Sitapalli,Urban,No,28,Higher,Middle,3,5,Yes,9.7,2025-07-12,Private facility,Vaginal,36,Male,2730
+M0309,Sitapalli,Urban,No,28,Higher,Richest,2,7,No,11.3,2025-07-13,Public facility,Caesarean,38,Male,3460
+M0310,Ramnagar,Urban,Yes,22,Primary,Poorer,2,3,No,12.8,2025-07-13,Public facility,Vaginal,38,Female,2660
+M0311,Sitapalli,Rural,No,24,Secondary,Richer,4,5,Yes,14.6,2025-07-13,Private facility,Caesarean,38,Male,2610
+M0312,Sitapalli,Rural,No,26,Higher,Richer,0,6,No,14.1,2025-07-14,Public facility,Vaginal,41,Female,3940
+M0313,Kondapur,Rural,Yes,32,Primary,Middle,3,0,No,10.5,2025-07-14,Home,Vaginal,38,Female,2650
+M0314,Vanagiri,Rural,Yes,22,Primary,Poorest,0,2,No,9.4,2025-07-15,Public facility,Vaginal,38,Male,2980
+M0315,Sitapalli,Rural,No,21,Primary,Richer,1,7,Yes,9.4,2025-07-15,Private facility,Vaginal,38,Male,3460
+M0316,Vanagiri,Rural,Yes,25,Secondary,Poorest,0,0,No,11.5,2025-07-15,Public facility,Caesarean,42,Male,3220
+M0317,Kondapur,Rural,No,16,No schooling,Middle,0,5,No,10.2,2025-07-15,Private facility,Caesarean,38,Male,2430
+M0318,Giriwada,Rural,No,29,Secondary,Richest,6,4,Yes,12.8,2025-07-15,Public facility,Vaginal,38,Female,3150
+M0319,Vanagiri,Rural,Yes,21,Primary,Poorest,2,2,No,9.7,2025-07-16,Public facility,Vaginal,38,Male,3040
+M0320,Kondapur,Rural,No,26,Secondary,Middle,1,5,No,9.6,2025-07-16,Public facility,Caesarean,38,Male,3160
+M0321,Kondapur,Urban,No,28,Secondary,Middle,4,5,Yes,11.3,2025-07-16,Public facility,Vaginal,35,Female,2740
+M0322,Vanagiri,Rural,No,23,Primary,Middle,1,3,No,13.0,2025-07-17,Public facility,Vaginal,41,Male,3550
+M0323,Kondapur,Rural,No,26,Secondary,Middle,0,6,No,10.2,2025-07-17,Public facility,Vaginal,37,Male,2290
+M0324,Ramnagar,Urban,No,28,Higher,Richer,0,3,No,9.7,2025-07-18,Private facility,Vaginal,40,Male,3090
+M0325,Giriwada,Rural,No,26,Primary,Poorer,2,2,No,10.0,2025-07-19,Private facility,Vaginal,38,Male,2780
+M0326,Vanagiri,Rural,Yes,19,Secondary,Middle,0,2,No,10.7,2025-07-19,Home,Vaginal,36,Male,2210
+M0327,Kondapur,Rural,No,26,Secondary,Middle,1,3,Yes,10.9,2025-07-20,Public facility,Vaginal,36,Female,2160
+M0328,Ramnagar,Rural,No,31,Primary,Poorer,4,4,No,10.7,2025-07-20,Private facility,Vaginal,36,Male,3240
+M0329,Giriwada,Rural,Yes,26,Primary,Poorer,2,3,No,10.6,2025-07-21,Home,Vaginal,36,Male,2150
+M0330,Kondapur,Urban,No,18,Higher,Middle,0,4,No,14.1,2025-07-21,Private facility,Caesarean,34,Male,2640
+M0331,Ramnagar,Rural,No,22,Secondary,Middle,2,5,Yes,11.1,2025-07-21,Public facility,Vaginal,39,Female,3440
+M0332,Sitapalli,Rural,No,20,Higher,Poorer,0,1,No,10.9,2025-07-22,Home,Vaginal,38,Male,2850
+M0333,Kondapur,Urban,No,29,Primary,Middle,1,5,No,10.1,2025-07-22,Private facility,Vaginal,40,Female,2860
+M0334,Sitapalli,Urban,No,23,Secondary,Richer,1,5,No,11.3,2025-07-22,Private facility,Vaginal,39,Male,3640
+M0335,Giriwada,Rural,Yes,21,Primary,Middle,0,5,No,9.5,2025-07-22,Public facility,Vaginal,36,Female,2260
+M0336,Kondapur,Urban,No,22,Secondary,Richest,0,7,Yes,11.5,2025-07-23,Private facility,Vaginal,39,Female,3670
+M0337,Vanagiri,Rural,Yes,25,No schooling,Poorest,2,3,No,10.2,2025-07-24,Private facility,Vaginal,38,Male,2750
+M0338,Sitapalli,Rural,No,22,Higher,Poorest,0,2,No,10.4,2025-07-25,Public facility,Vaginal,37,Male,2680
+M0339,Vanagiri,Rural,No,26,Secondary,Richest,1,3,No,11.0,2025-07-26,Public facility,Vaginal,42,Female,3800
+M0340,Vanagiri,Rural,Yes,32,Primary,Poorer,2,1,No,9.0,2025-07-26,Public facility,Vaginal,39,Female,3210
+M0341,Ramnagar,Rural,Yes,27,No schooling,Poorest,3,2,No,10.8,2025-07-26,Public facility,Vaginal,39,Female,2990
+M0342,Ramnagar,Urban,No,18,Higher,Richest,1,6,No,12.3,2025-07-26,Public facility,Vaginal,41,Male,3990
+M0343,Sitapalli,Urban,No,33,Higher,Richest,2,6,No,9.8,2025-07-28,Public facility,Vaginal,36,Male,2900
+M0344,Ramnagar,Rural,No,26,Primary,Poorest,3,7,Yes,12.7,2025-07-29,Private facility,Caesarean,36,Male,2270
+M0345,Kondapur,Rural,No,32,Primary,Poorer,4,9,Yes,11.2,2025-07-29,Public facility,Caesarean,37,Male,2660
+M0346,Giriwada,Rural,Yes,24,Secondary,Poorer,0,3,No,12.1,2025-07-30,Private facility,Vaginal,36,Male,2910
+M0347,Ramnagar,Urban,No,26,Secondary,Richer,0,5,No,12.0,2025-07-30,Private facility,Caesarean,40,Female,3400
+M0348,Kondapur,Rural,No,24,Primary,Poorer,0,5,No,11.9,2025-07-30,Home,Vaginal,41,Male,3240
+M0349,Ramnagar,Rural,No,27,Higher,Richer,0,2,Yes,13.4,2025-07-31,Home,Vaginal,37,Female,2760
+M0350,Ramnagar,Urban,No,25,Secondary,Richer,0,7,Yes,13.5,2025-07-31,Public facility,Vaginal,38,Male,3100
+M0351,Vanagiri,Rural,Yes,24,Secondary,Richest,1,5,No,11.4,2025-07-31,Public facility,Vaginal,38,Female,3540
+M0352,Sitapalli,Urban,No,24,Primary,Middle,2,4,No,9.9,2025-07-31,Public facility,Vaginal,37,Male,2900
+M0353,Ramnagar,Rural,No,18,Higher,Poorest,0,5,No,11.0,2025-08-01,Private facility,Caesarean,39,Female,2780
+M0354,Sitapalli,Rural,No,22,Higher,Richer,0,9,No,10.7,2025-08-02,Public facility,Vaginal,37,Male,2930
+M0355,Ramnagar,Urban,No,24,Higher,Middle,1,7,No,9.8,2025-08-03,Public facility,Caesarean,40,Female,3950
+M0356,Kondapur,Urban,No,22,No schooling,Poorer,0,1,No,11.3,2025-08-04,Public facility,Vaginal,40,Male,3820
+M0357,Kondapur,Urban,Yes,23,Primary,Poorest,2,3,No,13.4,2025-08-04,Public facility,Vaginal,42,Female,3880
+M0358,Kondapur,Urban,No,20,Primary,Middle,0,4,No,11.3,2025-08-04,Public facility,Vaginal,40,Female,3650
+M0359,Sitapalli,Urban,No,28,Higher,Richer,1,6,Yes,11.9,2025-08-04,Private facility,Caesarean,39,Male,2770
+M0360,Ramnagar,Rural,Yes,23,Primary,Poorest,0,2,Yes,12.5,2025-08-05,Public facility,Caesarean,39,Male,2720
+M0361,Kondapur,Urban,No,21,Secondary,Poorer,1,9,Yes,10.0,2025-08-06,Private facility,Caesarean,38,Female,2740
+M0362,Ramnagar,Urban,No,25,Higher,Middle,1,6,Yes,8.5,2025-08-07,Public facility,Vaginal,39,Female,3160
+M0363,Vanagiri,Rural,Yes,23,Primary,Middle,2,3,Yes,14.5,2025-08-07,Public facility,Vaginal,37,Female,2260
+M0364,Ramnagar,Rural,No,19,No schooling,Middle,0,7,Yes,11.9,2025-08-08,Private facility,Vaginal,37,Male,2580
+M0365,Ramnagar,Rural,No,27,Primary,Middle,0,6,Yes,11.8,2025-08-09,Public facility,Caesarean,38,Female,3330
+M0366,Kondapur,Urban,No,22,Secondary,Middle,0,3,No,12.3,2025-08-10,Public facility,Vaginal,36,Female,2900
+M0367,Vanagiri,Rural,Yes,20,No schooling,Poorest,0,3,No,12.5,2025-08-10,Home,Vaginal,42,Male,3210
+M0368,Giriwada,Rural,No,21,Primary,Poorer,2,5,Yes,12.0,2025-08-10,Private facility,Vaginal,37,Female,2700
+M0369,Kondapur,Urban,No,26,Primary,Middle,0,7,No,9.9,2025-08-11,Private facility,Vaginal,41,Male,3770
+M0370,Kondapur,Urban,Yes,21,Primary,Richest,0,5,Yes,8.6,2025-08-11,Private facility,Vaginal,37,Female,2660
+M0371,Giriwada,Rural,No,15,Higher,Richest,0,4,Yes,10.4,2025-08-12,Public facility,Vaginal,38,Male,3120
+M0372,Ramnagar,Urban,No,22,Secondary,Middle,1,4,No,10.8,2025-08-12,Public facility,Vaginal,38,Female,3260
+M0373,Ramnagar,Urban,No,27,Higher,Richest,1,3,No,13.6,2025-08-13,Public facility,Vaginal,38,Male,3260
+M0374,Giriwada,Rural,Yes,27,Primary,Poorer,0,4,No,10.8,2025-08-13,Public facility,Vaginal,41,Female,2900
+M0375,Giriwada,Rural,Yes,21,Primary,Poorer,1,3,No,10.7,2025-08-13,Private facility,Caesarean,42,Male,3760
+M0376,Kondapur,Urban,Yes,26,Primary,Poorer,0,2,No,9.7,2025-08-17,Public facility,Vaginal,37,Female,2630
+M0377,Ramnagar,Rural,No,29,Higher,Richer,3,7,Yes,13.8,2025-08-19,Private facility,Caesarean,40,Male,3120
+M0378,Ramnagar,Rural,No,30,Higher,Richest,2,7,Yes,10.8,2025-08-21,Public facility,Vaginal,41,Male,3770
+M0379,Kondapur,Rural,Yes,24,Secondary,Poorest,0,1,No,10.2,2025-08-21,Home,Vaginal,39,Male,2730
+M0380,Ramnagar,Urban,No,16,Secondary,Middle,0,4,No,13.4,2025-08-21,Public facility,Vaginal,40,Male,3090
+M0381,Ramnagar,Urban,Yes,21,Primary,Middle,0,5,No,12.4,2025-08-22,Public facility,Vaginal,39,Male,2940
+M0382,Giriwada,Rural,Yes,18,No schooling,Poorest,0,1,No,10.4,2025-08-23,Private facility,Vaginal,38,Female,2820
+M0383,Vanagiri,Rural,Yes,17,Secondary,Poorest,2,3,No,12.2,2025-08-24,Public facility,Vaginal,37,Female,2160
+M0384,Giriwada,Rural,Yes,15,Secondary,Richer,0,5,No,7.9,2025-08-25,Public facility,Vaginal,38,Female,2910
+M0385,Giriwada,Rural,Yes,25,No schooling,Poorest,1,1,No,10.1,2025-08-25,Public facility,Vaginal,36,Male,2200
+M0386,Ramnagar,Urban,Yes,20,No schooling,Poorest,0,2,No,9.7,2025-08-25,Public facility,Vaginal,40,Male,2860
+M0387,Kondapur,Rural,No,17,Higher,Richer,0,3,No,11.2,2025-08-26,Public facility,Vaginal,40,Female,3230
+M0388,Kondapur,Urban,No,26,No schooling,Poorest,1,3,Yes,11.8,2025-08-26,Public facility,Vaginal,35,Male,2420
+M0389,Vanagiri,Rural,Yes,24,Secondary,Poorer,1,4,No,8.7,2025-08-26,Home,Vaginal,40,Male,3290
+M0390,Ramnagar,Urban,No,28,Primary,Richer,1,5,No,10.3,2025-08-26,Public facility,Caesarean,37,Male,3180
+M0391,Giriwada,Rural,Yes,22,No schooling,Poorest,0,6,Yes,11.3,2025-08-26,Public facility,Caesarean,40,Male,2360
+M0392,Sitapalli,Rural,Yes,25,Primary,Poorer,0,5,No,8.2,2025-08-27,Public facility,Vaginal,38,Male,2180
+M0393,Sitapalli,Rural,No,23,Higher,Middle,0,5,No,9.7,2025-08-27,Public facility,Vaginal,38,Male,2830
+M0394,Vanagiri,Rural,No,25,Secondary,Poorer,0,2,No,10.9,2025-08-28,Public facility,Vaginal,38,Male,2550
+M0395,Giriwada,Rural,No,33,Primary,Middle,0,5,Yes,9.3,2025-08-28,Public facility,Vaginal,37,Female,2420
+M0396,Sitapalli,Rural,Yes,27,Primary,Richer,3,4,Yes,10.9,2025-08-29,Public facility,Vaginal,38,Female,2530
+M0397,Sitapalli,Rural,No,27,Secondary,Richest,2,4,No,11.4,2025-08-29,Private facility,Vaginal,38,Male,3180
+M0398,Ramnagar,Rural,No,30,Primary,Poorest,2,3,No,10.3,2025-08-31,Public facility,Vaginal,35,Female,2180
+M0399,Ramnagar,Urban,No,30,Secondary,Poorer,0,5,Yes,11.8,2025-08-31,Public facility,Vaginal,40,Female,3020
+M0400,Vanagiri,Rural,No,22,Secondary,Middle,1,5,No,9.2,2025-08-31,Private facility,Vaginal,36,Male,3280
+M0401,Ramnagar,Urban,No,27,Primary,Middle,2,1,No,10.6,2025-09-01,Public facility,Vaginal,39,Male,2520
+M0402,Giriwada,Rural,Yes,21,Secondary,Poorer,1,3,No,10.8,2025-09-01,Home,Vaginal,37,Female,2320
+M0403,Vanagiri,Rural,Yes,16,Primary,Poorer,2,5,Yes,12.9,2025-09-02,Public facility,Caesarean,39,Male,3180
+M0404,Giriwada,Rural,Yes,29,Secondary,Poorer,2,6,Yes,12.3,2025-09-02,Public facility,Vaginal,36,Female,3060
+M0405,Ramnagar,Urban,No,30,Higher,Middle,2,7,Yes,14.1,2025-09-04,Public facility,Vaginal,40,Male,3890
+M0406,Giriwada,Rural,Yes,19,Primary,Poorer,0,2,Yes,10.5,2025-09-04,Home,Vaginal,36,Female,2760
+M0407,Ramnagar,Urban,No,23,Primary,Poorest,0,5,Yes,13.6,2025-09-05,Private facility,Caesarean,37,Female,2790
+M0408,Giriwada,Rural,Yes,24,Primary,Middle,0,5,No,10.8,2025-09-05,Private facility,Caesarean,37,Female,2490
+M0409,Kondapur,Rural,No,29,Higher,Middle,0,6,Yes,9.5,2025-09-06,Public facility,Vaginal,39,Male,3820
+M0410,Ramnagar,Urban,No,24,Higher,Middle,0,2,Yes,10.9,2025-09-06,Public facility,Vaginal,39,Female,2990
+M0411,Kondapur,Urban,No,32,Secondary,Middle,2,1,No,9.6,2025-09-06,Public facility,Caesarean,38,Male,2350
+M0412,Sitapalli,Rural,No,32,Secondary,Middle,3,3,No,9.0,2025-09-07,Public facility,Vaginal,37,Male,3520
+M0413,Sitapalli,Urban,No,34,Secondary,Middle,4,6,No,11.3,2025-09-09,Public facility,Vaginal,40,Male,3360
+M0414,Kondapur,Rural,No,27,Higher,Middle,2,6,Yes,12.2,2025-09-11,Public facility,Vaginal,38,Female,3130
+M0415,Ramnagar,Urban,No,28,Secondary,Middle,1,2,No,10.1,2025-09-11,Public facility,Vaginal,39,Male,2650
+M0416,Kondapur,Rural,No,18,No schooling,Poorest,1,4,Yes,13.4,2025-09-12,Home,Vaginal,36,Male,2530
+M0417,Giriwada,Rural,Yes,24,Higher,Middle,0,2,No,10.8,2025-09-13,Public facility,Vaginal,36,Male,2300
+M0418,Ramnagar,Rural,No,22,Secondary,Poorer,1,5,No,11.2,2025-09-13,Home,Vaginal,39,Male,3620
+M0419,Ramnagar,Rural,No,28,Higher,Poorer,0,2,No,12.8,2025-09-15,Private facility,Caesarean,35,Male,1900
+M0420,Ramnagar,Rural,No,21,Higher,Poorer,0,6,Yes,10.8,2025-09-15,Home,Vaginal,40,Female,3520
+M0421,Kondapur,Urban,No,29,Higher,Richer,2,5,No,12.1,2025-09-16,Home,Vaginal,40,Male,3410
+M0422,Ramnagar,Rural,No,33,No schooling,Middle,3,6,Yes,12.4,2025-09-17,Public facility,Vaginal,39,Female,3080
+M0423,Giriwada,Rural,Yes,25,No schooling,Poorest,3,3,No,13.3,2025-09-17,Public facility,Vaginal,38,Male,3080
+M0424,Sitapalli,Rural,No,31,Primary,Poorest,3,6,Yes,11.3,2025-09-17,Public facility,Vaginal,39,Male,3310
+M0425,Ramnagar,Urban,No,23,Primary,Middle,0,4,No,12.5,2025-09-19,Private facility,Vaginal,42,Male,3410
+M0426,Sitapalli,Rural,No,18,Primary,Poorer,0,3,No,9.6,2025-09-20,Home,Vaginal,38,Female,2700
+M0427,Ramnagar,Urban,No,27,Higher,Richest,0,4,Yes,10.8,2025-09-20,Public facility,Vaginal,38,Male,2600
+M0428,Vanagiri,Rural,Yes,24,Secondary,Poorer,0,7,Yes,11.7,2025-09-20,Public facility,Caesarean,40,Female,3060
+M0429,Kondapur,Urban,No,24,Secondary,Poorer,1,3,Yes,11.2,2025-09-20,Private facility,Caesarean,40,Female,2740
+M0430,Kondapur,Rural,No,26,Higher,Poorer,1,5,Yes,12.3,2025-09-21,Public facility,Vaginal,38,Male,2850
+M0431,Ramnagar,Rural,Yes,22,No schooling,Poorest,0,2,No,11.9,2025-09-22,Public facility,Vaginal,38,Male,2680
+M0432,Vanagiri,Rural,Yes,20,Primary,Poorest,0,5,No,13.1,2025-09-22,Public facility,Vaginal,37,Female,3100
+M0433,Kondapur,Rural,Yes,18,No schooling,Poorest,0,4,No,9.7,2025-09-23,Public facility,Vaginal,39,Male,2860
+M0434,Kondapur,Rural,No,27,Primary,Middle,3,6,Yes,9.1,2025-09-24,Public facility,Vaginal,36,Male,2390
+M0435,Ramnagar,Rural,No,21,Secondary,Middle,0,5,Yes,12.7,2025-09-26,Public facility,Vaginal,36,Female,2500
+M0436,Kondapur,Rural,No,33,Higher,Poorer,4,6,Yes,11.8,2025-09-29,Private facility,Vaginal,39,Male,3240
+M0437,Vanagiri,Rural,No,26,Primary,Poorer,3,5,Yes,11.9,2025-09-30,Home,Vaginal,39,Female,3110
+M0438,Sitapalli,Urban,No,32,Secondary,Richest,3,4,Yes,13.1,2025-09-30,Private facility,Vaginal,38,Female,2600
+M0439,Giriwada,Rural,Yes,20,Secondary,Poorest,0,1,No,8.0,2025-09-30,Home,Vaginal,34,Male,2290
+M0440,Giriwada,Rural,Yes,20,Primary,Poorest,0,2,No,9.3,2025-10-01,Private facility,Vaginal,36,Male,2680
+M0441,Ramnagar,Rural,No,28,Primary,Middle,0,2,No,10.1,2025-10-03,Public facility,Vaginal,36,Male,2630
+M0442,Ramnagar,Urban,No,26,Higher,Middle,0,4,Yes,12.9,2025-10-03,Public facility,Vaginal,39,Male,2690
+M0443,Kondapur,Rural,Yes,24,Primary,Middle,1,2,No,10.6,2025-10-04,Public facility,Vaginal,37,Male,2790
+M0444,Giriwada,Rural,No,24,No schooling,Poorer,0,3,No,12.8,2025-10-04,Public facility,Vaginal,41,Male,3330
+M0445,Sitapalli,Rural,No,21,Secondary,Middle,0,2,Yes,11.4,2025-10-05,Home,Vaginal,38,Female,3020
+M0446,Vanagiri,Rural,No,18,Primary,Poorer,0,1,Yes,11.2,2025-10-05,Public facility,Vaginal,40,Female,3220
+M0447,Ramnagar,Urban,No,16,Secondary,Richest,0,4,No,8.1,2025-10-06,Private facility,Vaginal,39,Female,2990
+M0448,Vanagiri,Rural,Yes,15,No schooling,Poorest,1,3,No,11.3,2025-10-06,Public facility,Vaginal,40,Female,3060
+M0449,Vanagiri,Rural,Yes,22,Primary,Poorer,0,5,No,10.2,2025-10-09,Public facility,Vaginal,38,Female,2960
+M0450,Giriwada,Rural,Yes,22,Primary,Poorest,1,7,Yes,11.6,2025-10-09,Public facility,Vaginal,38,Female,3020
+M0451,Kondapur,Urban,No,24,Secondary,Middle,1,2,No,9.2,2025-10-09,Public facility,Caesarean,39,Female,3330
+M0452,Giriwada,Rural,Yes,31,Primary,Middle,4,1,No,8.5,2025-10-10,Home,Vaginal,37,Female,2900
+M0453,Giriwada,Rural,No,27,Secondary,Poorer,0,2,No,11.2,2025-10-11,Private facility,Caesarean,39,Male,2740
+M0454,Sitapalli,Urban,No,26,Higher,Middle,3,4,Yes,11.6,2025-10-11,Public facility,Vaginal,38,Female,2640
+M0455,Ramnagar,Rural,No,17,Secondary,Poorer,0,6,Yes,10.0,2025-10-12,Public facility,Vaginal,36,Male,2360
+M0456,Sitapalli,Urban,Yes,16,Higher,Richer,0,4,No,10.7,2025-10-12,Private facility,Vaginal,39,Female,2460
+M0457,Kondapur,Urban,No,22,Secondary,Middle,0,4,Yes,9.2,2025-10-14,Public facility,Caesarean,42,Male,4150
+M0458,Ramnagar,Rural,No,34,Higher,Richer,0,6,No,10.7,2025-10-15,Public facility,Vaginal,36,Male,2400
+M0459,Ramnagar,Rural,Yes,24,Primary,Poorest,0,2,No,8.8,2025-10-15,Home,Vaginal,40,Male,2630
+M0460,Giriwada,Rural,Yes,22,Primary,Poorest,2,1,No,11.6,2025-10-17,Home,Vaginal,40,Male,3250
+M0461,Kondapur,Rural,No,18,Secondary,Middle,0,4,Yes,12.1,2025-10-17,Public facility,Vaginal,35,Male,2380
+M0462,Ramnagar,Rural,No,27,Secondary,Middle,1,1,No,11.5,2025-10-18,Public facility,Vaginal,41,Male,3300
+M0463,Vanagiri,Rural,Yes,20,No schooling,Poorest,0,5,No,10.0,2025-10-19,Public facility,Caesarean,40,Male,2690
+M0464,Kondapur,Rural,No,29,Secondary,Middle,1,3,Yes,11.1,2025-10-19,Public facility,Vaginal,39,Male,2840
+M0465,Sitapalli,Urban,Yes,26,No schooling,Poorest,0,5,No,11.3,2025-10-20,Public facility,Caesarean,38,Female,2800
+M0466,Ramnagar,Rural,No,23,Secondary,Middle,1,9,Yes,13.0,2025-10-21,Public facility,Caesarean,36,Female,3340
+M0467,Vanagiri,Rural,Yes,30,No schooling,Poorest,3,2,No,9.6,2025-10-22,Public facility,Vaginal,39,Female,3050
+M0468,Kondapur,Rural,No,22,Primary,Poorest,0,4,No,11.9,2025-10-22,Public facility,Vaginal,39,Male,2930
+M0469,Kondapur,Urban,No,26,Higher,Richest,0,6,No,11.2,2025-10-23,Public facility,Vaginal,39,Female,2940
+M0470,Kondapur,Urban,No,22,Higher,Middle,0,4,No,11.1,2025-10-23,Private facility,Vaginal,38,Male,3000
+M0471,Vanagiri,Rural,Yes,28,Primary,Poorer,5,3,No,11.6,2025-10-23,Public facility,Vaginal,40,Male,3510
+M0472,Ramnagar,Urban,No,22,Secondary,Middle,0,10,Yes,12.7,2025-10-24,Public facility,Vaginal,39,Male,2620
+M0473,Ramnagar,Rural,No,24,Secondary,Middle,1,9,Yes,10.8,2025-10-24,Public facility,Vaginal,35,Female,2250
+M0474,Ramnagar,Rural,No,22,Secondary,Middle,0,5,No,10.9,2025-10-24,Private facility,Caesarean,39,Female,3390
+M0475,Kondapur,Rural,No,29,Higher,Richer,2,7,No,11.9,2025-10-24,Public facility,Caesarean,38,Female,3130
+M0476,Giriwada,Rural,Yes,30,Secondary,Poorest,3,2,No,11.2,2025-10-26,Public facility,Vaginal,37,Female,2590
+M0477,Sitapalli,Rural,No,25,Higher,Richest,1,2,No,9.7,2025-10-27,Private facility,Caesarean,38,Male,3020
+M0478,Ramnagar,Rural,No,29,Primary,Poorer,1,8,Yes,9.0,2025-10-28,Public facility,Vaginal,38,Female,2830
+M0479,Giriwada,Rural,Yes,22,Primary,Middle,0,3,Yes,12.8,2025-10-28,Public facility,Vaginal,36,Male,2160
+M0480,Kondapur,Urban,Yes,15,No schooling,Poorest,1,1,No,9.3,2025-10-29,Home,Vaginal,38,Male,2760
+M0481,Kondapur,Urban,No,24,Secondary,Poorer,1,8,No,10.4,2025-10-30,Public facility,Vaginal,38,Female,3460
+M0482,Ramnagar,Urban,No,19,Secondary,Middle,0,2,No,12.8,2025-10-30,Private facility,Vaginal,37,Female,2320
+M0483,Vanagiri,Rural,Yes,24,Primary,Poorer,1,2,Yes,9.5,2025-10-31,Home,Vaginal,41,Female,3480
+M0484,Giriwada,Rural,Yes,20,No schooling,Poorest,1,6,No,12.7,2025-10-31,Home,Vaginal,38,Female,3190
+M0485,Ramnagar,Rural,No,24,Secondary,Richer,0,5,Yes,11.7,2025-10-31,Public facility,Vaginal,39,Male,3410
+M0486,Ramnagar,Rural,No,22,Secondary,Poorest,1,2,No,12.8,2025-11-01,Home,Vaginal,40,Male,3960
+M0487,Ramnagar,Urban,No,28,Secondary,Poorer,5,4,No,11.5,2025-11-02,Home,Vaginal,38,Female,2970
+M0488,Kondapur,Rural,No,29,Higher,Richer,1,7,No,11.2,2025-11-02,Private facility,Vaginal,39,Male,3570
+M0489,Giriwada,Rural,Yes,22,Secondary,Poorer,1,3,No,10.6,2025-11-03,Home,Vaginal,37,Female,2500
+M0490,Kondapur,Rural,No,26,Higher,Richer,1,3,Yes,14.3,2025-11-04,Private facility,Vaginal,39,Female,3620
+M0491,Ramnagar,Urban,No,17,Secondary,Poorer,0,2,No,10.5,2025-11-04,Home,Vaginal,38,Female,2350
+M0492,Kondapur,Urban,No,25,Higher,Richer,1,5,Yes,11.1,2025-11-05,Private facility,Caesarean,36,Male,2550
+M0493,Kondapur,Urban,No,17,Secondary,Middle,0,6,Yes,10.5,2025-11-05,Public facility,Vaginal,37,Female,2670
+M0494,Kondapur,Urban,No,27,Primary,Middle,2,3,Yes,11.9,2025-11-06,Public facility,Vaginal,41,Female,3560
+M0495,Sitapalli,Rural,Yes,18,Secondary,Middle,1,2,No,11.5,2025-11-08,Public facility,Vaginal,40,Female,2780
+M0496,Sitapalli,Rural,No,30,Primary,Richer,6,4,No,12.0,2025-11-08,Private facility,Caesarean,38,Female,2900
+M0497,Sitapalli,Rural,No,27,Higher,Middle,2,6,Yes,10.8,2025-11-08,Private facility,Caesarean,37,Female,2770
+M0498,Sitapalli,Urban,No,34,Primary,Poorer,2,1,No,13.3,2025-11-08,Private facility,Vaginal,38,Male,3370
+M0499,Giriwada,Rural,Yes,29,Secondary,Middle,1,5,Yes,10.8,2025-11-08,Public facility,Vaginal,39,Female,3530
+M0500,Sitapalli,Rural,Yes,30,No schooling,Poorer,1,3,Yes,10.0,2025-11-09,Private facility,Caesarean,39,Female,2760
+M0501,Giriwada,Rural,Yes,20,No schooling,Poorest,0,1,No,9.7,2025-11-11,Home,Vaginal,36,Male,2550
+M0502,Ramnagar,Rural,No,33,Higher,Poorest,6,6,Yes,8.0,2025-11-11,Home,Vaginal,39,Male,3290
+M0503,Ramnagar,Rural,No,19,Secondary,Poorer,0,2,Yes,10.4,2025-11-11,Public facility,Vaginal,35,Female,1860
+M0504,Sitapalli,Rural,No,18,Secondary,Middle,1,3,No,9.8,2025-11-14,Private facility,Caesarean,39,Female,3040
+M0505,Ramnagar,Urban,No,23,Primary,Middle,0,3,Yes,13.5,2025-11-15,Public facility,Vaginal,38,Female,3170
+M0506,Sitapalli,Urban,No,17,Secondary,Middle,0,5,Yes,11.2,2025-11-16,Public facility,Vaginal,41,Female,3590
+M0507,Ramnagar,Urban,No,17,No schooling,Poorest,1,7,Yes,9.2,2025-11-16,Public facility,Vaginal,39,Male,3170
+M0508,Kondapur,Urban,No,24,No schooling,Middle,1,9,Yes,11.9,2025-11-17,Private facility,Vaginal,38,Male,3280
+M0509,Kondapur,Urban,No,28,Higher,Richer,3,6,No,12.1,2025-11-17,Private facility,Vaginal,38,Male,3050
+M0510,Ramnagar,Urban,No,19,Secondary,Poorer,0,0,Yes,15.0,2025-11-17,Public facility,Caesarean,40,Female,3100
+M0511,Giriwada,Rural,No,24,Secondary,Poorer,1,6,No,8.2,2025-11-17,Public facility,Vaginal,38,Male,2700
+M0512,Sitapalli,Urban,No,24,Higher,Richer,0,3,Yes,12.0,2025-11-17,Private facility,Vaginal,38,Female,2460
+M0513,Giriwada,Rural,Yes,24,Primary,Poorest,3,1,Yes,11.9,2025-11-18,Home,Vaginal,35,Male,1950
+M0514,Ramnagar,Rural,No,21,Secondary,Middle,1,3,Yes,10.3,2025-11-18,Private facility,Vaginal,39,Female,3280
+M0515,Ramnagar,Rural,No,25,No schooling,Poorer,1,3,No,12.6,2025-11-19,Home,Vaginal,39,Female,2930
+M0516,Kondapur,Urban,No,20,Higher,Middle,0,1,No,12.5,2025-11-20,Private facility,Caesarean,39,Female,3370
+M0517,Kondapur,Rural,No,21,Primary,Middle,1,3,Yes,11.5,2025-11-20,Public facility,Vaginal,41,Male,3790
+M0518,Giriwada,Rural,Yes,23,No schooling,Poorest,2,3,Yes,12.1,2025-11-20,Public facility,Caesarean,36,Male,2630
+M0519,Vanagiri,Rural,Yes,22,Primary,Poorer,0,5,Yes,15.0,2025-11-20,Public facility,Caesarean,35,Female,2950
+M0520,Sitapalli,Rural,No,25,Secondary,Richer,1,3,No,9.5,2025-11-21,Public facility,Caesarean,38,Male,2830
+M0521,Kondapur,Rural,No,22,Secondary,Richer,0,6,Yes,10.2,2025-11-21,Public facility,Vaginal,38,Male,2710
+M0522,Vanagiri,Rural,No,28,No schooling,Poorer,2,10,Yes,11.3,2025-11-22,Private facility,Vaginal,39,Male,2780
+M0523,Giriwada,Rural,Yes,18,Secondary,Poorer,0,5,No,8.3,2025-11-23,Public facility,Vaginal,35,Female,1930
+M0524,Kondapur,Urban,No,26,Secondary,Richer,2,4,No,11.4,2025-11-23,Private facility,Caesarean,38,Male,2870
+M0525,Vanagiri,Rural,No,21,Primary,Poorer,0,5,No,10.9,2025-11-23,Public facility,Vaginal,41,Female,3380
+M0526,Sitapalli,Urban,No,18,Secondary,Middle,0,0,No,10.6,2025-11-23,Home,Vaginal,38,Male,2370
+M0527,Ramnagar,Rural,No,24,Secondary,Richer,2,4,No,12.3,2025-11-24,Public facility,Vaginal,39,Female,2870
+M0528,Kondapur,Rural,No,22,Secondary,Middle,1,3,No,9.2,2025-11-25,Public facility,Vaginal,35,Male,3040
+M0529,Ramnagar,Urban,No,31,Secondary,Richest,1,5,Yes,12.4,2025-11-25,Public facility,Vaginal,38,Female,2900
+M0530,Kondapur,Rural,No,33,Primary,Poorer,2,3,No,12.9,2025-11-26,Public facility,Vaginal,37,Male,2880
+M0531,Kondapur,Rural,No,18,Primary,Poorer,0,6,Yes,14.0,2025-11-26,Private facility,Vaginal,38,Male,2940
+M0532,Giriwada,Rural,Yes,29,Primary,Richer,1,3,No,12.0,2025-11-26,Private facility,Vaginal,38,Male,3140
+M0533,Kondapur,Rural,No,24,Secondary,Richest,0,3,No,12.2,2025-11-27,Private facility,Vaginal,39,Female,3680
+M0534,Kondapur,Urban,No,19,Primary,Richer,1,0,No,10.9,2025-11-28,Private facility,Caesarean,41,Female,3000
+M0535,Kondapur,Urban,Yes,23,Primary,Poorer,1,6,No,8.9,2025-11-28,Public facility,Vaginal,37,Male,2790
+M0536,Sitapalli,Urban,No,23,Primary,Middle,0,2,No,12.8,2025-11-29,Home,Vaginal,39,Female,3140
+M0537,Sitapalli,Rural,No,24,Secondary,Poorer,0,5,Yes,11.1,2025-11-30,Public facility,Vaginal,39,Male,3400
+M0538,Giriwada,Rural,No,18,Secondary,Poorest,0,2,No,11.9,2025-12-01,Public facility,Vaginal,38,Female,3340
+M0539,Vanagiri,Rural,Yes,26,Primary,Poorer,1,3,No,10.5,2025-12-01,Public facility,Vaginal,37,Female,2410
+M0540,Sitapalli,Rural,No,21,Primary,Poorer,0,4,Yes,12.0,2025-12-01,Public facility,Vaginal,38,Female,3080
+M0541,Sitapalli,Rural,No,40,Secondary,Richest,4,8,Yes,11.4,2025-12-01,Public facility,Vaginal,40,Male,3940
+M0542,Kondapur,Rural,No,25,Primary,Middle,1,7,Yes,13.8,2025-12-02,Public facility,Vaginal,38,Male,2580
+M0543,Giriwada,Rural,Yes,20,Primary,Middle,1,2,No,9.9,2025-12-04,Public facility,Vaginal,37,Male,2660
+M0544,Ramnagar,Urban,No,24,Secondary,Richer,2,6,No,9.3,2025-12-04,Public facility,Vaginal,38,Male,3450
+M0545,Kondapur,Urban,No,22,Secondary,Middle,0,6,No,12.0,2025-12-05,Home,Vaginal,38,Male,2910
+M0546,Kondapur,Rural,No,30,Secondary,Poorer,2,6,No,11.5,2025-12-06,Public facility,Vaginal,34,Female,2380
+M0547,Ramnagar,Urban,No,21,Primary,Poorest,1,7,Yes,10.6,2025-12-06,Public facility,Vaginal,40,Male,3170
+M0548,Kondapur,Rural,Yes,25,Secondary,Poorest,1,2,No,11.3,2025-12-06,Public facility,Vaginal,35,Female,2550
+M0549,Vanagiri,Rural,Yes,21,Primary,Poorest,0,5,Yes,10.2,2025-12-06,Public facility,Vaginal,37,Male,2460
+M0550,Giriwada,Rural,Yes,30,No schooling,Middle,1,5,Yes,14.2,2025-12-06,Public facility,Vaginal,39,Male,3310
+M0551,Sitapalli,Rural,No,26,Primary,Middle,0,5,Yes,11.4,2025-12-07,Public facility,Vaginal,37,Male,2690
+M0552,Sitapalli,Rural,No,26,Primary,Poorest,2,7,Yes,10.1,2025-12-07,Public facility,Vaginal,40,Female,3090
+M0553,Vanagiri,Rural,Yes,22,No schooling,Poorest,0,5,Yes,10.7,2025-12-07,Public facility,Vaginal,38,Male,2740
+M0554,Kondapur,Urban,No,28,Secondary,Poorer,1,4,No,11.3,2025-12-08,Home,Vaginal,38,Male,3380
+M0555,Vanagiri,Rural,No,27,Primary,Middle,1,3,No,12.7,2025-12-09,Home,Vaginal,38,Male,2990
+M0556,Kondapur,Rural,No,24,Higher,Middle,0,3,No,10.7,2025-12-09,Public facility,Vaginal,40,Male,3090
+M0557,Vanagiri,Rural,No,24,Secondary,Richer,1,7,Yes,12.0,2025-12-09,Private facility,Vaginal,37,Male,3140
+M0558,Giriwada,Rural,Yes,22,No schooling,Poorer,0,3,No,11.3,2025-12-10,Home,Vaginal,38,Female,2780
+M0559,Vanagiri,Rural,Yes,22,Secondary,Richer,2,4,No,11.0,2025-12-11,Public facility,Vaginal,41,Female,2800
+M0560,Giriwada,Rural,Yes,25,Primary,Poorer,3,4,Yes,10.4,2025-12-12,Public facility,Vaginal,36,Male,2630
+M0561,Giriwada,Rural,Yes,24,Primary,Poorest,2,3,Yes,10.4,2025-12-13,Public facility,Vaginal,39,Female,2790
+M0562,Kondapur,Rural,Yes,29,Secondary,Richer,2,2,No,9.9,2025-12-13,Private facility,Caesarean,38,Male,3020
+M0563,Ramnagar,Urban,No,21,Primary,Middle,0,5,Yes,12.1,2025-12-14,Public facility,Vaginal,35,Male,2710
+M0564,Giriwada,Rural,Yes,25,Primary,Poorer,2,1,No,9.9,2025-12-14,Home,Vaginal,39,Male,2880
+M0565,Kondapur,Rural,No,28,Secondary,Richer,0,4,No,12.5,2025-12-14,Public facility,Vaginal,40,Male,2780
+M0566,Ramnagar,Urban,No,21,Primary,Poorer,0,6,No,9.0,2025-12-15,Public facility,Caesarean,39,Female,2950
+M0567,Sitapalli,Rural,Yes,26,Higher,Poorer,2,0,No,11.2,2025-12-15,Home,Vaginal,41,Female,2640
+M0568,Ramnagar,Rural,No,25,Higher,Poorer,4,9,Yes,12.3,2025-12-16,Private facility,Caesarean,39,Female,3370
+M0569,Kondapur,Urban,No,22,Secondary,Middle,1,4,Yes,12.5,2025-12-16,Public facility,Vaginal,39,Female,3200
+M0570,Kondapur,Urban,No,26,Secondary,Richer,1,2,No,12.8,2025-12-16,Public facility,Vaginal,37,Female,2700
+M0571,Vanagiri,Rural,Yes,27,Primary,Middle,2,4,No,11.6,2025-12-17,Public facility,Vaginal,36,Male,2490
+M0572,Vanagiri,Rural,Yes,15,Primary,Poorest,0,3,Yes,9.5,2025-12-17,Public facility,Vaginal,41,Male,3390
+M0573,Sitapalli,Rural,No,25,Secondary,Poorer,0,4,Yes,10.4,2025-12-18,Private facility,Vaginal,38,Male,2530
+M0574,Vanagiri,Rural,Yes,18,Primary,Poorest,0,2,No,10.9,2025-12-18,Public facility,Vaginal,36,Male,2260
+M0575,Ramnagar,Rural,Yes,21,Secondary,Poorest,1,3,Yes,10.1,2025-12-18,Home,Vaginal,39,Female,3110
+M0576,Vanagiri,Rural,Yes,21,Primary,Middle,0,4,No,12.0,2025-12-18,Private facility,Vaginal,41,Male,3580
+M0577,Giriwada,Rural,Yes,30,No schooling,Poorest,1,1,No,11.7,2025-12-19,Public facility,Vaginal,38,Male,2820
+M0578,Sitapalli,Urban,No,32,No schooling,Poorer,1,5,No,11.6,2025-12-19,Public facility,Vaginal,38,Male,2810
+M0579,Giriwada,Rural,Yes,21,No schooling,Middle,0,3,Yes,10.5,2025-12-19,Public facility,Vaginal,36,Female,2150
+M0580,Sitapalli,Rural,No,20,Primary,Richer,0,8,Yes,11.9,2025-12-20,Private facility,Caesarean,36,Female,2470
+M0581,Kondapur,Rural,No,27,Secondary,Middle,3,1,No,11.2,2025-12-20,Public facility,Vaginal,41,Male,2890
+M0582,Sitapalli,Urban,No,28,Secondary,Middle,4,9,Yes,12.0,2025-12-21,Private facility,Vaginal,37,Female,3080
+M0583,Ramnagar,Urban,No,25,Secondary,Middle,1,2,Yes,13.3,2025-12-21,Public facility,Vaginal,39,Male,3210
+M0584,Vanagiri,Rural,No,19,Secondary,Middle,0,7,Yes,11.1,2025-12-21,Public facility,Vaginal,40,Male,3200
+M0585,Ramnagar,Urban,No,22,Higher,Middle,1,7,No,11.5,2025-12-21,Public facility,Vaginal,38,Female,3690
+M0586,Kondapur,Rural,No,26,Primary,Poorer,1,2,No,8.5,2025-12-23,Home,Vaginal,37,Female,2720
+M0587,Kondapur,Rural,No,19,Primary,Poorer,0,3,Yes,12.5,2025-12-24,Public facility,Vaginal,39,Female,3080
+M0588,Kondapur,Rural,Yes,20,No schooling,Poorer,0,5,Yes,11.4,2025-12-25,Home,Vaginal,40,Male,3150
+M0589,Sitapalli,Rural,No,18,Higher,Richer,0,7,No,10.8,2025-12-25,Public facility,Vaginal,37,Male,3290
+M0590,Giriwada,Rural,Yes,22,Primary,Poorer,0,2,No,10.1,2025-12-26,Public facility,Vaginal,39,Male,2900
+M0591,Sitapalli,Rural,No,23,Higher,Richest,2,7,Yes,11.3,2025-12-26,Public facility,Vaginal,37,Male,3280
+M0592,Giriwada,Rural,No,21,Secondary,Middle,0,4,No,12.1,2025-12-27,Public facility,Vaginal,38,Male,3080
+M0593,Giriwada,Rural,Yes,21,Secondary,Poorest,0,3,Yes,11.8,2025-12-27,Public facility,Vaginal,37,Male,2540
+M0594,Sitapalli,Urban,No,34,Primary,Middle,4,4,Yes,11.8,2025-12-28,Public facility,Vaginal,39,Female,3160
+M0595,Kondapur,Urban,No,30,No schooling,Middle,4,3,No,8.0,2025-12-28,Public facility,Vaginal,38,Male,3130
+M0596,Kondapur,Urban,No,22,Primary,Poorer,3,6,No,13.3,2025-12-29,Public facility,Vaginal,36,Female,2880
+M0597,Kondapur,Rural,No,29,Primary,Poorer,0,10,Yes,9.7,2025-12-29,Public facility,Vaginal,40,Male,3560
+M0598,Giriwada,Rural,No,15,Secondary,Middle,0,4,Yes,12.1,2025-12-29,Public facility,Caesarean,39,Male,2680
+M0599,Sitapalli,Urban,No,24,Primary,Richer,2,2,No,12.5,2025-12-31,Public facility,Caesarean,40,Male,3360
+M0600,Vanagiri,Rural,No,29,Primary,Poorer,0,8,Yes,11.4,2025-12-31,Public facility,Vaginal,37,Male,2770

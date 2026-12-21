@@ -1,0 +1,133 @@
+/*-- scss:defaults --*/
+
+// R for Public Health Data Science (CSHR 2026), palette reused from the IISc course site
+// Deep indigo (academic, steady) + warm coral accent for calls to action.
+$primary:        #2c3e70;
+$secondary:      #5b6ea8;
+$success:        #2d6a4f;
+$warning:        #c1543a;
+$danger:         #9b2226;
+$light:          #f6f7fb;
+$dark:           #171d2e;
+
+$body-color:     #262c3d;
+$body-bg:        #ffffff;
+$link-color:     #2c3e70;
+
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+$font-family-monospace:  "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
+$font-size-root: 17px;
+$h1-font-size:   2.1rem;
+$h2-font-size:   1.55rem;
+$h3-font-size:   1.25rem;
+
+$code-block-bg:  #f4f5f9;
+$code-color:     #9b2226;
+$toc-color:      $primary;
+
+/*-- scss:rules --*/
+
+body { line-height: 1.62; }
+
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.01em; }
+
+h2 {
+  border-bottom: 2px solid rgba(44, 62, 112, 0.15);
+  padding-bottom: 0.25rem;
+  margin-top: 2.2rem;
+}
+
+// Two organisers, shown side by side under the site title
+.organisers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  background: $light;
+  border-radius: 6px;
+  font-size: 0.92rem;
+
+  .org { flex: 1 1 240px; }
+  .org-role {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.7rem;
+    color: $secondary;
+    display: block;
+  }
+  .org-name { font-weight: 600; }
+}
+
+// Landing page cards
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.card-tile {
+  border: 1px solid #e3e5ee;
+  border-top: 3px solid $primary;
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  background: #fff;
+  transition: box-shadow 0.15s ease;
+
+  &:hover { box-shadow: 0 4px 14px rgba(44, 62, 112, 0.12); }
+  h3 { margin-top: 0; font-size: 1.05rem; }
+  p  { margin-bottom: 0.4rem; font-size: 0.9rem; }
+}
+
+// The epi primers use coral-topped tiles so the two primer families are
+// distinguishable at a glance on the hub page.
+.card-tile.epi { border-top-color: $warning; }
+
+// A 2x2 table drawn in prose rather than computed, used in the epi primers.
+table.twobytwo {
+  width: auto;
+  margin: 1.2rem 0;
+  font-variant-numeric: tabular-nums;
+
+  th { background: rgba(44, 62, 112, 0.08); font-weight: 600; text-align: center; }
+  td { text-align: center; padding: 0.4rem 1.1rem; }
+  th:first-child, td:first-child { text-align: left; font-weight: 600; }
+}
+
+// Make exercise / solution callouts visually distinct
+div.callout-note.callout-style-default > .callout-header { background: rgba(44, 62, 112, 0.09); }
+div.callout-tip.callout-style-default  > .callout-header { background: rgba(45, 106, 79, 0.11); }
+
+code { font-size: 0.88em; }
+
+// The monospace stack above may resolve to a ligature font on the reader's own
+// machine — JetBrains Mono, Fira Code and Cascadia Code all ship `|>` as a
+// single arrow glyph. The native pipe is the one thing a beginner has to be
+// able to copy character by character, so ligatures are switched off anywhere
+// code is shown, including the CodeMirror editors in the interactive primers.
+code, pre, kbd, samp,
+div.sourceCode, .cm-editor, .cm-content, .cm-line {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
+}
+
+// Keyboard shortcut styling for the setup pages
+kbd {
+  background: #eceff1;
+  border: 1px solid #cfd8dc;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.85em;
+  color: $dark;
+}
+
+// Placeholders. Unused today - every TBD has been resolved - but kept, because
+// CLAUDE.md and docs/PLACEHOLDERS.md tell future authors to mark new unknowns
+// with [TBD: ...]{.tbd} so they ship visibly instead of quietly.
+.tbd {
+  background: #fff3cd;
+  border-bottom: 1px dashed #b8860b;
+  padding: 0 0.2rem;
+  font-weight: 600;
+}

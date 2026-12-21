@@ -1,0 +1,17 @@
+variable,type,description,values_or_units
+state,character,State or Union Territory,33 states and UTs
+district,character,District (NFHS-6 district boundaries),713 districts
+region,categorical,Region of India,Central; East; North; North East; South; West
+hotspot,categorical,District is a caesarean hotspot for all births (High-High in local Moran's I; adjusted p < 0.05). From Arun Mitra's ongoing NFHS-6 analysis (unpublished; for teaching only),Yes; No; Not tested (3 island districts with no neighbour)
+hotspot_sector,categorical,Sector in which the district is a caesarean hotspot (same study; for teaching only),Both sectors; Public only; Private only; Neither; Not tested
+n_women,integer,Number of women in the district's NFHS-6 sample,count
+cs_all,numeric,Births delivered by caesarean section,% of births in the 5 years before the survey
+cs_public,numeric,Caesarean births among births in public health facilities,%
+cs_public_note,categorical,Reliability note for cs_public,"based on 25-49 births (interpret with caution); blank = no note"
+cs_private,numeric,Caesarean births among births in private health facilities (missing where NFHS suppressed it),%
+cs_private_note,categorical,Reliability note for cs_private,"based on 25-49 births (interpret with caution); suppressed, under 25 births; blank = no note"
+inst_births,numeric,Institutional births,% of births
+public_facility_births,numeric,Births in a public health facility,% of births
+women_overweight,numeric,Women aged 15-49 who are overweight or obese (BMI 25 or more),%
+women_thin,numeric,Women aged 15-49 whose BMI is below normal (below 18.5),%
+child_stunting,numeric,Children under 5 who are stunted (height-for-age),%

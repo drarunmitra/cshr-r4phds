@@ -1,0 +1,99 @@
+project:
+  type: website
+  output-dir: docs
+  execute-dir: project
+  render:
+    - "index.qmd"
+    - "prelude/*.qmd"
+    - "sessions/*.qmd"
+    - "slides/*.qmd"
+    - "resources/*.qmd"
+  resources:
+    - "setup/**"
+    - "data/**"
+    - "scripts/**"
+
+website:
+  title: "R for Public Health Data Science"
+  description: "Two online sessions for CSHR Foundation, 26-27 December 2026."
+  site-url: "https://drarunmitra.github.io/cshr-r4phds/"
+  repo-url: "https://github.com/drarunmitra/cshr-r4phds"
+  repo-actions: [issue]
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    background: primary
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Before the webinar"
+        href: prelude/index.qmd
+      - text: "Session 1"
+        href: sessions/session1.qmd
+      - text: "Session 2"
+        href: sessions/session2.qmd
+      - text: "Resources"
+        href: resources/index.qmd
+    right:
+      - icon: github
+        href: https://github.com/drarunmitra/cshr-r4phds
+        aria-label: GitHub repository
+
+  sidebar:
+    - id: prelude
+      title: "Before the webinar"
+      style: floating
+      collapse-level: 1
+      contents:
+        - prelude/index.qmd
+        - prelude/install.qmd
+        - prelude/check-setup.qmd
+        - section: "Step 3: R primers"
+          href: prelude/primers-r.qmd
+          contents:
+            - prelude/primer-r-01-objects.qmd
+            - prelude/primer-r-02-tibbles.qmd
+            - prelude/primer-r-03-packages-pipe.qmd
+            - prelude/primer-r-04-dplyr-verbs.qmd
+            - prelude/primer-r-05-first-plot.qmd
+        - prelude/data.qmd
+        - section: "Reference"
+          contents:
+            - prelude/r-primer.qmd
+
+    - id: resources
+      title: "Resources"
+      style: floating
+      collapse-level: 1
+      contents:
+        - resources/index.qmd
+        - resources/cheatsheet.qmd
+        - resources/troubleshooting.qmd
+        - resources/glossary.qmd
+        - resources/further-reading.qmd
+
+  page-footer:
+    background: light
+    left: "CSHR Foundation webinar · AIIMS Bibinagar"
+    center: "Materials licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); code [MIT](https://opensource.org/licenses/MIT)"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    anchor-sections: true
+
+execute:
+  freeze: auto
+  warning: false
+  message: false

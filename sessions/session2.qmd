@@ -1,0 +1,92 @@
+---
+title: "Session 2: From evidence to communication"
+subtitle: "Sunday 27 December 2026 · 3:00–4:30 PM IST · Microsoft Teams"
+---
+
+**The question:** how do caesarean hotspot districts differ from other districts?
+
+- [Slides](../slides/session2.qmd)
+- [Follow-along script](../scripts/session2_evidence_to_report.R) and [report template](../scripts/district_report.qmd): right-click, **Save link as**, into your Project
+- Data: `district_caesarean.csv` ([Step 4](../prelude/data.qmd))
+
+## By the end you can
+
+1. Describe groups with a `gtsummary` Table 1.
+2. Run and read a t-test and a chi-square test: the difference, its 95% CI, then the p-value.
+3. Spot when a comparison is confounded, and compare like with like.
+4. Turn the analysis into a Quarto report that re-renders when the data change.
+
+## Plan
+
+| Clock | Block |
+|---|---|
+| 3:00 | Recap and switch to district data |
+| 3:05 | Meet the table |
+| 3:14 | Describe |
+| 3:30 | Inferential example 1: compare means |
+| 3:44 | Inferential example 2: compare proportions |
+| 3:52 | Communicate with Quarto |
+| 4:03 | Case study: write the rule before you run |
+| 4:11 | Share responsibly |
+| 4:16 | Where to go next |
+| 4:20 | Q&A |
+| 4:28 | Close |
+
+## Exercises
+
+::: {.callout-note title="Exercise 1: WHO caesarean bands (4 minutes)"}
+Sort districts into below 10%, 10 to 15%, and 15% or more using `case_when()`.
+How many fall in each band? Which region has no district below 15%?
+:::
+
+::: {.callout-tip title="Solution" collapse="true"}
+```r
+districts <- districts |>
+  mutate(cs_band = case_when(cs_all < 10 ~ "Below 10%",
+                             cs_all < 15 ~ "10 to 15%",
+                             TRUE        ~ "15% or more"))
+districts |> count(cs_band)          # 92, 95, 523
+districts |> count(region, cs_band)  # the South: all 132 at 15% or more
+```
+:::
+
+::: {.callout-note title="Exercise 2: compare like with like (5 minutes)"}
+Run a t-test of `women_overweight` by `hotspot` for all districts, then only
+for the South. What happens to the difference, and why?
+:::
+
+::: {.callout-tip title="Solution" collapse="true"}
+```r
+t.test(women_overweight ~ hotspot, data = districts)
+south <- districts |> filter(region == "South")
+t.test(women_overweight ~ hotspot, data = south)
+```
+Across India: 41.9% in hotspots vs 27.2% elsewhere. Within the South: 41.4% vs
+40.6% (p = 0.57). Most hotspots are in the South, where overweight is common
+everywhere. Region confounded the first comparison.
+:::
+
+::: {.callout-note title="Exercise 3: stunting and hotspots (4 minutes)"}
+Make `stunting_high` (child stunting 30% or more) and test whether it is
+associated with `hotspot`. Check the expected counts.
+:::
+
+::: {.callout-tip title="Solution" collapse="true"}
+```r
+districts <- districts |>
+  mutate(stunting_high = if_else(child_stunting >= 30, "Yes", "No"))
+tab <- table(districts$stunting_high, districts$hotspot)
+chisq.test(tab)            # X-squared = 27.6, p < 0.001
+chisq.test(tab)$expected   # all above 5
+```
+9 of 81 hotspots have high stunting, against 264 of 629 other districts.
+:::
+
+## Homework: answer Session 1's question with today's tools
+
+```r
+births <- read_csv("data/mch_births_clean.csv") |>
+  mutate(lbw = birth_weight_g < 2500)
+t.test(birth_weight_g ~ tribal, data = births)
+chisq.test(table(births$tribal, births$lbw))
+```
