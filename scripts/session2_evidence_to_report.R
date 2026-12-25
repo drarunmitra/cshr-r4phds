@@ -124,10 +124,9 @@ cor.test(~ cs_all + women_overweight, data = districts)
 # Paired t-test: private vs public caesarean rate in the same district
 t.test(districts$cs_private, districts$cs_public, paired = TRUE)
 
-# Homework: answer Day 1's question with Day 2's tools --------------------------
-# births <- read_csv("data/mch_births_clean.csv") |>
-#   mutate(lbw = birth_weight_g < 2500, anaemia = hb_g_dl < 11, anc4 = anc_visits >= 4)
-# births |> select(tribal, lbw, birth_weight_g, anaemia, anc4) |>
-#   tbl_summary(by = tribal) |> add_p()
-# chisq.test(table(births$tribal, births$lbw))
-# t.test(birth_weight_g ~ tribal, data = births)
+# Homework: back to Day 1's TB data, with Day 2's tools ------------------------
+# tb17 <- read_csv("data/who_tb_hiv.csv") |>
+#   filter(year == 2017, !is.na(hiv_percent)) |>
+#   mutate(high_hiv = hiv_percent >= 10)
+# t.test(incidence_100k ~ high_hiv, data = tb17)       # means 83 vs 162 per 100,000
+# wilcox.test(incidence_100k ~ high_hiv, data = tb17)  # rates are skewed

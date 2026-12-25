@@ -175,7 +175,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#by-the-end-you-can" id="toc-by-the-end-you-can" class="nav-link active" data-scroll-target="#by-the-end-you-can">By the end you can</a></li>
   <li><a href="#plan" id="toc-plan" class="nav-link" data-scroll-target="#plan">Plan</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
-  <li><a href="#homework-answer-session-1s-question-with-todays-tools" id="toc-homework-answer-session-1s-question-with-todays-tools" class="nav-link" data-scroll-target="#homework-answer-session-1s-question-with-todays-tools">Homework: answer Session 1’s question with today’s tools</a></li>
+  <li><a href="#homework-back-to-session-1s-tb-data-with-todays-tools" id="toc-homework-back-to-session-1s-tb-data-with-todays-tools" class="nav-link" data-scroll-target="#homework-back-to-session-1s-tb-data-with-todays-tools">Homework: back to Session 1’s TB data, with today’s tools</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/drarunmitra/cshr-r4phds/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -377,12 +377,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="homework-answer-session-1s-question-with-todays-tools" class="level2">
-<h2 class="anchored" data-anchor-id="homework-answer-session-1s-question-with-todays-tools">Homework: answer Session 1’s question with today’s tools</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>births <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/mch_births_clean.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lbw =</span> birth_weight_g <span class="sc">&lt;</span> <span class="dv">2500</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(birth_weight_g <span class="sc">~</span> tribal, <span class="at">data =</span> births)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(<span class="fu">table</span>(births<span class="sc">$</span>tribal, births<span class="sc">$</span>lbw))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="homework-back-to-session-1s-tb-data-with-todays-tools" class="level2">
+<h2 class="anchored" data-anchor-id="homework-back-to-session-1s-tb-data-with-todays-tools">Homework: back to Session 1’s TB data, with today’s tools</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tb17 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/who_tb_hiv.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2017</span>, <span class="sc">!</span><span class="fu">is.na</span>(hiv_percent)) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">high_hiv =</span> hiv_percent <span class="sc">&gt;=</span> <span class="dv">10</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(incidence_100k <span class="sc">~</span> high_hiv, <span class="at">data =</span> tb17)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(incidence_100k <span class="sc">~</span> high_hiv, <span class="at">data =</span> tb17)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Is TB incidence higher where 10% or more of cases are HIV-positive? Which test suits these skewed rates?</p>
 
 
 </section>

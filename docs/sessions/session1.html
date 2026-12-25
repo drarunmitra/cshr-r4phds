@@ -202,19 +202,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>The question:</strong> are babies of Scheduled Tribe (ST) mothers in Saraswati district more likely to be born with low birth weight, and what explains it?</p>
+<p><strong>The question:</strong> India carries about a quarter of the world’s TB. Is TB falling in India and its neighbours, and how does HIV change the picture across WHO regions?</p>
 <ul>
 <li>Slides: shared here after the webinar</li>
 <li><a href="../scripts/session1_question_to_tidy_data.R">Follow-along script</a>: right-click, <strong>Save link as</strong>, into your Project</li>
-<li>Data: <code>mch_births_raw.csv</code> (<a href="../prelude/data.html">Step 4</a>)</li>
+<li>Data: <code>who_tb_hiv.csv</code>, WHO TB burden estimates 2000 to 2017 (<a href="../prelude/data.html">Step 4</a>)</li>
 </ul>
 <section id="by-the-end-you-can" class="level2">
 <h2 class="anchored" data-anchor-id="by-the-end-you-can">By the end you can</h2>
 <ol type="1">
 <li>Describe the public health data science workflow and why a scripted workflow beats point-and-click.</li>
 <li>Set up an RStudio Project with the raw data kept untouched.</li>
-<li>Audit and clean a messy register, and build indicators with the tidyverse.</li>
-<li>Explore patterns by place, person and time with <code>dplyr</code> and <code>ggplot2</code>.</li>
+<li>Audit a dataset, make it tidy and build indicators with the tidyverse.</li>
+<li>Explore patterns by time, place and person with <code>dplyr</code> and <code>ggplot2</code>.</li>
 </ol>
 </section>
 <section id="plan" class="level2">
@@ -249,11 +249,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td>3:44</td>
-<td>Clean and build indicators</td>
+<td>Wrangle and build indicators</td>
 </tr>
 <tr class="odd">
 <td>4:02</td>
-<td>Explore: place, person, time</td>
+<td>Explore: time, place, person</td>
 </tr>
 <tr class="even">
 <td>4:20</td>
@@ -274,11 +274,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Exercise 1: audit the data (3 minutes)
+<span class="screen-reader-only">Note</span>Exercise 1: audit before any rate (3 minutes)
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>How many ways is <code>Baby Sex</code> written? How many labels does <code>Block</code> have? What are the youngest and oldest mothers’ ages? Type your answers in the chat.</p>
+<p>How many WHO regions are there? Which countries have fewer than 18 years of data, and why? Which column is mostly empty? Type your answers in the chat.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -293,10 +293,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/mch_births_raw.csv"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>raw <span class="sc">|&gt;</span> <span class="fu">count</span>(<span class="st">`</span><span class="at">Baby Sex</span><span class="st">`</span>)        <span class="co"># 7 spellings</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>raw <span class="sc">|&gt;</span> <span class="fu">count</span>(Block)             <span class="co"># 6 labels for 5 blocks</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(raw<span class="sc">$</span><span class="st">`</span><span class="at">Mother Age</span><span class="st">`</span>)       <span class="co"># 3 and 99: impossible</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tb <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/who_tb_hiv.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>tb <span class="sc">|&gt;</span> <span class="fu">count</span>(who_region)                      <span class="co"># 6 regions</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>tb <span class="sc">|&gt;</span> <span class="fu">count</span>(country) <span class="sc">|&gt;</span> <span class="fu">filter</span>(n <span class="sc">&lt;</span> <span class="dv">18</span>)       <span class="co"># countries that split or were formed</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>tb <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.x))))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># case_fatality_ratio is missing in 3643 of 3850 rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Serbia and Montenegro, Sudan and South Sudan, and the Netherlands Antilles split during these years, so their rows start or stop part way.</p>
 </div>
 </div>
 </div>
@@ -306,13 +308,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Exercise 2: fix delivery place and build anc4 (6 minutes)
+<span class="screen-reader-only">Note</span>Exercise 2: burden bands and missed cases (6 minutes)
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Make <code>delivery_place</code> take only <code>Home</code>, <code>Public facility</code> or <code>Private facility</code>.</li>
-<li>Create <code>anc4</code>: <code>TRUE</code> if the mother had 4 or more ANC visits.</li>
+<li>How many countries fall in each <code>burden</code> band in 2017?</li>
+<li>What was India’s <code>missed_100k</code> (estimated minus notified cases per 100,000) in 2000 and 2017?</li>
 </ol>
 </div>
 </div>
@@ -328,15 +330,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>births <span class="ot">&lt;-</span> births <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">delivery_place =</span> <span class="fu">case_when</span>(</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_to_lower</span>(delivery_place) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"public facility"</span>, <span class="st">"govt hospital"</span>, <span class="st">"phc"</span>) <span class="sc">~</span> <span class="st">"Public facility"</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_to_lower</span>(delivery_place) <span class="sc">==</span> <span class="st">"home"</span> <span class="sc">~</span> <span class="st">"Home"</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> delivery_place),</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">anc4 =</span> anc_visits <span class="sc">&gt;=</span> <span class="dv">4</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>births <span class="sc">|&gt;</span> <span class="fu">count</span>(delivery_place)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tb <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2017</span>) <span class="sc">|&gt;</span> <span class="fu">count</span>(burden)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Low 55, Moderate 97, High 38, Very high 26</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>tb <span class="sc">|&gt;</span> <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"India"</span>, year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">2017</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, incidence_100k, new_incidence_100k, missed_100k)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 183 per 100,000 in 2000; 71 in 2017</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -346,14 +345,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Exercise 3: where does the ST gap sit? (6 minutes)
+<span class="screen-reader-only">Note</span>Exercise 3: which region fell most? (6 minutes)
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>Calculate the low birth weight % for mothers with and without anaemia.</li>
-<li>Stretch: split by anaemia <strong>and</strong> tribal status together. Where is the gap?</li>
-</ol>
+<p>Compare each WHO region’s pooled TB incidence in 2000 and 2017. Pool the numbers (<code>sum(incidence_number) / sum(pop) * 1e5</code>); do not average the country rates.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -368,11 +364,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>births <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(anaemia)) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(anaemia, tribal) <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">lbw_pct =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(lbw), <span class="dv">1</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Without anaemia the gap almost disappears (10.6% vs 9.1%). With anaemia, ST mothers’ babies are far more often low birth weight (28.3% vs 16.4%), and anaemia is more common among ST mothers.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tb <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">2017</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(who_region, year) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">rate =</span> <span class="fu">sum</span>(incidence_number) <span class="sc">/</span> <span class="fu">sum</span>(pop) <span class="sc">*</span> <span class="fl">1e5</span>, <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> rate, <span class="at">names_prefix =</span> <span class="st">"y"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">change_pct =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (y2017 <span class="sc">-</span> y2000) <span class="sc">/</span> y2000, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(change_pct)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Europe fell most (−42.8%), then Africa (−28.6%), Western Pacific (−27.8%), South-East Asia (−23.3%), Americas (−22.2%) and Eastern Mediterranean (−10.9%).</p>
 </div>
 </div>
 </div>
@@ -382,21 +381,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>If your cleaning went wrong
+<span class="screen-reader-only">Important</span>Averaging rates is a trap
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Load the clean file and carry on: <code>births &lt;- read_csv("data/mch_births_clean.csv")</code>, then create <code>lbw</code>, <code>anaemia</code> and <code>anc4</code> with <code>mutate()</code>.</p>
+<p>In 2017 the Eastern Mediterranean’s average country rate was 67 per 100,000, but its pooled rate was 113. Pakistan is large and has a high rate; a simple average gives a small country the same weight.</p>
 </div>
 </div>
 </section>
 <section id="homework" class="level2">
 <h2 class="anchored" data-anchor-id="homework">Homework</h2>
 <ol type="1">
-<li>Low birth weight % for teenage mothers (under 20) and mothers aged 20 or more.</li>
-<li>Low birth weight % by <code>anc4</code> and tribal status together.</li>
+<li>Plot India’s incidence and notification rates on one chart, 2000 to 2017. Where is the gap widest?</li>
+<li>Using <code>tb_deaths</code>, compare TB deaths by HIV status in Africa and South-East Asia in 2017.</li>
 </ol>
 <p>Post one sentence on what you found.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About the data
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>WHO Global Tuberculosis Programme burden estimates for 2000 to 2017, as used in Dr.&nbsp;Arun Mitra’s other R courses. Estimates have uncertainty that this file does not show.</p>
+</div>
+</div>
 
 
 </section>

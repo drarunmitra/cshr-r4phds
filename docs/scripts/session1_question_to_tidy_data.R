@@ -1,120 +1,126 @@
-# ===========================================================================
-# R for Public Health Data Science | CSHR Foundation | Session 1, 26 Dec 2026
-# From a public health question to tidy data
+# =============================================================================
+# R for Public Health Data Science · CSHR Foundation webinar
+# Session 1 · From a public health question to tidy data
+# Dr. Arun Mitra Peddireddy · AIIMS Bibinagar · 26 December 2026
 #
-# Question: Are babies of Scheduled Tribe (ST) mothers in Saraswati district
-# more likely to be born with low birth weight, and what explains it?
-# Data: data/mch_births_raw.csv (synthetic district MCH register)
-# ===========================================================================
+# Data: data/who_tb_hiv.csv (WHO TB burden estimates, 2000 to 2017)
+# Keep this script in your RStudio Project. Run it one line at a time
+# (Ctrl + Enter) as we go.
+# =============================================================================
 
-# 0. Packages (install once) -------------------------------------------------
-# install.packages(c("tidyverse", "janitor", "skimr", "gtsummary"))
-library(tidyverse)
-library(janitor)
+# ---- 0. Packages -------------------------------------------------------------
+library(tidyverse)   # readr, dplyr, tidyr, ggplot2 and friends
 
-# 1. R in eight minutes -------------------------------------------------------
+# ---- 1. R in eight minutes ---------------------------------------------------
 2 + 3
-bw <- c(2400, 3100, NA, 2850)     # birth weights in grams; one is missing
-bw
+inc <- c(204, 221, NA, 152)   # TB incidence per 100,000: India, Bangladesh, ?, Nepal
+inc
+mean(inc)                     # predict first: what will this give?
+mean(inc, na.rm = TRUE)       # 192.3: na.rm is a decision, not a formality
+inc > 200
 
-# Predict first, then run: what will these give?
-mean(bw)                          # NA: one missing value spoils the mean
-mean(bw, na.rm = TRUE)            # 2783.3
-bw < 2500                         # TRUE FALSE NA FALSE
+# ---- 2. The question ---------------------------------------------------------
+# India carries about a quarter of the world's TB.
+# Is TB falling in India and its neighbours, and how does HIV change the
+# picture across WHO regions?
 
-# 2. Meet the data ------------------------------------------------------------
-raw <- read_csv("data/mch_births_raw.csv")
-glimpse(raw)
+# ---- 3. Meet the data --------------------------------------------------------
+tb <- read_csv("data/who_tb_hiv.csv")
+glimpse(tb)
+dim(tb)          # 3850 rows, 18 columns
+names(tb)
 
-# Data quality audit before any rate. Type your counts in chat.
-raw |> count(`Baby Sex`)          # how many ways is sex written?
-raw |> count(Block)               # 5 blocks, how many labels?
-summary(raw$`Mother Age`)         # any impossible ages?
+# ---- 4. Exercise 1: audit before any rate (3 min) ---------------------------
+tb |> count(who_region)                       # 6 WHO regions
+tb |> count(country) |> filter(n < 18)        # 9 countries lack some years. Why?
+tb |> summarise(across(everything(), ~ sum(is.na(.x))))
+# case_fatality_ratio is missing in 3643 of 3850 rows: do not use it
 
-# Optional: one-line overview of every column
-# skimr::skim(raw)
-
-# 3. Clean and build indicators ----------------------------------------------
-births <- raw |>
-  clean_names() |>                               # "Mother Age" -> mother_age
-  # clean_names() makes names consistent, not always the names you want
-  rename(any_of(c(tribal = "tribal_st", hb_g_dl = "hb_g_d_l"))) |>
-  distinct() |>                                  # drop exact duplicate rows
-  mutate(
-    block    = str_to_title(str_trim(block)),
-    baby_sex = case_when(
-      str_to_lower(baby_sex) %in% c("f", "female") ~ "Female",
-      str_to_lower(baby_sex) %in% c("m", "male")   ~ "Male"),
-    delivery_place = case_when(
-      str_to_lower(str_trim(delivery_place)) %in%
-        c("public facility", "govt hospital", "phc") ~ "Public facility",
-      str_to_lower(str_trim(delivery_place)) == "home" ~ "Home",
-      TRUE ~ delivery_place),
-    hb_g_dl    = na_if(hb_g_dl, -99),            # -99 was a missing code
-    mother_age = if_else(mother_age < 15 | mother_age > 49, NA, mother_age),
-    # Spot the error: what goes wrong if lbw is made BEFORE this line?
-    birth_weight_g = if_else(birth_weight_g < 10,
-                             birth_weight_g * 1000, birth_weight_g),
-    delivery_date = dmy(delivery_date)
+# ---- 5. Tidy data ------------------------------------------------------------
+# TB deaths sit in two columns: mort_hiv_100k and mort_nohiv_100k.
+# "HIV status" is a variable hiding in the column names.
+tb_deaths <- tb |>
+  select(country, who_region, year, mort_hiv_100k, mort_nohiv_100k) |>
+  pivot_longer(
+    cols         = c(mort_hiv_100k, mort_nohiv_100k),
+    names_to     = "hiv_status",
+    values_to    = "deaths_100k"
   ) |>
+  mutate(hiv_status = if_else(hiv_status == "mort_hiv_100k",
+                              "HIV-positive", "HIV-negative"))
+tb_deaths
+
+# ---- 6. Wrangle and build indicators -----------------------------------------
+indian_subcont <- c("India", "Nepal", "Pakistan", "Bangladesh",
+                    "Afghanistan", "Sri Lanka")
+
+tb <- tb |>
   mutate(
-    lbw     = birth_weight_g < 2500,             # low birth weight
-    anaemia = hb_g_dl < 11,                      # anaemia in pregnancy
-    anc4    = anc_visits >= 4,                   # 4+ ANC visits
-    preterm = gest_age_weeks < 37
+    rate_check   = incidence_number / pop * 1e5,          # does the rate add up?
+    missed_100k  = incidence_100k - new_incidence_100k,   # estimated minus notified
+    subcontinent = if_else(country %in% indian_subcont, "Indian subcontinent", "Others"),
+    burden       = case_when(
+      incidence_100k < 10  ~ "Low (<10)",
+      incidence_100k < 100 ~ "Moderate (10-99)",
+      incidence_100k < 300 ~ "High (100-299)",
+      .default             = "Very high (300+)"
+    ),
+    burden = fct_relevel(burden, "Low (<10)", "Moderate (10-99)",
+                         "High (100-299)", "Very high (300+)")
   )
 
-# Check the fixes worked
-births |> count(baby_sex)
-births |> count(delivery_place)
+# Spot the error: the mean of country rates is not the region's rate
+tb |>
+  filter(year == 2017) |>
+  group_by(who_region) |>
+  summarise(
+    countries   = n(),
+    mean_of_rates = round(mean(incidence_100k), 1),
+    pooled_rate   = round(sum(incidence_number) / sum(pop) * 1e5, 1)
+  ) |>
+  arrange(desc(pooled_rate))
+# EMR: 67 by averaging, 113 pooled. Pakistan is large and has a high rate.
 
-# Exercise (6 min): fix delivery_place yourself, then create anc4
+# ---- 7. Exercise 2: your turn (6 min) ----------------------------------------
+# a) How many countries fall in each burden band in 2017?
+tb |> filter(year == 2017) |> count(burden)     # 55, 97, 38, 26
+# b) India's missed cases per 100,000 in 2000 and 2017
+tb |> filter(country == "India", year %in% c(2000, 2017)) |>
+  select(year, incidence_100k, new_incidence_100k, missed_100k)
 
-# Save the clean copy; the raw file is never edited
-write_csv(births, "data/mch_births_mine.csv")
+# ---- 8. Explore: place, person, time -----------------------------------------
+# Poll: guess India's 2017 incidence per 100,000
+tb |> filter(country == "India", year == 2017) |> select(incidence_100k)   # 204
 
-# 4. Explore: place, person, time ---------------------------------------------
-# Poll first: guess the district LBW %  (answer: 14.7%)
-births |> summarise(lbw_pct = round(100 * mean(lbw), 1))
+# Time: India and its neighbours
+tb |>
+  filter(country %in% indian_subcont) |>
+  ggplot(aes(x = year, y = incidence_100k, colour = country)) +
+  geom_line(linewidth = 1) +
+  labs(x = NULL, y = "TB incidence per 100,000", colour = NULL,
+       title = "TB incidence, Indian subcontinent, 2000 to 2017",
+       caption = "Source: WHO TB burden estimates") +
+  theme_minimal(base_size = 14)
 
-births |>
-  group_by(tribal) |>
-  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1))
+# Place: HIV share of TB cases by WHO region, 2017
+tb |>
+  filter(year == 2017, !is.na(hiv_percent)) |>
+  ggplot(aes(x = fct_reorder(who_region, hiv_percent), y = hiv_percent)) +
+  geom_boxplot(fill = "#cfe3e4") +
+  labs(x = "WHO region", y = "% of TB cases who are HIV-positive") +
+  theme_minimal(base_size = 14)
 
-births |>
-  group_by(block) |>
-  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1)) |>
-  arrange(desc(lbw_pct))
+# ---- 9. Exercise 3: which region fell most? (6 min) --------------------------
+tb |>
+  filter(year %in% c(2000, 2017)) |>
+  group_by(who_region, year) |>
+  summarise(rate = sum(incidence_number) / sum(pop) * 1e5, .groups = "drop") |>
+  pivot_wider(names_from = year, values_from = rate, names_prefix = "y") |>
+  mutate(change_pct = round(100 * (y2017 - y2000) / y2000, 1)) |>
+  arrange(change_pct)
+# EUR -42.8%, AFR -28.6%, WPR -27.8%, SEA -23.3%, AMR -22.2%, EMR -10.9%
 
-ggplot(births, aes(x = birth_weight_g)) +
-  geom_histogram(binwidth = 100, fill = "steelblue", colour = "white") +
-  geom_vline(xintercept = 2500, linetype = "dashed") +
-  labs(x = "Birth weight (g)", y = "Births",
-       title = "Birth weight, Saraswati district, 2025") +
-  theme_minimal()
-
-births |>
-  group_by(block, tribal) |>
-  summarise(lbw_pct = 100 * mean(lbw), .groups = "drop") |>
-  ggplot(aes(x = block, y = lbw_pct, fill = tribal)) +
-  geom_col(position = "dodge") +
-  labs(x = NULL, y = "Low birth weight (%)", fill = "ST mother") +
-  theme_minimal()
-
-# Exercise (6 min), step 1: LBW % by anaemia
-births |>
-  filter(!is.na(anaemia)) |>
-  group_by(anaemia) |>
-  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1))
-
-# Step 2 (stretch): anaemia AND tribal status together
-births |>
-  filter(!is.na(anaemia)) |>
-  group_by(anaemia, tribal) |>
-  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1), .groups = "drop")
-# In chat: where does the ST gap sit? What might explain it?
-
-# Homework --------------------------------------------------------------------
-# 1. LBW % for teenage mothers (under 20) vs mothers aged 20 or more
-# 2. LBW % by anc4 and tribal status together
-# Post one sentence on what you found.
+# ---- Homework ----------------------------------------------------------------
+# 1. Plot India's incidence and notification rates on one chart, 2000 to 2017.
+#    Where is the gap widest? (Hint: pivot_longer, then colour = measure)
+# 2. Using tb_deaths, compare TB deaths by HIV status in AFR and SEA in 2017.

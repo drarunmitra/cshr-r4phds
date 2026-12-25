@@ -1,0 +1,19 @@
+column,description
+country,Country or territory name
+who_region,"WHO region: AFR Africa, AMR Americas, EMR Eastern Mediterranean, EUR Europe, SEA South-East Asia, WPR Western Pacific"
+year,Year of the estimate (2000 to 2017)
+pop,Estimated population
+incidence_100k,Estimated incidence of TB (all forms) per 100000 population
+incidence_number,Estimated number of incident TB cases
+hiv_percent,Estimated % of incident TB cases who are HIV-positive
+hiv_incidence_100k,Estimated incidence of HIV-positive TB per 100000 population
+hiv_number,Estimated number of incident HIV-positive TB cases
+mort_nohiv_100k,Estimated TB deaths among HIV-negative people per 100000 population
+mort_nohiv_number,Estimated number of TB deaths among HIV-negative people
+mort_hiv_100k,Estimated TB deaths among HIV-positive people per 100000 population
+mort_hiv_number,Estimated number of TB deaths among HIV-positive people
+mort_100k,Estimated TB deaths per 100000 population
+mort_number,Estimated number of TB deaths
+case_fatality_ratio,Estimated case fatality ratio (mostly missing; do not use)
+new_incidence_100k,New and relapse TB cases notified per 100000 population
+case_detection_percent,Case detection: notified cases as % of estimated incident cases

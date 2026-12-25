@@ -82,11 +82,15 @@ chisq.test(tab)$expected   # all above 5
 9 of 81 hotspots have high stunting, against 264 of 629 other districts.
 :::
 
-## Homework: answer Session 1's question with today's tools
+## Homework: back to Session 1's TB data, with today's tools
 
 ```r
-births <- read_csv("data/mch_births_clean.csv") |>
-  mutate(lbw = birth_weight_g < 2500)
-t.test(birth_weight_g ~ tribal, data = births)
-chisq.test(table(births$tribal, births$lbw))
+tb17 <- read_csv("data/who_tb_hiv.csv") |>
+  filter(year == 2017, !is.na(hiv_percent)) |>
+  mutate(high_hiv = hiv_percent >= 10)
+t.test(incidence_100k ~ high_hiv, data = tb17)
+wilcox.test(incidence_100k ~ high_hiv, data = tb17)
 ```
+
+Is TB incidence higher where 10% or more of cases are HIV-positive? Which test
+suits these skewed rates?

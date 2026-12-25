@@ -299,7 +299,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Before you start:</strong> an RStudio Project (see <a href="../prelude/install.html">Step 1</a>). <strong>When you finish:</strong> 5 files in a folder called <code>data</code> inside your Project.</p>
+<p><strong>Before you start:</strong> an RStudio Project (see <a href="../prelude/install.html">Step 1</a>). <strong>When you finish:</strong> 4 files in a folder called <code>data</code> inside your Project.</p>
 <section id="the-files" class="level2">
 <h2 class="anchored" data-anchor-id="the-files">The files</h2>
 <table class="caption-top table">
@@ -312,39 +312,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="../data/mch_births_raw.csv"><code>mch_births_raw.csv</code></a></td>
+<td><a href="../data/who_tb_hiv.csv"><code>who_tb_hiv.csv</code></a></td>
 <td>1</td>
-<td>A messy maternal and child health register, 605 rows. <strong>Synthetic.</strong></td>
+<td>WHO TB burden estimates, 218 countries, 2000 to 2017</td>
 </tr>
 <tr class="even">
-<td><a href="../data/mch_births_clean.csv"><code>mch_births_clean.csv</code></a></td>
-<td>1 and homework</td>
-<td>The same register, cleaned. Your fallback if cleaning goes wrong.</td>
+<td><a href="../data/who_tb_dictionary.csv"><code>who_tb_dictionary.csv</code></a></td>
+<td>1</td>
+<td>What each TB column means</td>
 </tr>
 <tr class="odd">
-<td><a href="../data/data_dictionary.csv"><code>data_dictionary.csv</code></a></td>
-<td>1</td>
-<td>What each register column means</td>
-</tr>
-<tr class="even">
 <td><a href="../data/district_caesarean.csv"><code>district_caesarean.csv</code></a></td>
 <td>2</td>
 <td>713 Indian districts, NFHS-6 indicators</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="../data/district_dictionary.csv"><code>district_dictionary.csv</code></a></td>
 <td>2</td>
 <td>What each district column means</td>
 </tr>
 </tbody>
 </table>
-<p>Right-click each link and choose <strong>Save link as</strong>. Save all 5 into the <code>data</code> folder of your Project.</p>
-<p><strong>You should see:</strong> in RStudio’s <strong>Files</strong> pane, a <code>data</code> folder with 5 files.</p>
+<p>Right-click each link and choose <strong>Save link as</strong>. Save all 4 into the <code>data</code> folder of your Project.</p>
+<p><strong>You should see:</strong> in RStudio’s <strong>Files</strong> pane, a <code>data</code> folder with 4 files.</p>
 </section>
 <section id="check-it-worked" class="level2">
 <h2 class="anchored" data-anchor-id="check-it-worked">Check it worked</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"data/mch_births_raw.csv"</span>) <span class="sc">|&gt;</span> <span class="fu">nrow</span>()      <span class="co"># 605</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"data/who_tb_hiv.csv"</span>) <span class="sc">|&gt;</span> <span class="fu">nrow</span>()          <span class="co"># 3850</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"data/district_caesarean.csv"</span>) <span class="sc">|&gt;</span> <span class="fu">nrow</span>()  <span class="co"># 713</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -356,14 +351,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The Session 1 register is <strong>synthetic</strong>. No real person, place or record is in it. “Saraswati district” and its blocks are fictional.</p>
+<p>The Session 1 file holds WHO Global Tuberculosis Programme burden estimates for 2000 to 2017.</p>
 <p>The Session 2 district indicators come from the NFHS-6 district fact sheets. The <code>hotspot</code> and <code>hotspot_sector</code> columns come from Dr.&nbsp;Arun Mitra’s ongoing analysis of caesarean sections. They are <strong>unpublished and for teaching only</strong>. Please do not cite or reuse them.</p>
 </div>
 </div>
 </section>
 <section id="short-of-time" class="level2">
 <h2 class="anchored" data-anchor-id="short-of-time">Short of time?</h2>
-<p>Look at the register once in RStudio: <code>View(read_csv("data/mch_births_raw.csv"))</code>. Can you spot anything wrong? We start there on Saturday.</p>
+<p>Look at the TB file once in RStudio: <code>View(read_csv("data/who_tb_hiv.csv"))</code>. Find India. What happened to its TB rate between 2000 and 2017? We start there on Saturday.</p>
 
 
 </section>

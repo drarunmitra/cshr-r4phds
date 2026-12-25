@@ -235,35 +235,35 @@
     "href": "sessions/session1.html",
     "title": "Session 1: From a public health question to tidy data",
     "section": "",
-    "text": "The question: are babies of Scheduled Tribe (ST) mothers in Saraswati district more likely to be born with low birth weight, and what explains it?"
+    "text": "The question: India carries about a quarter of the world’s TB. Is TB falling in India and its neighbours, and how does HIV change the picture across WHO regions?"
   },
   {
     "objectID": "sessions/session1.html#by-the-end-you-can",
     "href": "sessions/session1.html#by-the-end-you-can",
     "title": "Session 1: From a public health question to tidy data",
     "section": "By the end you can",
-    "text": "By the end you can\n\nDescribe the public health data science workflow and why a scripted workflow beats point-and-click.\nSet up an RStudio Project with the raw data kept untouched.\nAudit and clean a messy register, and build indicators with the tidyverse.\nExplore patterns by place, person and time with dplyr and ggplot2."
+    "text": "By the end you can\n\nDescribe the public health data science workflow and why a scripted workflow beats point-and-click.\nSet up an RStudio Project with the raw data kept untouched.\nAudit a dataset, make it tidy and build indicators with the tidyverse.\nExplore patterns by time, place and person with dplyr and ggplot2."
   },
   {
     "objectID": "sessions/session1.html#plan",
     "href": "sessions/session1.html#plan",
     "title": "Session 1: From a public health question to tidy data",
     "section": "Plan",
-    "text": "Plan\n\n\n\nClock\nBlock\n\n\n\n\n3:00\nWelcome\n\n\n3:05\nPublic health data science\n\n\n3:15\nSet up like a data scientist\n\n\n3:23\nR in eight minutes\n\n\n3:31\nStart with the question, meet the data\n\n\n3:44\nClean and build indicators\n\n\n4:02\nExplore: place, person, time\n\n\n4:20\nQ&A\n\n\n4:28\nWrap-up and homework"
+    "text": "Plan\n\n\n\nClock\nBlock\n\n\n\n\n3:00\nWelcome\n\n\n3:05\nPublic health data science\n\n\n3:15\nSet up like a data scientist\n\n\n3:23\nR in eight minutes\n\n\n3:31\nStart with the question, meet the data\n\n\n3:44\nWrangle and build indicators\n\n\n4:02\nExplore: time, place, person\n\n\n4:20\nQ&A\n\n\n4:28\nWrap-up and homework"
   },
   {
     "objectID": "sessions/session1.html#exercises",
     "href": "sessions/session1.html#exercises",
     "title": "Session 1: From a public health question to tidy data",
     "section": "Exercises",
-    "text": "Exercises\n\n\n\n\n\n\nNoteExercise 1: audit the data (3 minutes)\n\n\n\nHow many ways is Baby Sex written? How many labels does Block have? What are the youngest and oldest mothers’ ages? Type your answers in the chat.\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\nraw &lt;- read_csv(\"data/mch_births_raw.csv\")\nraw |&gt; count(`Baby Sex`)        # 7 spellings\nraw |&gt; count(Block)             # 6 labels for 5 blocks\nsummary(raw$`Mother Age`)       # 3 and 99: impossible\n\n\n\n\n\n\n\n\n\nNoteExercise 2: fix delivery place and build anc4 (6 minutes)\n\n\n\n\nMake delivery_place take only Home, Public facility or Private facility.\nCreate anc4: TRUE if the mother had 4 or more ANC visits.\n\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\nbirths &lt;- births |&gt;\n  mutate(\n    delivery_place = case_when(\n      str_to_lower(delivery_place) %in% c(\"public facility\", \"govt hospital\", \"phc\") ~ \"Public facility\",\n      str_to_lower(delivery_place) == \"home\" ~ \"Home\",\n      TRUE ~ delivery_place),\n    anc4 = anc_visits &gt;= 4\n  )\nbirths |&gt; count(delivery_place)\n\n\n\n\n\n\n\n\n\nNoteExercise 3: where does the ST gap sit? (6 minutes)\n\n\n\n\nCalculate the low birth weight % for mothers with and without anaemia.\nStretch: split by anaemia and tribal status together. Where is the gap?\n\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\nbirths |&gt;\n  filter(!is.na(anaemia)) |&gt;\n  group_by(anaemia, tribal) |&gt;\n  summarise(n = n(), lbw_pct = round(100 * mean(lbw), 1), .groups = \"drop\")\nWithout anaemia the gap almost disappears (10.6% vs 9.1%). With anaemia, ST mothers’ babies are far more often low birth weight (28.3% vs 16.4%), and anaemia is more common among ST mothers.\n\n\n\n\n\n\n\n\n\nImportantIf your cleaning went wrong\n\n\n\nLoad the clean file and carry on: births &lt;- read_csv(\"data/mch_births_clean.csv\"), then create lbw, anaemia and anc4 with mutate()."
+    "text": "Exercises\n\n\n\n\n\n\nNoteExercise 1: audit before any rate (3 minutes)\n\n\n\nHow many WHO regions are there? Which countries have fewer than 18 years of data, and why? Which column is mostly empty? Type your answers in the chat.\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\ntb &lt;- read_csv(\"data/who_tb_hiv.csv\")\ntb |&gt; count(who_region)                      # 6 regions\ntb |&gt; count(country) |&gt; filter(n &lt; 18)       # countries that split or were formed\ntb |&gt; summarise(across(everything(), ~ sum(is.na(.x))))\n# case_fatality_ratio is missing in 3643 of 3850 rows\nSerbia and Montenegro, Sudan and South Sudan, and the Netherlands Antilles split during these years, so their rows start or stop part way.\n\n\n\n\n\n\n\n\n\nNoteExercise 2: burden bands and missed cases (6 minutes)\n\n\n\n\nHow many countries fall in each burden band in 2017?\nWhat was India’s missed_100k (estimated minus notified cases per 100,000) in 2000 and 2017?\n\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\ntb |&gt; filter(year == 2017) |&gt; count(burden)\n# Low 55, Moderate 97, High 38, Very high 26\n\ntb |&gt; filter(country == \"India\", year %in% c(2000, 2017)) |&gt;\n  select(year, incidence_100k, new_incidence_100k, missed_100k)\n# 183 per 100,000 in 2000; 71 in 2017\n\n\n\n\n\n\n\n\n\nNoteExercise 3: which region fell most? (6 minutes)\n\n\n\nCompare each WHO region’s pooled TB incidence in 2000 and 2017. Pool the numbers (sum(incidence_number) / sum(pop) * 1e5); do not average the country rates.\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\ntb |&gt;\n  filter(year %in% c(2000, 2017)) |&gt;\n  group_by(who_region, year) |&gt;\n  summarise(rate = sum(incidence_number) / sum(pop) * 1e5, .groups = \"drop\") |&gt;\n  pivot_wider(names_from = year, values_from = rate, names_prefix = \"y\") |&gt;\n  mutate(change_pct = round(100 * (y2017 - y2000) / y2000, 1)) |&gt;\n  arrange(change_pct)\nEurope fell most (−42.8%), then Africa (−28.6%), Western Pacific (−27.8%), South-East Asia (−23.3%), Americas (−22.2%) and Eastern Mediterranean (−10.9%).\n\n\n\n\n\n\n\n\n\nImportantAveraging rates is a trap\n\n\n\nIn 2017 the Eastern Mediterranean’s average country rate was 67 per 100,000, but its pooled rate was 113. Pakistan is large and has a high rate; a simple average gives a small country the same weight."
   },
   {
     "objectID": "sessions/session1.html#homework",
     "href": "sessions/session1.html#homework",
     "title": "Session 1: From a public health question to tidy data",
     "section": "Homework",
-    "text": "Homework\n\nLow birth weight % for teenage mothers (under 20) and mothers aged 20 or more.\nLow birth weight % by anc4 and tribal status together.\n\nPost one sentence on what you found."
+    "text": "Homework\n\nPlot India’s incidence and notification rates on one chart, 2000 to 2017. Where is the gap widest?\nUsing tb_deaths, compare TB deaths by HIV status in Africa and South-East Asia in 2017.\n\nPost one sentence on what you found.\n\n\n\n\n\n\nNoteAbout the data\n\n\n\nWHO Global Tuberculosis Programme burden estimates for 2000 to 2017, as used in Dr. Arun Mitra’s other R courses. Estimates have uncertainty that this file does not show."
   },
   {
     "objectID": "prelude/primers-r.html",
@@ -581,7 +581,7 @@
     "href": "prelude/data.html",
     "title": "Step 4: Download the practice data",
     "section": "",
-    "text": "Before you start: an RStudio Project (see Step 1). When you finish: 5 files in a folder called data inside your Project.",
+    "text": "Before you start: an RStudio Project (see Step 1). When you finish: 4 files in a folder called data inside your Project.",
     "crumbs": [
       "Before the webinar",
       "Step 4: Download the practice data"
@@ -592,7 +592,7 @@
     "href": "prelude/data.html#the-files",
     "title": "Step 4: Download the practice data",
     "section": "The files",
-    "text": "The files\n\n\n\nFile\nSession\nWhat it is\n\n\n\n\nmch_births_raw.csv\n1\nA messy maternal and child health register, 605 rows. Synthetic.\n\n\nmch_births_clean.csv\n1 and homework\nThe same register, cleaned. Your fallback if cleaning goes wrong.\n\n\ndata_dictionary.csv\n1\nWhat each register column means\n\n\ndistrict_caesarean.csv\n2\n713 Indian districts, NFHS-6 indicators\n\n\ndistrict_dictionary.csv\n2\nWhat each district column means\n\n\n\nRight-click each link and choose Save link as. Save all 5 into the data folder of your Project.\nYou should see: in RStudio’s Files pane, a data folder with 5 files.",
+    "text": "The files\n\n\n\nFile\nSession\nWhat it is\n\n\n\n\nwho_tb_hiv.csv\n1\nWHO TB burden estimates, 218 countries, 2000 to 2017\n\n\nwho_tb_dictionary.csv\n1\nWhat each TB column means\n\n\ndistrict_caesarean.csv\n2\n713 Indian districts, NFHS-6 indicators\n\n\ndistrict_dictionary.csv\n2\nWhat each district column means\n\n\n\nRight-click each link and choose Save link as. Save all 4 into the data folder of your Project.\nYou should see: in RStudio’s Files pane, a data folder with 4 files.",
     "crumbs": [
       "Before the webinar",
       "Step 4: Download the practice data"
@@ -603,7 +603,7 @@
     "href": "prelude/data.html#check-it-worked",
     "title": "Step 4: Download the practice data",
     "section": "Check it worked",
-    "text": "Check it worked\nlibrary(tidyverse)\nread_csv(\"data/mch_births_raw.csv\") |&gt; nrow()      # 605\nread_csv(\"data/district_caesarean.csv\") |&gt; nrow()  # 713\n\n\n\n\n\n\nImportantAbout the data\n\n\n\nThe Session 1 register is synthetic. No real person, place or record is in it. “Saraswati district” and its blocks are fictional.\nThe Session 2 district indicators come from the NFHS-6 district fact sheets. The hotspot and hotspot_sector columns come from Dr. Arun Mitra’s ongoing analysis of caesarean sections. They are unpublished and for teaching only. Please do not cite or reuse them.",
+    "text": "Check it worked\nlibrary(tidyverse)\nread_csv(\"data/who_tb_hiv.csv\") |&gt; nrow()          # 3850\nread_csv(\"data/district_caesarean.csv\") |&gt; nrow()  # 713\n\n\n\n\n\n\nImportantAbout the data\n\n\n\nThe Session 1 file holds WHO Global Tuberculosis Programme burden estimates for 2000 to 2017.\nThe Session 2 district indicators come from the NFHS-6 district fact sheets. The hotspot and hotspot_sector columns come from Dr. Arun Mitra’s ongoing analysis of caesarean sections. They are unpublished and for teaching only. Please do not cite or reuse them.",
     "crumbs": [
       "Before the webinar",
       "Step 4: Download the practice data"
@@ -614,7 +614,7 @@
     "href": "prelude/data.html#short-of-time",
     "title": "Step 4: Download the practice data",
     "section": "Short of time?",
-    "text": "Short of time?\nLook at the register once in RStudio: View(read_csv(\"data/mch_births_raw.csv\")). Can you spot anything wrong? We start there on Saturday.",
+    "text": "Short of time?\nLook at the TB file once in RStudio: View(read_csv(\"data/who_tb_hiv.csv\")). Find India. What happened to its TB rate between 2000 and 2017? We start there on Saturday.",
     "crumbs": [
       "Before the webinar",
       "Step 4: Download the practice data"
@@ -625,7 +625,7 @@
     "href": "index.html",
     "title": "R for Public Health Data Science",
     "section": "",
-    "text": "Two hands-on sessions that take a public health question from raw data to a reproducible report, in R.\nSession 1 follows a district maternal health register: is low birth weight more common among babies of Scheduled Tribe mothers, and why? Session 2 moves to real district-level NFHS data on caesarean sections: how do caesarean hotspot districts differ from the rest?"
+    "text": "Two hands-on sessions that take a public health question from raw data to a reproducible report, in R.\nSession 1 uses WHO tuberculosis estimates for 218 countries: is TB falling in India and its neighbours, and how does HIV change the picture? Session 2 moves to real district-level NFHS data on caesarean sections: how do caesarean hotspot districts differ from the rest?"
   },
   {
     "objectID": "index.html#the-sessions",
@@ -1247,11 +1247,11 @@
     "text": "Exercises\n\n\n\n\n\n\nNoteExercise 1: WHO caesarean bands (4 minutes)\n\n\n\nSort districts into below 10%, 10 to 15%, and 15% or more using case_when(). How many fall in each band? Which region has no district below 15%?\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\ndistricts &lt;- districts |&gt;\n  mutate(cs_band = case_when(cs_all &lt; 10 ~ \"Below 10%\",\n                             cs_all &lt; 15 ~ \"10 to 15%\",\n                             TRUE        ~ \"15% or more\"))\ndistricts |&gt; count(cs_band)          # 92, 95, 523\ndistricts |&gt; count(region, cs_band)  # the South: all 132 at 15% or more\n\n\n\n\n\n\n\n\n\nNoteExercise 2: compare like with like (5 minutes)\n\n\n\nRun a t-test of women_overweight by hotspot for all districts, then only for the South. What happens to the difference, and why?\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\nt.test(women_overweight ~ hotspot, data = districts)\nsouth &lt;- districts |&gt; filter(region == \"South\")\nt.test(women_overweight ~ hotspot, data = south)\nAcross India: 41.9% in hotspots vs 27.2% elsewhere. Within the South: 41.4% vs 40.6% (p = 0.57). Most hotspots are in the South, where overweight is common everywhere. Region confounded the first comparison.\n\n\n\n\n\n\n\n\n\nNoteExercise 3: stunting and hotspots (4 minutes)\n\n\n\nMake stunting_high (child stunting 30% or more) and test whether it is associated with hotspot. Check the expected counts.\n\n\n\n\n\n\n\n\nTipSolution\n\n\n\n\n\ndistricts &lt;- districts |&gt;\n  mutate(stunting_high = if_else(child_stunting &gt;= 30, \"Yes\", \"No\"))\ntab &lt;- table(districts$stunting_high, districts$hotspot)\nchisq.test(tab)            # X-squared = 27.6, p &lt; 0.001\nchisq.test(tab)$expected   # all above 5\n9 of 81 hotspots have high stunting, against 264 of 629 other districts."
   },
   {
-    "objectID": "sessions/session2.html#homework-answer-session-1s-question-with-todays-tools",
-    "href": "sessions/session2.html#homework-answer-session-1s-question-with-todays-tools",
+    "objectID": "sessions/session2.html#homework-back-to-session-1s-tb-data-with-todays-tools",
+    "href": "sessions/session2.html#homework-back-to-session-1s-tb-data-with-todays-tools",
     "title": "Session 2: From evidence to communication",
-    "section": "Homework: answer Session 1’s question with today’s tools",
-    "text": "Homework: answer Session 1’s question with today’s tools\nbirths &lt;- read_csv(\"data/mch_births_clean.csv\") |&gt;\n  mutate(lbw = birth_weight_g &lt; 2500)\nt.test(birth_weight_g ~ tribal, data = births)\nchisq.test(table(births$tribal, births$lbw))"
+    "section": "Homework: back to Session 1’s TB data, with today’s tools",
+    "text": "Homework: back to Session 1’s TB data, with today’s tools\ntb17 &lt;- read_csv(\"data/who_tb_hiv.csv\") |&gt;\n  filter(year == 2017, !is.na(hiv_percent)) |&gt;\n  mutate(high_hiv = hiv_percent &gt;= 10)\nt.test(incidence_100k ~ high_hiv, data = tb17)\nwilcox.test(incidence_100k ~ high_hiv, data = tb17)\nIs TB incidence higher where 10% or more of cases are HIV-positive? Which test suits these skewed rates?"
   },
   {
     "objectID": "resources/further-reading.html",
