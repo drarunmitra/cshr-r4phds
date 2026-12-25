@@ -7,11 +7,6 @@ toc: false
 Two hands-on sessions that take a public health question from raw data to a
 reproducible report, in R.
 
-**Session 1** uses WHO tuberculosis estimates for 218 countries: is TB
-falling in India and its neighbours, and how does HIV change the picture?
-**Session 2** moves to real district-level NFHS data on caesarean sections:
-how do caesarean hotspot districts differ from the rest?
-
 ::: {.callout-important}
 ## Before the webinar
 There are 4 steps to work through before Saturday 26 December. Install the
