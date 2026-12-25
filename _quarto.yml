@@ -6,7 +6,6 @@ project:
     - "index.qmd"
     - "prelude/*.qmd"
     - "sessions/*.qmd"
-    - "slides/*.qmd"
     - "resources/*.qmd"
   resources:
     - "setup/**"

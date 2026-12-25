@@ -3,3 +3,6 @@
 .Rhistory
 .RData
 Rplots.pdf
+
+/.quarto/
+**/*.quarto_ipynb
