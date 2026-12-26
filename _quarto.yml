@@ -10,6 +10,7 @@ project:
   resources:
     - "setup/**"
     - "data/**"
+    - "slides/**"
     - "scripts/**"
 
 website:

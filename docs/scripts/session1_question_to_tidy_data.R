@@ -65,10 +65,10 @@ tb |>
   ungroup()
 
 # One year, so each country appears once
-tb_2017 <- tb |> filter(year == 2017)
 
 # The typical country, or the whole region?
-tb_2017 |>
+tb |>
+  filter(year == 2017) |>
   group_by(who_region) |>
   summarise(
     countries   = n(),
@@ -86,37 +86,44 @@ tb_2017 |>
 # Build one plot, step by step.
 
 # Step 1: name the data (a blank canvas)
-ggplot(data = tb_2017)
+tb |>
+  filter(year == 2017) |>
+  ggplot()
 
 # Step 2: map columns to axes
-ggplot(data = tb_2017,
-       aes(x = incidence_100k,
-           y = mort_100k))
+tb |>
+  filter(year == 2017) |>
+  ggplot(aes(x = incidence_100k,
+             y = mort_100k))
 
 # Step 3: add a geometry
-ggplot(data = tb_2017,
-       aes(x = incidence_100k,
-           y = mort_100k)) +
+tb |>
+  filter(year == 2017) |>
+  ggplot(aes(x = incidence_100k,
+             y = mort_100k)) +
   geom_point()
 
 # Step 4: colour by region (from a column, so inside aes)
-ggplot(data = tb_2017,
-       aes(x = incidence_100k,
-           y = mort_100k,
-           colour = who_region)) +
+tb |>
+  filter(year == 2017) |>
+  ggplot(aes(x = incidence_100k,
+             y = mort_100k,
+             colour = who_region)) +
   geom_point()
 
 # Step 5: add a trend line
-ggplot(data = tb_2017,
-       aes(x = incidence_100k,
-           y = mort_100k)) +
+tb |>
+  filter(year == 2017) |>
+  ggplot(aes(x = incidence_100k,
+             y = mort_100k)) +
   geom_point(aes(colour = who_region)) +
   geom_smooth(method = "lm", colour = "black")
 
 # Step 6: say what it shows
-ggplot(data = tb_2017,
-       aes(x = incidence_100k,
-           y = mort_100k)) +
+tb |>
+  filter(year == 2017) |>
+  ggplot(aes(x = incidence_100k,
+             y = mort_100k)) +
   geom_point(aes(colour = who_region)) +
   geom_smooth(method = "lm", colour = "black") +
   labs(title = "More TB, more TB deaths",
@@ -126,9 +133,10 @@ ggplot(data = tb_2017,
        caption = "Source: WHO, 2017")
 
 # Step 7: clean the look
-ggplot(data = tb_2017,
-       aes(x = incidence_100k,
-           y = mort_100k)) +
+tb |>
+  filter(year == 2017) |>
+  ggplot(aes(x = incidence_100k,
+             y = mort_100k)) +
   geom_point(aes(colour = who_region)) +
   geom_smooth(method = "lm", colour = "black") +
   labs(title = "More TB, more TB deaths",
@@ -140,13 +148,16 @@ ggplot(data = tb_2017,
   theme_minimal(base_size = 13)
 
 # One variable
-tb_2017 |>
+tb |>
+  filter(year == 2017) |>
   ggplot() +
   geom_histogram(aes(x = incidence_100k), binwidth = 50,
                  fill = "#0f5257", colour = "white")
 
 # Two variables
-ggplot(tb_2017, aes(x = who_region, y = incidence_100k, fill = who_region)) +
+tb |>
+  filter(year == 2017) |>
+  ggplot(aes(x = who_region, y = incidence_100k, fill = who_region)) +
   geom_boxplot(alpha = .75, outlier.shape = NA) +
   geom_jitter(width = .12, alpha = .35, size = 1.2) +
   theme(legend.position = "none")
@@ -174,10 +185,11 @@ ggsave("output/fig1_tb_deaths.png",
 # Bonus: plot incidence_100k instead, and explain Bangladesh.
 
 
-# ---- 5. Summary tables with gtsummary ----------------------------------------
-tb_3 <- tb_2017 |> filter(who_region %in% c("AFR", "EUR", "SEA"))
+# ---- 5. Summary tables with gtsummary (we do this in Session 2) ----
+tb_3 <- tb |> filter(year == 2017, who_region %in% c("AFR", "EUR", "SEA"))
 
-tb_2017 |>
+tb |>
+  filter(year == 2017) |>
   select(incidence_100k, hiv_percent, mort_100k, case_detection_percent) |>
   tbl_summary()
 
@@ -207,7 +219,8 @@ tb_3 |>
 # ---- Exercise 3 (3 min) ------------------------------------------------------
 # Question: make incidence_group (100 or more, or under 100) and add it to the table.
 # Bonus: export the table to Word.
-tb_2017 |>
+tb |>
+  filter(year == 2017) |>
   mutate(incidence_group = if_else(incidence_100k >= 100,
                                    "100 or more", "Under 100"))
 

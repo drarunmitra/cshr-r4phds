@@ -19,7 +19,7 @@ software first. It is the one step that cannot be fixed during the session.
 
 | | Date | Theme | Materials |
 |---|---|---|---|
-| **Session 1** | Sat 26 Dec, 3:00–4:30 PM | From a public health question to tidy data | [Session page](sessions/session1.qmd) · Slides after the webinar |
+| **Session 1** | Sat 26 Dec, 3:00–4:30 PM | From a public health question to tidy data | [Session page](sessions/session1.qmd) · [Slides](slides/session1.html) |
 | **Session 2** | Sun 27 Dec, 3:00–4:30 PM | From evidence to communication | [Session page](sessions/session2.qmd) · Slides after the webinar |
 
 ## Who this is for

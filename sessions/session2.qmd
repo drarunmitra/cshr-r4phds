@@ -5,6 +5,7 @@ subtitle: "Sunday 27 December 2026 · 3:00–4:30 PM IST · Microsoft Teams"
 
 **The question:** how do caesarean hotspot districts differ from other districts?
 
+- We start with summary tables (`gtsummary`) and Exercise 3, moved from [Session 1](session1.qmd)
 - Slides: shared here after the webinar
 - [Follow-along script](../scripts/session2_evidence_to_report.R) and [report template](../scripts/district_report.qmd): right-click, **Save link as**, into your Project
 - Data: `district_caesarean.csv` ([Step 4](../prelude/data.qmd))
