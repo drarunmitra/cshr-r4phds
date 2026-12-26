@@ -15,91 +15,55 @@ across WHO regions?
 
 1. Describe the public health data science workflow and why a scripted workflow beats point-and-click.
 2. Set up an RStudio Project with the raw data kept untouched.
-3. Audit a dataset, make it tidy and build indicators with the tidyverse.
-4. Explore patterns by time, place and person with `dplyr` and `ggplot2`.
+3. Recognise untidy data and fix it with `pivot_longer()`.
+4. Explore and summarise a dataset with `dplyr` verbs.
+5. Build a labelled `ggplot2` figure and a `gtsummary` table.
 
 ## Plan
 
 | Clock | Block |
 |---|---|
-| 3:00 | Welcome |
-| 3:05 | Public health data science |
-| 3:15 | Set up like a data scientist |
-| 3:23 | R in eight minutes |
-| 3:31 | Start with the question, meet the data |
-| 3:44 | Wrangle and build indicators |
-| 4:02 | Explore: time, place, person |
-| 4:20 | Q&A |
-| 4:28 | Wrap-up and homework |
+| 3:00 | Welcome and the end product |
+| 3:06 | Reproducible research |
+| 3:16 | Tidy data |
+| 3:26 | Explore with dplyr (Exercise 1) |
+| 3:50 | Draw with ggplot2 (Exercise 2) |
+| 4:08 | Summary tables with gtsummary (Exercise 3) |
+| 4:20 | Quarto: a first look |
+| 4:26 | Wrap-up |
 
 ## Exercises
 
-::: {.callout-note title="Exercise 1: audit before any rate (3 minutes)"}
-How many WHO regions are there? Which countries have fewer than 18 years of
-data, and why? Which column is mostly empty? Type your answers in the chat.
-:::
-
-::: {.callout-tip title="Solution" collapse="true"}
-```r
-tb <- read_csv("data/who_tb_hiv.csv")
-tb |> count(who_region)                      # 6 regions
-tb |> count(country) |> filter(n < 18)       # countries that split or were formed
-tb |> summarise(across(everything(), ~ sum(is.na(.x))))
-# case_fatality_ratio is missing in 3643 of 3850 rows
-```
-Serbia and Montenegro, Sudan and South Sudan, and the Netherlands Antilles
-split during these years, so their rows start or stop part way.
-:::
-
-::: {.callout-note title="Exercise 2: burden bands and missed cases (6 minutes)"}
-1. How many countries fall in each `burden` band in 2017?
-2. What was India's `missed_100k` (estimated minus notified cases per 100,000) in 2000 and 2017?
-:::
-
-::: {.callout-tip title="Solution" collapse="true"}
-```r
-tb |> filter(year == 2017) |> count(burden)
-# Low 55, Moderate 97, High 38, Very high 26
-
-tb |> filter(country == "India", year %in% c(2000, 2017)) |>
-  select(year, incidence_100k, new_incidence_100k, missed_100k)
-# 183 per 100,000 in 2000; 71 in 2017
-```
-:::
-
-::: {.callout-note title="Exercise 3: which region fell most? (6 minutes)"}
-Compare each WHO region's pooled TB incidence in 2000 and 2017. Pool the
-numbers (`sum(incidence_number) / sum(pop) * 1e5`); do not average the
-country rates.
+::: {.callout-note title="Exercise 1: the typical country (3 minutes)"}
+Find the number of countries and the median `mort_100k` in each WHO region in
+2017. Bonus: add the population-weighted death rate and explain the largest gap.
 :::
 
 ::: {.callout-tip title="Solution" collapse="true"}
 ```r
 tb |>
-  filter(year %in% c(2000, 2017)) |>
-  group_by(who_region, year) |>
-  summarise(rate = sum(incidence_number) / sum(pop) * 1e5, .groups = "drop") |>
-  pivot_wider(names_from = year, values_from = rate, names_prefix = "y") |>
-  mutate(change_pct = round(100 * (y2017 - y2000) / y2000, 1)) |>
-  arrange(change_pct)
+  filter(year == 2017) |>
+  group_by(who_region) |>
+  summarise(countries = n(),
+            median_deaths = median(mort_100k),
+            weighted_deaths = 100000 * sum(mort_number) / sum(pop))
 ```
-Europe fell most (−42.8%), then Africa (−28.6%), Western Pacific (−27.8%),
-South-East Asia (−23.3%), Americas (−22.2%) and Eastern Mediterranean (−10.9%).
 :::
 
-::: {.callout-important}
-## Averaging rates is a trap
-In 2017 the Eastern Mediterranean's average country rate was 67 per 100,000,
-but its pooled rate was 113. Pakistan is large and has a high rate; a simple
-average gives a small country the same weight.
+::: {.callout-note title="Exercise 2: say the finding (5 minutes)"}
+Write a figure title that states the finding, not the variables. Bonus: plot
+`incidence_100k` instead, and explain Bangladesh.
 :::
 
-## Homework
+::: {.callout-note title="Exercise 3: add a variable (3 minutes)"}
+Make `incidence_group` (100 or more, or under 100) and add it to the summary
+table. Bonus: export the table to Word.
+:::
 
-1. Plot India's incidence and notification rates on one chart, 2000 to 2017. Where is the gap widest?
-2. Using `tb_deaths`, compare TB deaths by HIV status in Africa and South-East Asia in 2017.
+## Take home
 
-Post one sentence on what you found.
+Choose six other countries. Make one figure and one table. Bring both to
+Session 2.
 
 ::: {.callout-note}
 ## About the data

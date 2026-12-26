@@ -8,119 +8,209 @@
 # (Ctrl + Enter) as we go.
 # =============================================================================
 
-# ---- 0. Packages -------------------------------------------------------------
-library(tidyverse)   # readr, dplyr, tidyr, ggplot2 and friends
+library(tidyverse)
+library(here)
+library(gtsummary)
 
-# ---- 1. R in eight minutes ---------------------------------------------------
-2 + 3
-inc <- c(204, 221, NA, 152)   # TB incidence per 100,000: India, Bangladesh, ?, Nepal
-inc
-mean(inc)                     # predict first: what will this give?
-mean(inc, na.rm = TRUE)       # 192.3: na.rm is a decision, not a formality
-inc > 200
+# ---- 1. Load and look --------------------------------------------------------
+filepath <- here("data", "who_tb_hiv.csv")
+tb <- read_csv(filepath)
+tb
+tb |> glimpse()          # 3850 rows, 18 columns
 
-# ---- 2. The question ---------------------------------------------------------
-# India carries about a quarter of the world's TB.
-# Is TB falling in India and its neighbours, and how does HIV change the
-# picture across WHO regions?
-
-# ---- 3. Meet the data --------------------------------------------------------
-tb <- read_csv("data/who_tb_hiv.csv")
-glimpse(tb)
-dim(tb)          # 3850 rows, 18 columns
-names(tb)
-
-# ---- 4. Exercise 1: audit before any rate (3 min) ---------------------------
-tb |> count(who_region)                       # 6 WHO regions
-tb |> count(country) |> filter(n < 18)        # 9 countries lack some years. Why?
-tb |> summarise(across(everything(), ~ sum(is.na(.x))))
-# case_fatality_ratio is missing in 3643 of 3850 rows: do not use it
-
-# ---- 5. Tidy data ------------------------------------------------------------
-# TB deaths sit in two columns: mort_hiv_100k and mort_nohiv_100k.
-# "HIV status" is a variable hiding in the column names.
-tb_deaths <- tb |>
-  select(country, who_region, year, mort_hiv_100k, mort_nohiv_100k) |>
+# ---- 2. Tidy data: a variable hiding in the column names ---------------------
+tb |>
+  filter(country == "India", year %in% c(2000, 2017)) |>
+  select(country, year, mort_nohiv_number, mort_hiv_number) |>
   pivot_longer(
-    cols         = c(mort_hiv_100k, mort_nohiv_100k),
-    names_to     = "hiv_status",
-    values_to    = "deaths_100k"
-  ) |>
-  mutate(hiv_status = if_else(hiv_status == "mort_hiv_100k",
-                              "HIV-positive", "HIV-negative"))
-tb_deaths
-
-# ---- 6. Wrangle and build indicators -----------------------------------------
-indian_subcont <- c("India", "Nepal", "Pakistan", "Bangladesh",
-                    "Afghanistan", "Sri Lanka")
-
-tb <- tb |>
-  mutate(
-    rate_check   = incidence_number / pop * 1e5,          # does the rate add up?
-    missed_100k  = incidence_100k - new_incidence_100k,   # estimated minus notified
-    subcontinent = if_else(country %in% indian_subcont, "Indian subcontinent", "Others"),
-    burden       = case_when(
-      incidence_100k < 10  ~ "Low (<10)",
-      incidence_100k < 100 ~ "Moderate (10-99)",
-      incidence_100k < 300 ~ "High (100-299)",
-      .default             = "Very high (300+)"
-    ),
-    burden = fct_relevel(burden, "Low (<10)", "Moderate (10-99)",
-                         "High (100-299)", "Very high (300+)")
+    cols = starts_with("mort_"),
+    names_to = "hiv_status",
+    names_pattern = "mort_(.*)_number",
+    values_to = "deaths"
   )
 
-# Spot the error: the mean of country rates is not the region's rate
+# ---- 3. Explore with dplyr ---------------------------------------------------
+tb |> distinct(who_region)
+tb |> count(who_region)
+tb |> count(who_region) |> arrange(-n)
+tb |> filter(country == "India")
+
+indian_subcont <- c("India", "Nepal", "Pakistan", "Bangladesh",
+                    "Afghanistan", "Sri Lanka")
 tb |>
-  filter(year == 2017) |>
+  filter(country %in% indian_subcont) |>
+  count(country)
+
+tb |>
+  summarize(n = n(),
+            n_countries = n_distinct(country),
+            n_years = n_distinct(year),
+            mean_hiv_percent = mean(hiv_percent, na.rm = TRUE),
+            sd_hiv_percent = sd(hiv_percent, na.rm = TRUE))
+
+tb |>
+  group_by(who_region) |>
+  summarize(n_countries = n_distinct(country),
+            mean_inc = mean(incidence_100k, na.rm = TRUE),
+            sd_inc = sd(incidence_100k, na.rm = TRUE)) |>
+  ungroup()
+
+tb |>
+  mutate(ind_sub = if_else(country %in% indian_subcont,
+                           "Indian Subcontinent", "Others")) |>
+  group_by(ind_sub) |>
+  summarize(n_countries = n_distinct(country),
+            mean_inc = mean(incidence_100k, na.rm = TRUE),
+            sd_inc = sd(incidence_100k, na.rm = TRUE)) |>
+  ungroup()
+
+# One year, so each country appears once
+tb_2017 <- tb |> filter(year == 2017)
+
+# The typical country, or the whole region?
+tb_2017 |>
   group_by(who_region) |>
   summarise(
     countries   = n(),
-    mean_of_rates = round(mean(incidence_100k), 1),
-    pooled_rate   = round(sum(incidence_number) / sum(pop) * 1e5, 1)
+    median_rate = median(incidence_100k),
+    weighted_rate = 100000 * sum(incidence_number) / sum(pop)
   ) |>
-  arrange(desc(pooled_rate))
-# EMR: 67 by averaging, 113 pooled. Pakistan is large and has a high rate.
+  arrange(desc(weighted_rate))
 
-# ---- 7. Exercise 2: your turn (6 min) ----------------------------------------
-# a) How many countries fall in each burden band in 2017?
-tb |> filter(year == 2017) |> count(burden)     # 55, 97, 38, 26
-# b) India's missed cases per 100,000 in 2000 and 2017
-tb |> filter(country == "India", year %in% c(2000, 2017)) |>
-  select(year, incidence_100k, new_incidence_100k, missed_100k)
+# ---- Exercise 1 (3 min) ------------------------------------------------------
+# Question: number of countries and median mort_100k in each region, 2017.
+# Bonus: add the population-weighted death rate and explain the largest gap.
 
-# ---- 8. Explore: place, person, time -----------------------------------------
-# Poll: guess India's 2017 incidence per 100,000
-tb |> filter(country == "India", year == 2017) |> select(incidence_100k)   # 204
 
-# Time: India and its neighbours
+# ---- 4. Draw with ggplot2 ----------------------------------------------------
+# Build one plot, step by step.
+
+# Step 1: name the data (a blank canvas)
+ggplot(data = tb_2017)
+
+# Step 2: map columns to axes
+ggplot(data = tb_2017,
+       aes(x = incidence_100k,
+           y = mort_100k))
+
+# Step 3: add a geometry
+ggplot(data = tb_2017,
+       aes(x = incidence_100k,
+           y = mort_100k)) +
+  geom_point()
+
+# Step 4: colour by region (from a column, so inside aes)
+ggplot(data = tb_2017,
+       aes(x = incidence_100k,
+           y = mort_100k,
+           colour = who_region)) +
+  geom_point()
+
+# Step 5: add a trend line
+ggplot(data = tb_2017,
+       aes(x = incidence_100k,
+           y = mort_100k)) +
+  geom_point(aes(colour = who_region)) +
+  geom_smooth(method = "lm", colour = "black")
+
+# Step 6: say what it shows
+ggplot(data = tb_2017,
+       aes(x = incidence_100k,
+           y = mort_100k)) +
+  geom_point(aes(colour = who_region)) +
+  geom_smooth(method = "lm", colour = "black") +
+  labs(title = "More TB, more TB deaths",
+       x = "Incidence per 100,000",
+       y = "Deaths per 100,000",
+       colour = "WHO region",
+       caption = "Source: WHO, 2017")
+
+# Step 7: clean the look
+ggplot(data = tb_2017,
+       aes(x = incidence_100k,
+           y = mort_100k)) +
+  geom_point(aes(colour = who_region)) +
+  geom_smooth(method = "lm", colour = "black") +
+  labs(title = "More TB, more TB deaths",
+       x = "Incidence per 100,000",
+       y = "Deaths per 100,000",
+       colour = "WHO region",
+       caption = "Source: WHO, 2017") +
+  scale_colour_viridis_d() +
+  theme_minimal(base_size = 13)
+
+# One variable
+tb_2017 |>
+  ggplot() +
+  geom_histogram(aes(x = incidence_100k), binwidth = 50,
+                 fill = "#0f5257", colour = "white")
+
+# Two variables
+ggplot(tb_2017, aes(x = who_region, y = incidence_100k, fill = who_region)) +
+  geom_boxplot(alpha = .75, outlier.shape = NA) +
+  geom_jitter(width = .12, alpha = .35, size = 1.2) +
+  theme(legend.position = "none")
+
+# The plot from the first slide
 tb |>
   filter(country %in% indian_subcont) |>
-  ggplot(aes(x = year, y = incidence_100k, colour = country)) +
+  ggplot(aes(x = year, y = mort_100k, colour = country)) +
   geom_line(linewidth = 1) +
-  labs(x = NULL, y = "TB incidence per 100,000", colour = NULL,
-       title = "TB incidence, Indian subcontinent, 2000 to 2017",
+  geom_point(size = 1.5) +
+  facet_wrap(~ country, nrow = 2) +
+  scale_colour_brewer(palette = "Dark2") +
+  labs(title = "TB deaths by country, 2000 to 2017",
+       x = NULL, y = "Estimated TB deaths per 100,000",
        caption = "Source: WHO TB burden estimates") +
-  theme_minimal(base_size = 14)
+  theme(legend.position = "none")
 
-# Place: HIV share of TB cases by WHO region, 2017
-tb |>
-  filter(year == 2017, !is.na(hiv_percent)) |>
-  ggplot(aes(x = fct_reorder(who_region, hiv_percent), y = hiv_percent)) +
-  geom_boxplot(fill = "#cfe3e4") +
-  labs(x = "WHO region", y = "% of TB cases who are HIV-positive") +
-  theme_minimal(base_size = 14)
+# Save it with code, not with a screenshot
+dir.create("output", showWarnings = FALSE)
+ggsave("output/fig1_tb_deaths.png",
+       width = 9, height = 4.5, dpi = 300, bg = "white")
 
-# ---- 9. Exercise 3: which region fell most? (6 min) --------------------------
-tb |>
-  filter(year %in% c(2000, 2017)) |>
-  group_by(who_region, year) |>
-  summarise(rate = sum(incidence_number) / sum(pop) * 1e5, .groups = "drop") |>
-  pivot_wider(names_from = year, values_from = rate, names_prefix = "y") |>
-  mutate(change_pct = round(100 * (y2017 - y2000) / y2000, 1)) |>
-  arrange(change_pct)
-# EUR -42.8%, AFR -28.6%, WPR -27.8%, SEA -23.3%, AMR -22.2%, EMR -10.9%
+# ---- Exercise 2 (5 min) ------------------------------------------------------
+# Question: write a title that states the finding, not the variables.
+# Bonus: plot incidence_100k instead, and explain Bangladesh.
 
-# ---- Homework ----------------------------------------------------------------
-# 1. Plot India's incidence and notification rates on one chart, 2000 to 2017.
-#    Where is the gap widest? (Hint: pivot_longer, then colour = measure)
-# 2. Using tb_deaths, compare TB deaths by HIV status in AFR and SEA in 2017.
+
+# ---- 5. Summary tables with gtsummary ----------------------------------------
+tb_3 <- tb_2017 |> filter(who_region %in% c("AFR", "EUR", "SEA"))
+
+tb_2017 |>
+  select(incidence_100k, hiv_percent, mort_100k, case_detection_percent) |>
+  tbl_summary()
+
+tb_3 |>
+  select(who_region, incidence_100k, hiv_percent,
+         mort_100k, case_detection_percent) |>
+  tbl_summary(by = who_region, missing_text = "Missing") |>
+  add_p() |>
+  add_overall() |>
+  bold_labels()
+
+tb_3 |>
+  select(who_region, incidence_100k, hiv_percent,
+         mort_100k, case_detection_percent) |>
+  tbl_summary(
+    by = who_region,
+    label = list(
+      incidence_100k         ~ "TB incidence per 100,000",
+      hiv_percent            ~ "HIV-positive among TB cases (%)",
+      mort_100k              ~ "TB deaths per 100,000",
+      case_detection_percent ~ "Case detection (%)"
+    )
+  ) |>
+  add_overall() |>
+  bold_labels()
+
+# ---- Exercise 3 (3 min) ------------------------------------------------------
+# Question: make incidence_group (100 or more, or under 100) and add it to the table.
+# Bonus: export the table to Word.
+tb_2017 |>
+  mutate(incidence_group = if_else(incidence_100k >= 100,
+                                   "100 or more", "Under 100"))
+
+# ---- Take home ---------------------------------------------------------------
+# Choose six other countries. Make one figure and one table.
+# Bring both to Session 2.
