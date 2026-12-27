@@ -4,39 +4,31 @@ subtitle: "Step 4 of 4"
 ---
 
 **Before you start:** an RStudio Project (see [Step 1](install.qmd)).
-**When you finish:** 4 files in a folder called `data` inside your Project.
+**When you finish:** 2 files in a folder called `data` inside your Project.
 
 ## The files
 
 | File | Session | What it is |
 |---|---|---|
-| [`who_tb_hiv.csv`](../data/who_tb_hiv.csv) | 1 | WHO TB burden estimates, 218 countries, 2000 to 2017 |
-| [`who_tb_dictionary.csv`](../data/who_tb_dictionary.csv) | 1 | What each TB column means |
-| [`district_caesarean.csv`](../data/district_caesarean.csv) | 2 | 713 Indian districts, NFHS-6 indicators |
-| [`district_dictionary.csv`](../data/district_dictionary.csv) | 2 | What each district column means |
+| [`who_tb_hiv.csv`](../data/who_tb_hiv.csv) | 1 and 2 | WHO TB burden estimates, 218 countries, 2000 to 2017 |
+| [`who_tb_dictionary.csv`](../data/who_tb_dictionary.csv) | 1 and 2 | What each TB column means |
 
-Right-click each link and choose **Save link as**. Save all 4 into the `data`
+Right-click each link and choose **Save link as**. Save both into the `data`
 folder of your Project.
 
-**You should see:** in RStudio's **Files** pane, a `data` folder with 4 files.
+**You should see:** in RStudio's **Files** pane, a `data` folder with 2 files.
 
 ## Check it worked
 
 ```r
 library(tidyverse)
 read_csv("data/who_tb_hiv.csv") |> nrow()          # 3850
-read_csv("data/district_caesarean.csv") |> nrow()  # 713
 ```
 
 ::: {.callout-important}
 ## About the data
-The Session 1 file holds WHO Global Tuberculosis Programme burden estimates
-for 2000 to 2017.
-
-The Session 2 district indicators come from the NFHS-6 district fact sheets.
-The `hotspot` and `hotspot_sector` columns come from Dr. Arun Mitra's ongoing
-analysis of caesarean sections. They are **unpublished and for teaching only**.
-Please do not cite or reuse them.
+Both sessions use WHO Global Tuberculosis Programme burden estimates for 2000
+to 2017.
 :::
 
 ## Short of time?

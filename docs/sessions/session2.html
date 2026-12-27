@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Session 2: From evidence to communication – R for Public Health Data Science</title>
+<title>Session 2: One question, one full cycle – R for Public Health Data Science</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,41 +22,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -168,10 +133,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#by-the-end-you-can" id="toc-by-the-end-you-can" class="nav-link active" data-scroll-target="#by-the-end-you-can">By the end you can</a></li>
+  <li><a href="#start-here" id="toc-start-here" class="nav-link active" data-scroll-target="#start-here">Start here</a></li>
+  <li><a href="#by-the-end-you-can" id="toc-by-the-end-you-can" class="nav-link" data-scroll-target="#by-the-end-you-can">By the end you can</a></li>
   <li><a href="#plan" id="toc-plan" class="nav-link" data-scroll-target="#plan">Plan</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
-  <li><a href="#homework-back-to-session-1s-tb-data-with-todays-tools" id="toc-homework-back-to-session-1s-tb-data-with-todays-tools" class="nav-link" data-scroll-target="#homework-back-to-session-1s-tb-data-with-todays-tools">Homework: back to Session 1’s TB data, with today’s tools</a></li>
+  <li><a href="#take-home" id="toc-take-home" class="nav-link" data-scroll-target="#take-home">Take home</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/drarunmitra/cshr-r4phds/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -180,7 +145,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Session 2: From evidence to communication</h1>
+<h1 class="title">Session 2: One question, one full cycle</h1>
 <p class="subtitle lead">Sunday 27 December 2026 · 3:00–4:30 PM IST · Microsoft Teams</p>
 </div>
 
@@ -198,20 +163,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>The question:</strong> how do caesarean hotspot districts differ from other districts?</p>
+<p><strong>The question:</strong> is India’s TB falling fast enough?</p>
 <ul>
-<li>We start with summary tables (<code>gtsummary</code>) and Exercise 3, moved from <a href="../sessions/session1.html">Session 1</a></li>
-<li>Slides: shared here after the webinar</li>
-<li><a href="../scripts/session2_evidence_to_report.R">Follow-along script</a> and <a href="../scripts/district_report.qmd">report template</a>: right-click, <strong>Save link as</strong>, into your Project</li>
-<li>Data: <code>district_caesarean.csv</code> (<a href="../prelude/data.html">Step 4</a>)</li>
+<li><a href="../slides/session2.html">Slides</a></li>
+<li><a href="../scripts/session2_project.zip">Project folder (zip)</a>: scripts, data, answers and report files</li>
+<li>Data: <code>who_tb_hiv.csv</code>, the same file as Session 1</li>
 </ul>
+<section id="start-here" class="level2">
+<h2 class="anchored" data-anchor-id="start-here">Start here</h2>
+<ol type="1">
+<li>Download the zip file and unzip it.</li>
+<li>Double-click <code>session2.Rproj</code>.</li>
+<li>Open <code>00_setup.R</code> and run it once.</li>
+<li>Open <code>01_live_template.R</code> and type along.</li>
+</ol>
+</section>
 <section id="by-the-end-you-can" class="level2">
 <h2 class="anchored" data-anchor-id="by-the-end-you-can">By the end you can</h2>
 <ol type="1">
-<li>Describe groups with a <code>gtsummary</code> Table 1.</li>
-<li>Run and read a t-test and a chi-square test: the difference, its 95% CI, then the p-value.</li>
-<li>Spot when a comparison is confounded, and compare like with like.</li>
-<li>Turn the analysis into a Quarto report that re-renders when the data change.</li>
+<li>Ask a question and answer it with data.</li>
+<li>Tidy, transform, plot and model, one step at a time.</li>
+<li>Turn the same work into a report, a paper, a blog post or a dashboard.</li>
 </ol>
 </section>
 <section id="plan" class="level2">
@@ -226,162 +198,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>3:00</td>
-<td>Recap and switch to district data</td>
+<td>Recap, exploratory data analysis, asking questions</td>
 </tr>
 <tr class="even">
-<td>3:05</td>
-<td>Meet the table</td>
+<td>3:12</td>
+<td>Questions 1 to 3 and Exercise A</td>
 </tr>
 <tr class="odd">
-<td>3:14</td>
-<td>Describe</td>
+<td>3:35</td>
+<td>Questions 4 and 5 and Exercise B</td>
 </tr>
 <tr class="even">
-<td>3:30</td>
-<td>Inferential example 1: compare means</td>
+<td>3:55</td>
+<td>Questions 6 and 7: first models</td>
 </tr>
 <tr class="odd">
-<td>3:44</td>
-<td>Inferential example 2: compare proportions</td>
+<td>4:10</td>
+<td>Report, country reports, paper, blog, dashboard</td>
 </tr>
 <tr class="even">
-<td>3:52</td>
-<td>Communicate with Quarto</td>
-</tr>
-<tr class="odd">
-<td>4:03</td>
-<td>Case study: write the rule before you run</td>
-</tr>
-<tr class="even">
-<td>4:11</td>
-<td>Share responsibly</td>
-</tr>
-<tr class="odd">
-<td>4:16</td>
-<td>Where to go next</td>
-</tr>
-<tr class="even">
-<td>4:20</td>
-<td>Q&amp;A</td>
-</tr>
-<tr class="odd">
-<td>4:28</td>
-<td>Close</td>
+<td>4:27</td>
+<td>Wrap-up</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="exercises" class="level2">
-<h2 class="anchored" data-anchor-id="exercises">Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="Exercise 1: WHO caesarean bands (4 minutes)">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Exercise 1: WHO caesarean bands (4 minutes)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Sort districts into below 10%, 10 to 15%, and 15% or more using <code>case_when()</code>. How many fall in each band? Which region has no district below 15%?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>districts <span class="ot">&lt;-</span> districts <span class="sc">|&gt;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cs_band =</span> <span class="fu">case_when</span>(cs_all <span class="sc">&lt;</span> <span class="dv">10</span> <span class="sc">~</span> <span class="st">"Below 10%"</span>,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                             cs_all <span class="sc">&lt;</span> <span class="dv">15</span> <span class="sc">~</span> <span class="st">"10 to 15%"</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                             <span class="cn">TRUE</span>        <span class="sc">~</span> <span class="st">"15% or more"</span>))</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>districts <span class="sc">|&gt;</span> <span class="fu">count</span>(cs_band)          <span class="co"># 92, 95, 523</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>districts <span class="sc">|&gt;</span> <span class="fu">count</span>(region, cs_band)  <span class="co"># the South: all 132 at 15% or more</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled" title="Exercise 2: compare like with like (5 minutes)">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Exercise 2: compare like with like (5 minutes)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run a t-test of <code>women_overweight</code> by <code>hotspot</code> for all districts, then only for the South. What happens to the difference, and why?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(women_overweight <span class="sc">~</span> hotspot, <span class="at">data =</span> districts)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>south <span class="ot">&lt;-</span> districts <span class="sc">|&gt;</span> <span class="fu">filter</span>(region <span class="sc">==</span> <span class="st">"South"</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(women_overweight <span class="sc">~</span> hotspot, <span class="at">data =</span> south)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Across India: 41.9% in hotspots vs 27.2% elsewhere. Within the South: 41.4% vs 40.6% (p = 0.57). Most hotspots are in the South, where overweight is common everywhere. Region confounded the first comparison.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled" title="Exercise 3: stunting and hotspots (4 minutes)">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Exercise 3: stunting and hotspots (4 minutes)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Make <code>stunting_high</code> (child stunting 30% or more) and test whether it is associated with <code>hotspot</code>. Check the expected counts.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>districts <span class="ot">&lt;-</span> districts <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">stunting_high =</span> <span class="fu">if_else</span>(child_stunting <span class="sc">&gt;=</span> <span class="dv">30</span>, <span class="st">"Yes"</span>, <span class="st">"No"</span>))</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">table</span>(districts<span class="sc">$</span>stunting_high, districts<span class="sc">$</span>hotspot)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(tab)            <span class="co"># X-squared = 27.6, p &lt; 0.001</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(tab)<span class="sc">$</span>expected   <span class="co"># all above 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>9 of 81 hotspots have high stunting, against 264 of 629 other districts.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="homework-back-to-session-1s-tb-data-with-todays-tools" class="level2">
-<h2 class="anchored" data-anchor-id="homework-back-to-session-1s-tb-data-with-todays-tools">Homework: back to Session 1’s TB data, with today’s tools</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tb17 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/who_tb_hiv.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2017</span>, <span class="sc">!</span><span class="fu">is.na</span>(hiv_percent)) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">high_hiv =</span> hiv_percent <span class="sc">&gt;=</span> <span class="dv">10</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(incidence_100k <span class="sc">~</span> high_hiv, <span class="at">data =</span> tb17)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(incidence_100k <span class="sc">~</span> high_hiv, <span class="at">data =</span> tb17)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Is TB incidence higher where 10% or more of cases are HIV-positive? Which test suits these skewed rates?</p>
+<section id="take-home" class="level2">
+<h2 class="anchored" data-anchor-id="take-home">Take home</h2>
+<p>Pick one question from your own work. Start with one simple plot, then add one thing.</p>
 
 
 </section>
